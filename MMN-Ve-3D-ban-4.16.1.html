@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="google" content="notranslate">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>MMN Vẽ 3D – bản 4.16</title>
+<title>MMN Vẽ 3D – bản 4.16.1</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -221,7 +221,7 @@ table{border-collapse:collapse;width:100%;font-size:13px}th,td{padding:6px 8px;b
 <body>
 <div class="app">
  <div class="top">
-  <div class="logo"><b>MMN</b><span>Vẽ 3D</span><small>Bản 4.16</small></div>
+  <div class="logo"><b>MMN</b><span>Vẽ 3D</span><small>Bản 4.16.1</small></div>
   <input id="fname" aria-label="Tên bản vẽ">
   <button class="tb" data-a="new" title="Bản vẽ mới trong tab mới">＋<span class="lb">Mới</span></button>
   <button class="tb" data-a="open" title="Mở bản vẽ .json, hoặc nhập .dae/.obj xuất từ SketchUp">📂<span class="lb">Mở / Nhập</span></button>
@@ -562,7 +562,7 @@ root.MMNGeo={offsetPts,bool2d,polyArea,circle2,rect2,panelGeo,boxToPanel,regionT
 
 </script>
 <script>
-window.MMN_VER="4.16";
+window.MMN_VER="4.16.1";
 /* MMN Vẽ 3D – giao diện & bộ công cụ kiểu SketchUp */
 {
 'use strict';
@@ -1763,7 +1763,7 @@ async function loBan(){const W=walk();const b=selCount()?selBox():null;let def=b
 /* ---- danh mục Mini Tool ---- */
 const MGROUPS=[
  ['Vẽ & sửa tấm',[['qpanel','▭','Vẽ tấm nhanh',()=>setTool('qpanel'),'Vẽ tấm với độ dày đặt sẵn: bấm 2 góc, hoặc gõ dài,rộng'],['ins','▤','Chèn đợt/vách',()=>setTool('mini'),'Chèn đợt, vách vừa khít khoang; chia đều'],['nhan','⧉','Nhân bản tấm',nhanBan,'Rải đều tấm theo khoảng cách hoặc chia đều'],['nep','▣','Nẹp offset cạnh',nepOffset,'Tạo tấm nẹp cùng dày, cùng màu quanh tấm'],
-  ['keo','⇥','Kéo cạnh ván',()=>setTool('edgepull'),'Kéo riêng 1 cạnh của tấm'],['gian','⟷','Kéo giãn thông minh',()=>setTool('stretch'),'Giãn cả cụm tủ, lỗ khoét giữ nguyên vị trí'],['kgdn','⇔','Kéo giãn đa năng',()=>setTool('kgdn'),'Quét khung qua phần cần giãn rồi kéo: chế độ quét khối / quét tấm / quét điểm (Tab đổi)'],['thk','⇕','Sửa độ dày thông minh',smartThick,'Đổi độ dày cả tủ (vd 17→18), giữ mặt ngoài; tấm ghép đối đầu tự co theo để không hở/chồng'],['xoay','↻','Xoay 90° (X/Y/Z)',rotMenu,'Xoay đối tượng 90° quanh trục đỏ, xanh lá hoặc xanh dương, quanh tâm khối'],['lat','⇋','Lật / bản sao đối xứng',mirMenu,'Lật tại chỗ hoặc tạo bản sao đối xứng sát bên'],['align','⊫','Canh hàng (Align)',alignMenu,'Canh trái / giữa / phải / đáy / đỉnh theo đối tượng chọn đầu tiên'],['f2p','⬚','Mặt → tấm',faceToPanel,'Biến mặt đang chọn thành tấm'],['taomat','◪','Tạo mặt',taoMat,'Tạo mặt cho các cạnh khép kín còn thiếu mặt']]],
+  ['keo','⇥','Kéo cạnh ván',()=>setTool('edgepull'),'Kéo riêng 1 cạnh của tấm'],['gian','⟷','Kéo giãn thông minh',()=>setTool('stretch'),'Giãn cả cụm tủ, lỗ khoét giữ nguyên vị trí'],['kgdn','⇔','Kéo giãn đa năng',()=>setTool('kgdn'),'Quét khung qua phần cần giãn rồi kéo: chế độ quét khối / quét tấm / quét điểm (Tab đổi)'],['thk','⇕','Sửa độ dày thông minh',()=>smartThick(),'Đổi độ dày cả tủ (vd 17→18), giữ mặt ngoài; tấm ghép đối đầu tự co theo để không hở/chồng'],['xoay','↻','Xoay 90° (X/Y/Z)',rotMenu,'Xoay đối tượng 90° quanh trục đỏ, xanh lá hoặc xanh dương, quanh tâm khối'],['lat','⇋','Lật / bản sao đối xứng',mirMenu,'Lật tại chỗ hoặc tạo bản sao đối xứng sát bên'],['align','⊫','Canh hàng (Align)',alignMenu,'Canh trái / giữa / phải / đáy / đỉnh theo đối tượng chọn đầu tiên'],['f2p','⬚','Mặt → tấm',faceToPanel,'Biến mặt đang chọn thành tấm'],['taomat','◪','Tạo mặt',taoMat,'Tạo mặt cho các cạnh khép kín còn thiếu mặt']]],
  ['Cánh, ngăn kéo & tủ',[['tcanh','⊞','Tạo cánh 3 điểm',()=>setTool('tcanh'),'Bấm 3 điểm vẽ khung cánh (đã trừ khe biên), rê chia ô, Tab đổi hướng, /N chia đều, *số khe giữa, ~ dựng cánh'],['canh','◫','Chia cánh tủ',()=>setTool('canh'),'Rê vào khoang tủ: tạo cánh phủ/lọt lòng, kính, huỳnh, pano'],['nk','☷','Hệ ngăn kéo',()=>setTool('nk'),'Rê vào khoang: dựng bộ ngăn kéo kèm ray'],['lk','▦','Thư viện linh kiện',()=>toggleLib(true),'Kéo thả ray, bản lề, tay nắm, chân tủ, chốt đợt vào tủ – tự đánh dấu lỗ khoan CNC'],['oru','⨯','Ô rượu chéo',()=>setTool('oru'),'Rê vào khoang: dựng giàn ô rượu đan chéo']]],
  ['Cắt, khoét & mộng',[['cattam','✂','Cắt đôi / Cắt bỏ',()=>setTool('catdoi'),'Rê lên tấm: đường cắt bám giữa + 2 kích thước · Tab đổi hướng/tự do · gõ số cắt cách mép · /N chia đều · Ctrl+bấm cắt bỏ'],['cattheo','⊟','Cắt theo tấm khác',()=>catTheo(false),'Lấy 1 tấm làm dao cắt các tấm đang chọn'],['gop','⊞','Gộp tấm',gopTam,'Gộp nhiều tấm cùng mặt phẳng thành 1'],['khoet','◻','Khoét lỗ nhanh',()=>setTool('khoet'),'Khoét lỗ chữ nhật/tròn, xuyên hoặc sâu (cốc bản lề, rãnh)'],
   ['khau','⊓','Các kiểu khấu',khauMenu,'Khấu cột / xà, ngàm âm dương, mộng cài, khử góc dao, bo vát'],['trimk','✄','Cắt theo biên dạng',trimKnife,'Vẽ biên dạng (mặt) lên tấm, chọn mặt + tấm: giữ phần trong, khoét xuyên hoặc khoét hốc'],['ngam','⋈','Khấu ngàm âm dương',ngamAmDuong,'Chọn 2 tấm: chữ T/L → rãnh âm + chân dương/lưỡi gà; cùng mặt phẳng → chồng mí, lưỡi gà, răng lược'],['mong','⊥','Mộng cài',mongCai,'Xẻ rãnh cài 2 tấm cắt chéo nhau'],['bogoc','◜','Bo góc',()=>setTool('bogoc'),'Bấm gần góc tấm để bo tròn'],['boall','◠','Bo tất cả góc',boTatCa,'Bo tròn mọi góc ngoài của tấm đang chọn'],['khudao','◉','Khử góc dao',khuDao,'Tạo lỗ tránh dao ở góc trong']]],
@@ -2758,7 +2758,7 @@ function smartMenu(e,items){if(!SMART)return items;const L=hitLeaf(e);const W=wa
  const isCab=top&&!PN.get(top)&&leavesOf(M.defs[top.def].g,new T.Matrix4(),[]).length>=2;
  if(L)add.push(T2('✂ Cắt đôi / cắt bỏ tấm',()=>setTool('catdoi')),T2('◻ Khoét lỗ / hốc',()=>setTool('khoet')),T2('◜ Bo góc tấm',()=>setTool('bogoc')),T2('⇥ Kéo cạnh tấm',()=>setTool('edgepull')));
  if(isCab)add.push(T2('⊞ Tạo cánh 3 điểm',()=>setTool('tcanh')),T2('◫ Chia cánh vào khoang',()=>setTool('canh')),T2('☷ Hệ ngăn kéo',()=>setTool('nk')),T2('▤ Chèn đợt / vách',()=>setTool('mini')),T2('⨯ Ô rượu',()=>setTool('oru')),T2('⟷ Kéo giãn tủ',()=>setTool('kgdn')));
- if(top)add.push(T2('⇕ Sửa độ dày thông minh',smartThick),T2('↻ Xoay 90° (X/Y/Z)…',()=>setTimeout(rotMenu,30)),T2('⇋ Lật / bản sao đối xứng…',()=>setTimeout(mirMenu,30)));if(sl.length>1)add.push(T2('⊫ Canh hàng…',()=>setTimeout(alignMenu,30)));if(top)add.push(T2('◎ Ẩn / hiện xung quanh',isoToggle));
+ if(top)add.push(T2('⇕ Sửa độ dày thông minh',()=>smartThick()),T2('↻ Xoay 90° (X/Y/Z)…',()=>setTimeout(rotMenu,30)),T2('⇋ Lật / bản sao đối xứng…',()=>setTimeout(mirMenu,30)));if(sl.length>1)add.push(T2('⊫ Canh hàng…',()=>setTimeout(alignMenu,30)));if(top)add.push(T2('◎ Ẩn / hiện xung quanh',isoToggle));
  return add.length?[...add,'-',...items]:items}
 /* ================= BẢN 4.15: CẬP NHẬT PHẦN MỀM ================= */
 const UPD={url:(()=>{try{return localStorage.getItem('mmn.updUrl')||''}catch(e){return''}})()};
@@ -2844,6 +2844,34 @@ async function noiNetHo(){const g=walk().g;const D=deg(g);const ends=Object.keys
  for(const a of ends){if(used.has(a))continue;let best=null,bd=tol;for(const b of ends){if(b===a||used.has(b))continue;const d=Math.hypot(...[0,1,2].map(k=>g.v[a][k]-g.v[b][k]));if(d<=bd&&!g.e[G.ek(a,b)]){bd=d;best=b}}if(best!=null){g.e[G.ek(a,best)]={};used.add(a);used.add(best);n++}}
  const b0=Object.keys(g.f).length;for(const pl of G.planesFor(g,Object.keys(g.e)))G.rebuildPlane(g,pl,Object.keys(g.e));endOp(`Đã nối ${n} chỗ hở, tạo thêm ${Math.max(0,Object.keys(g.f).length-b0)} mặt`)}
 function timCanhHo(){const g=walk().g;const D=deg(g);clearSel();let n=0;for(const k in g.e){const [a,b]=G.ekv(k);if(D[a]===1||D[b]===1){sel.e.add(k);n++}}rebuild();toast(n?`Có ${n} cạnh hở (đang được chọn)`:'Không có cạnh hở')}
+/* ---- Sửa độ dày: giữ phủ bì, tấm tiếp giáp tự chỉnh (v4.16.1) ---- */
+function thickItems(){const W=walk(),items=[],cl=[];const loose=[];
+ for(const ins of W.g.i){if(ins.h)continue;const d=M.defs[ins.def];if(!d)continue;if(PN.get(ins)&&!(d.g.i.length&&!Object.keys(d.g.f).length)){const L={ins,Mp:new T.Matrix4(),pn:PN.get(ins),pg:W.g,b:insBox(ins)};loose.push(L);items.push({L,top:ins})}
+  else{const ls=leavesOf(d.g,new T.Matrix4().fromArray(ins.m),[]);if(!ls.length)continue;const c={leaves:ls};cl.push(c);for(const L of ls)items.push({L,top:ins,c})}}
+ const par=loose.map((_,i)=>i),f=i=>par[i]===i?i:(par[i]=f(par[i]));const near=(a,b)=>a.min.x<=b.max.x+1&&b.min.x<=a.max.x+1&&a.min.y<=b.max.y+1&&b.min.y<=a.max.y+1&&a.min.z<=b.max.z+1&&b.min.z<=a.max.z+1;
+ for(let i=0;i<loose.length;i++)for(let j=i+1;j<loose.length;j++)if(near(loose[i].b,loose[j].b))par[f(i)]=f(j);const lc={};loose.forEach((L,i)=>{const r=f(i);(lc[r]=lc[r]||{leaves:[]}).leaves.push(L)});
+ for(const it of items)if(!it.c)it.c=lc[f(loose.indexOf(it.L))];for(const c of[...cl,...Object.values(lc)])c.box=bbOf(c.leaves.flatMap(l=>[l.b.min,l.b.max]));return items}
+function thickCore(targets,keep){/* targets: [{L,c,tn}] */const mods=[],vm=[];
+ for(const {L:A,c,tn} of targets){const pn=A.pn,MA=lfM(A),nW=new T.Vector3().setFromMatrixColumn(MA,pn.n).normalize(),bb=pbounds(pn),q=[(bb[0]+bb[2])/2,(bb[1]+bb[3])/2];
+  const loc=w=>{const x=new T.Vector3();x.setComponent(pn.u,q[0]);x.setComponent(pn.v,q[1]);x.setComponent(pn.n,w);return x.applyMatrix4(MA)};const f0=loc(pn.o).dot(nW),f1=loc(pn.o+pn.t).dot(nW);
+  const cs=[c.box.min,c.box.max];const pr=[];for(const x of[cs[0].x,cs[1].x])for(const y of[cs[0].y,cs[1].y])for(const z of[cs[0].z,cs[1].z])pr.push(new T.Vector3(x,y,z).dot(nW));const mn=Math.min(...pr),mx=Math.max(...pr);
+  const on0=Math.abs(f0-mn)<.8,on1=Math.abs(f1-mx)<.8;const ax=[0,1,2].reduce((a,k)=>Math.abs(nW.getComponent(k))>Math.abs(nW.getComponent(a))?k:a,0),lowIs0=nW.getComponent(ax)>0;
+  let keep0;if(keep===2)keep0=null;else if(on0!==on1)keep0=keep===0?on0:on1;else keep0=lowIs0;
+  const o2=keep0===null?pn.o-(tn-pn.t)/2:keep0?pn.o:pn.o+pn.t-tn;const s0=o2-pn.o,s1=(o2+tn)-(pn.o+pn.t);mods.push({A,o:o2,t:tn});
+  const Ainv=MA.clone().invert();for(const [fp,sh] of[[f0,s0],[f1,s1]]){if(Math.abs(sh)<1e-6)continue;
+   for(const B of c.leaves){if(B===A||B.ins===A.ins)continue;const MB=lfM(B);if(Math.abs(new T.Vector3().setFromMatrixColumn(MB,B.pn.n).normalize().dot(nW))>.5)continue;const MBi=MB.clone().invert(),mid=B.pn.o+B.pn.t/2;
+    B.pn.P.forEach((poly,pi)=>poly.o.forEach((pt,vi)=>{const w=new T.Vector3();w.setComponent(B.pn.u,pt[0]);w.setComponent(B.pn.v,pt[1]);w.setComponent(B.pn.n,mid);w.applyMatrix4(MB);if(Math.abs(w.dot(nW)-fp)>.8)return;const a=w.clone().applyMatrix4(Ainv);if(Pv(a,pn.u)<bb[0]-3||Pv(a,pn.u)>bb[2]+3||Pv(a,pn.v)<bb[1]-3||Pv(a,pn.v)>bb[3]+3)return;
+     const w2=w.clone().addScaledVector(nW,sh).applyMatrix4(MBi),w1=w.clone().applyMatrix4(MBi);vm.push({A:A.ins.id+':'+fp,B,pi,vi,du:Pv(w2,B.pn.u)-Pv(w1,B.pn.u),dv:Pv(w2,B.pn.v)-Pv(w1,B.pn.v)})}))}}}
+ const touched=new Set();for(const m of mods){const d=PN.uniq(m.A.ins);d.pn.o=m.o;d.pn.t=m.t;touched.add(d)}const seen=new Set();for(const x of vm){const k=x.B.ins.id+':'+x.pi+':'+x.vi+':'+x.A;if(seen.has(k))continue;seen.add(k);const d=PN.uniq(x.B.ins);const pt=d.pn.P[x.pi].o[x.vi];pt[0]+=x.du;pt[1]+=x.dv;touched.add(d)}
+ for(const d of touched)PN.regen(d);return{n:mods.length,nb:new Set(vm.map(x=>x.B.ins.id)).size}}
+smartThick=async function(){const W=walk();const items=thickItems();if(!items.length)return toast('Không có tấm ván nào');const sl=new Set(W.g.i.filter(i=>sel.i.has(i.id)).map(i=>i.id));const pick=sl.size?items.filter(it=>sl.has(it.top.id)):items;if(!pick.length)return toast('Vùng chọn không có tấm ván');
+ const hist={};for(const it of pick){const t=Math.round(it.L.pn.t*10)/10;hist[t]=(hist[t]||0)+1}const old=+Object.entries(hist).sort((a,b)=>b[1]-a[1])[0][0];
+ const KEEP=['Giữ phủ bì (chỉ thay đổi phía trong)','Giữ mặt trong (tủ to ra)','Tâm tấm'];const v=await UIAPI.inputbox(['Độ dày mới (mm)','Chỉ đổi các tấm đang dày (mm)','Cách đổi'],[old===17?18:old,old,KEEP[0]],`Sửa độ dày · ${pick.length} tấm (${Object.entries(hist).map(([t,n])=>t+'mm×'+n).join(', ')})`,[null,null,KEEP.join('|')]);if(!v)return;
+ const tn=+v[0],to=+v[1],keep=KEEP.indexOf(v[2]);if(!(tn>0))return;const tg=pick.filter(it=>Math.abs(it.L.pn.t-to)<.05).map(it=>({L:it.L,c:it.c,tn}));if(!tg.length)return toast(`Không có tấm nào dày ${to} mm`);snap();const r=thickCore(tg,keep);endOp(`Đã đổi ${r.n} tấm ${to} → ${tn} mm${r.nb?`, tự chỉnh ${r.nb} tấm tiếp giáp`:''}`)};
+/* Push/Pull đổi độ dày tấm trong tủ → giữ phủ bì + chỉnh tấm tiếp giáp */
+const _spCommit2=spCommit;spCommit=function(d){const sp=TS.sp;if(!sp||sp.c.kind!=='thk'||Math.abs(d)<.01)return _spCommit2(d);const items=thickItems();const find=ins=>items.find(it=>it.L.ins===ins);const main=find(sp.L.ins);if(!main||main.c.leaves.length<2)return _spCommit2(d);
+ const tg=[{L:main.L,c:main.c,tn:Math.max(1,sp.opn.t+d)}];for(const p of sp.extra||[]){const it=items.find(x=>M.defs[x.L.ins.def]===p.d0);if(it)tg.push({L:it.L,c:it.c,tn:Math.max(1,p.opn.t+d)})}
+ spRestore(sp);for(const t of tg)t.L.pn=PN.get(t.L.ins);const r=thickCore(tg,0);TS.sp=null;LASTPP=null;endOp(`Độ dày ${Math.round(tg[0].tn*10)/10} mm (giữ phủ bì${r.nb?`, chỉnh ${r.nb} tấm tiếp giáp`:''})`)};
 
 function miniOpts(){const sel2=(id,cur,opts)=>`<select id="${id}">${opts.map(([v,t])=>`<option value="${v}" ${String(cur)===String(v)?'selected':''}>${t}</option>`).join('')}</select>`;let h='';
  if(['qpanel','vancong'].includes(tool))h+=`<label>Dày <input id="o2T" type="number" value="${MT.t}"></label>`;if(tool==='vancong')h+=`<label>Cao <input id="o2H" type="number" value="${MT2.ch}"></label>`;
@@ -2896,10 +2924,10 @@ function routeFiles(fs){const L=[...fs];const pl=L.filter(f=>/\.(js|rb|rbz)$/i.t
 addEventListener('dragover',e=>{e.preventDefault()});addEventListener('drop',e=>{e.preventDefault();if(e.dataTransfer&&e.dataTransfer.files.length)routeFiles(e.dataTransfer.files)});
 document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&(e.key==='PageDown'||e.key==='PageUp')){e.preventDefault();switchDoc((DI+(e.key==='PageDown'?1:DOCS.length-1))%DOCS.length)}if(e.altKey&&/^[1-9]$/.test(e.key)){e.preventDefault();switchDoc(+e.key-1)}});
 addEventListener('beforeunload',()=>{stash();saveLocal()});
-window.MMN={applyHole,PN,MT2,MGROUPS,gopTam,catTheo,mongCai,ngamAmDuong,khuDao,boTatCa,nepOffset,taoMat,fixTam,lamMem,loBan,duoiTam,khoaTruc,stretchDo,makeCompUI,MT,gapAt,panelsIn,collectParts,faceToPanel,checkOverlap,PLUG,addPluginCode,SAMPLES,newDoc,switchDoc,closeDoc,get DOCS(){return DOCS},get DI(){return DI},openMenu,menuFor,pasteClip,copySel,flipSel,get M(){return M},get sel(){return sel},get TS(){return TS},get ctx(){return ctx},get cache(){return cache},runLienKet,runDanNep,ganTemUI,findJoints,lkScope,trimKnife,dimTongThe,magicDim,noiNetHo,timCanhHo,khauMenu,toggleSmart,spStart,hitLeaf,cutLeafLine,holeLeaf,rotAx,alignSel,mirCopy,smartThick,cutLeaf,isoToggle,openRAI,raiPrompt,raiCapture,raiMats,mlPlan,LIBM,libDef,lopt,toggleMLib,serSel,placeMine,polysOfData,hwPlan,exportCNC,drillCsv,cutList,leavesOf,deepHit,setTool,rebuild,proj,walk,setView,fit,undo,intersectSel,openImport,makeGroup,C,placeCam};
+window.MMN={applyHole,PN,MT2,MGROUPS,gopTam,catTheo,mongCai,ngamAmDuong,khuDao,boTatCa,nepOffset,taoMat,fixTam,lamMem,loBan,duoiTam,khoaTruc,stretchDo,makeCompUI,MT,gapAt,panelsIn,collectParts,faceToPanel,checkOverlap,PLUG,addPluginCode,SAMPLES,newDoc,switchDoc,closeDoc,get DOCS(){return DOCS},get DI(){return DI},openMenu,menuFor,pasteClip,copySel,flipSel,get M(){return M},get sel(){return sel},get TS(){return TS},get ctx(){return ctx},get cache(){return cache},runLienKet,runDanNep,ganTemUI,findJoints,lkScope,trimKnife,dimTongThe,magicDim,noiNetHo,timCanhHo,khauMenu,toggleSmart,spStart,hitLeaf,cutLeafLine,holeLeaf,rotAx,alignSel,mirCopy,smartThick:()=>smartThick(),cutLeaf,isoToggle,openRAI,raiPrompt,raiCapture,raiMats,mlPlan,LIBM,libDef,lopt,toggleMLib,serSel,placeMine,polysOfData,hwPlan,exportCNC,drillCsv,cutList,leavesOf,deepHit,setTool,rebuild,proj,walk,setView,fit,undo,intersectSel,openImport,makeGroup,C,placeCam};
 }
 
-setTimeout(()=>{try{const t=document.querySelector("#toast");t.textContent="MMN Vẽ 3D – bản 4.16";t.classList.add("show");setTimeout(()=>t.classList.remove("show"),3000)}catch(e){}},600);
+setTimeout(()=>{try{const t=document.querySelector("#toast");t.textContent="MMN Vẽ 3D – bản 4.16.1";t.classList.add("show");setTimeout(()=>t.classList.remove("show"),3000)}catch(e){}},600);
 </script>
 </body>
 </html>

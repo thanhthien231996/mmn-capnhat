@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="google" content="notranslate">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>MMN Vẽ 3D – bản 4.16.1</title>
+<title>MMN Vẽ 3D – bản 4.16.2</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -221,7 +221,7 @@ table{border-collapse:collapse;width:100%;font-size:13px}th,td{padding:6px 8px;b
 <body>
 <div class="app">
  <div class="top">
-  <div class="logo"><b>MMN</b><span>Vẽ 3D</span><small>Bản 4.16.1</small></div>
+  <div class="logo"><b>MMN</b><span>Vẽ 3D</span><small>Bản 4.16.2</small></div>
   <input id="fname" aria-label="Tên bản vẽ">
   <button class="tb" data-a="new" title="Bản vẽ mới trong tab mới">＋<span class="lb">Mới</span></button>
   <button class="tb" data-a="open" title="Mở bản vẽ .json, hoặc nhập .dae/.obj xuất từ SketchUp">📂<span class="lb">Mở / Nhập</span></button>
@@ -562,7 +562,7 @@ root.MMNGeo={offsetPts,bool2d,polyArea,circle2,rect2,panelGeo,boxToPanel,regionT
 
 </script>
 <script>
-window.MMN_VER="4.16.1";
+window.MMN_VER="4.16.2";
 /* MMN Vẽ 3D – giao diện & bộ công cụ kiểu SketchUp */
 {
 'use strict';
@@ -1139,7 +1139,7 @@ function editAnn(k,i){const el=$(`#labels [data-ann="${k}:${i}"]`);if(!el)return
  const done=()=>{el.onblur=null;const v=el.textContent.trim();snap();if(k==='t'){if(v)M.texts[i].t=v;else M.texts.splice(i,1)}else{const real=fmt(V3(M.dims[i].a).distanceTo(V3(M.dims[i].b)));M.dims[i].t=v&&v!==real?v:undefined}selAnn=null;endOp()};
  el.onblur=done;el.onkeydown=ev=>{if(ev.key==='Enter'){ev.preventDefault();el.blur()}if(ev.key==='Escape'){el.onblur=null;rebuild()}ev.stopPropagation()}}
 function delAnn(){if(!selAnn)return false;snap();if(selAnn.k==='d')M.dims.splice(selAnn.i,1);else M.texts.splice(selAnn.i,1);selAnn=null;endOp();return true}
-function dimOff(e){const u=TS.b.clone().sub(TS.a).normalize(),vd=new T.Vector3();cam.getWorldDirection(vd);let n=vd.clone().addScaledVector(u,-vd.dot(u));if(n.length()<1e-6)n=AXV.z.clone();n.normalize();const s=scr(e);setRay(s);const q=new T.Vector3();if(!rc.ray.intersectPlane(new T.Plane().setFromNormalAndCoplanarPoint(n,TS.b),q))return TS.o||new T.Vector3();const d=q.sub(TS.b);return d.addScaledVector(u,-d.dot(u))}
+function dimOff(e){const u=TS.b.clone().sub(TS.a).normalize(),vd=new T.Vector3();cam.getWorldDirection(vd);let n=vd.clone().addScaledVector(u,-vd.dot(u));if(n.length()<1e-6)n=AXV.z.clone();n.normalize();const s=scr(e);setRay(s);const q=new T.Vector3();if(!rc.ray.intersectPlane(new T.Plane().setFromNormalAndCoplanarPoint(n,TS.b),q))return TS.o||new T.Vector3();const d=q.sub(TS.b);d.addScaledVector(u,-d.dot(u));if(e.shiftKey||d.length()<1e-6)return d;let best=null,bv=-1;for(const A of[AXV.x,AXV.y,AXV.z]){const c=A.clone().addScaledVector(u,-A.dot(u));if(c.length()<.3)continue;c.normalize();const v=Math.abs(d.dot(c));if(v>bv){bv=v;best=c}}return best?best.multiplyScalar(d.dot(best)):d}
 TOOLS.dim=clicky(e=>{if(!TS.a){const r=infer(e);if(r){TS.a=r.p;TS.ra=makeRef(r)}return}if(!TS.b){const r=infer(e,{from:TS.a});if(!r||r.p.distanceTo(TS.a)<.5)return;TS.b=r.p;TS.rb=makeRef(r);return}
   TS.o=dimOff(e);snap();const d={a:A3(TS.a),b:A3(TS.b),o:A3(TS.o)};if(TS.ra)d.ra=TS.ra;if(TS.rb)d.rb=TS.rb;M.dims.push(d);endOp()},
  e=>{clearTemp();if(!TS.a){showInf(e,infer(e));return}if(!TS.b){const r=infer(e,{from:TS.a});if(!r)return;tLine([TS.a,r.p],axColor(r));showInf(e,r,fmt(r.p.distanceTo(TS.a))+' mm');return}
@@ -2927,7 +2927,7 @@ addEventListener('beforeunload',()=>{stash();saveLocal()});
 window.MMN={applyHole,PN,MT2,MGROUPS,gopTam,catTheo,mongCai,ngamAmDuong,khuDao,boTatCa,nepOffset,taoMat,fixTam,lamMem,loBan,duoiTam,khoaTruc,stretchDo,makeCompUI,MT,gapAt,panelsIn,collectParts,faceToPanel,checkOverlap,PLUG,addPluginCode,SAMPLES,newDoc,switchDoc,closeDoc,get DOCS(){return DOCS},get DI(){return DI},openMenu,menuFor,pasteClip,copySel,flipSel,get M(){return M},get sel(){return sel},get TS(){return TS},get ctx(){return ctx},get cache(){return cache},runLienKet,runDanNep,ganTemUI,findJoints,lkScope,trimKnife,dimTongThe,magicDim,noiNetHo,timCanhHo,khauMenu,toggleSmart,spStart,hitLeaf,cutLeafLine,holeLeaf,rotAx,alignSel,mirCopy,smartThick:()=>smartThick(),cutLeaf,isoToggle,openRAI,raiPrompt,raiCapture,raiMats,mlPlan,LIBM,libDef,lopt,toggleMLib,serSel,placeMine,polysOfData,hwPlan,exportCNC,drillCsv,cutList,leavesOf,deepHit,setTool,rebuild,proj,walk,setView,fit,undo,intersectSel,openImport,makeGroup,C,placeCam};
 }
 
-setTimeout(()=>{try{const t=document.querySelector("#toast");t.textContent="MMN Vẽ 3D – bản 4.16.1";t.classList.add("show");setTimeout(()=>t.classList.remove("show"),3000)}catch(e){}},600);
+setTimeout(()=>{try{const t=document.querySelector("#toast");t.textContent="MMN Vẽ 3D – bản 4.16.2";t.classList.add("show");setTimeout(()=>t.classList.remove("show"),3000)}catch(e){}},600);
 </script>
 </body>
 </html>

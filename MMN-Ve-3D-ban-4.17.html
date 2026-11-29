@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="google" content="notranslate">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>MMN Vẽ 3D – bản 4.16.2</title>
+<title>MMN Vẽ 3D – bản 4.17</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -216,12 +216,71 @@ table{border-collapse:collapse;width:100%;font-size:13px}th,td{padding:6px 8px;b
 @media(max-width:900px){.app{grid-template-columns:auto minmax(0,1fr)}.side{position:fixed;right:0;top:0;bottom:0;width:min(320px,88vw);z-index:15;transform:translateX(100%);transition:transform .2s;box-shadow:-10px 0 30px #0003}.side.open{transform:none}.sidebtn{display:inline-flex}}
 @media(max-width:600px){.app{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto auto minmax(0,1fr) auto auto}.tools{grid-row:6;flex-direction:row;overflow-x:auto;border-right:0;border-top:1px solid var(--line)}.status{grid-row:7}#hint{display:none}.tb .lb{display:none}}
 @media(prefers-reduced-motion:reduce){.side,.toast{transition:none}}
+/* ===== RIBBON ===== */
+.app{position:relative;grid-template-rows:auto auto auto auto auto minmax(0,1fr) auto}
+.top{grid-row:1}.rib{grid-row:2}.tabbar{grid-row:3}.mtbar{grid-row:4}.opts{grid-row:5}.tools,.view,.side{grid-row:6}.status{grid-row:7}
+@media(max-width:600px){.app{grid-template-rows:auto auto auto auto auto minmax(0,1fr) auto auto}.tools{grid-row:7}.status{grid-row:8}}
+body.rbon .top>.tb:not(.rbkeep),body.rbon .top>.sep{display:none}
+body.rbon .top{padding:4px 8px 0;gap:4px;align-items:stretch}
+body.rbon .top>*{align-self:center}
+body.rbon .logo span,body.rbon .logo small{display:none}
+body.rbon #fname{width:150px}
+#ribBtn{display:none}body:not(.rbon) #ribBtn{display:inline-flex}
+.rib{grid-column:1/-1;display:flex;align-items:stretch;padding:4px 6px 1px;background:var(--panel);border-bottom:1px solid var(--line);overflow-x:auto;overflow-y:hidden;scrollbar-width:thin;min-height:88px;box-sizing:border-box}
+body:not(.rbon) .rib,body.rbon.rbmin .rib:not(.float){display:none}
+.rib.float{position:absolute;left:0;right:0;top:0;z-index:40;box-shadow:0 14px 30px #0003}
+.rg{display:flex;flex-direction:column;padding:0 6px;border-right:1px solid var(--line);flex:none}.rg:last-child{border-right:0}
+.rgb{display:flex;align-items:flex-start;gap:2px;flex:1}
+.rgl{font-size:10.5px;color:var(--mute);text-align:center;padding:1px 0 2px;white-space:nowrap}
+.rbb{border:1px solid transparent;background:none;color:var(--ink);border-radius:6px;cursor:pointer;font:inherit;padding:0}
+.rbb:hover{background:var(--soft);border-color:var(--line)}
+.rbb.on{background:var(--accs);border-color:var(--acc);color:var(--acc)}
+.rbb i{font-style:normal;display:grid;place-items:center;line-height:1;flex:none}
+.rbb svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.rbb.big{display:flex;flex-direction:column;align-items:center;width:60px;height:64px;padding:5px 2px 2px;gap:4px}
+.rbb.big i{width:24px;height:24px;font-size:19px}
+.rbb.big span{font-size:11px;line-height:1.15;text-align:center;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;max-width:58px}
+.rcol{display:flex;flex-direction:column;gap:1px}
+.rbb.sm{display:flex;align-items:center;gap:5px;height:21px;padding:0 7px 0 3px;white-space:nowrap;font-size:12px}
+.rbb.sm i{width:16px;height:16px;font-size:13px}
+.rbempty{max-width:420px;font-size:12.5px;color:var(--mute);padding:10px 6px;white-space:normal}
+.rib.drop{background:var(--accs)}
+.qat{display:none;align-items:center;gap:1px;flex:none;padding:0 4px;margin:0 2px;border-left:1px solid var(--line);border-right:1px solid var(--line);min-height:30px}
+.rbon .qat{display:flex}
+.qat .rbb{width:30px;height:30px;justify-content:center;padding:0}.qat .rbb i{width:18px;height:18px;font-size:15px}.qat .rbb span{display:none}
+.qat.drop{background:var(--accs)}.qhint{font-size:11px;color:var(--mute);padding:0 4px}
+.rtabs{display:none;align-items:flex-end;gap:1px;flex:none;align-self:stretch!important}
+.rbon .rtabs{display:flex}
+.rtab{border:0;background:none;color:var(--ink);padding:7px 9px 6px;border-radius:7px 7px 0 0;font:inherit;font-size:13.5px;cursor:pointer;white-space:nowrap;border-bottom:2px solid transparent}
+.rtab:hover{background:var(--soft)}
+.rtab.on{color:var(--acc);border-bottom-color:var(--acc);font-weight:600}
+.rtab.drop{background:var(--accs)}.rtab.rmin{color:var(--mute);padding:7px 7px 6px}
+.rfill{flex:1 1 0;min-width:6px}
+.rsrch{display:none;flex:none;position:relative}.rbon .rsrch{display:block}
+.rsrch span{position:absolute;left:10px;top:50%;transform:translateY(-50%);font-size:12px;opacity:.7;pointer-events:none}
+#rbq{width:190px;height:32px;box-sizing:border-box;border:1px solid var(--line);border-radius:16px;padding:0 12px 0 30px;background:var(--bg);color:var(--ink);font:inherit;font-size:13px;transition:width .15s}
+#rbq:focus{width:260px;outline:2px solid var(--acc);outline-offset:-1px}
+#rbTheme{width:34px;justify-content:center;padding:0}
+#rbtip{position:fixed;z-index:300;max-width:310px;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:9px;box-shadow:0 10px 28px #0004;padding:8px 11px;font-size:12.5px;pointer-events:none;display:none;line-height:1.4}
+#rbtip b{font-size:13px}#rbtip kbd{position:static;font:600 11px/1 system-ui;background:var(--soft);border:1px solid var(--line);border-radius:4px;padding:2px 5px;color:var(--ink)}
+#rbtip .p{color:var(--acc);font-size:11px;margin-top:2px}#rbtip p{margin:5px 0 0}#rbtip small{display:block;margin-top:6px;color:var(--mute);font-size:10.5px}
+.rbmenu{position:fixed;z-index:310;display:none;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:10px;box-shadow:0 12px 30px #0004;padding:4px;min-width:240px}
+.rbmenu .rmh{padding:6px 10px 5px;font-weight:600;font-size:13px;border-bottom:1px solid var(--line);margin-bottom:3px}.rbmenu .rmh small{display:block;font-weight:400;color:var(--mute);font-size:11px}
+.rbmenu button{display:block;width:100%;text-align:left;border:0;background:none;color:var(--ink);padding:7px 10px;border-radius:6px;font:inherit;font-size:13px;cursor:pointer}.rbmenu button:hover{background:var(--soft)}
+.rbqr{position:fixed;z-index:305;display:none;width:360px;max-height:70vh;overflow-y:auto;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:11px;box-shadow:0 14px 34px #0004;padding:4px}
+.rq{display:grid;grid-template-columns:22px 1fr auto;grid-template-rows:auto auto;column-gap:8px;width:100%;text-align:left;border:0;background:none;color:var(--ink);padding:6px 8px;border-radius:7px;font:inherit;cursor:pointer}
+.rq.on{background:var(--accs)}.rq i{grid-row:1/3;font-style:normal;width:20px;height:20px;display:grid;place-items:center;align-self:center}.rq i svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.7}
+.rq .n{font-size:13px}.rq kbd{position:static;font:600 10.5px/1 system-ui;color:var(--mute);align-self:center}.rq .p{grid-column:2/4;font-size:11px;color:var(--mute)}
+.rqf{font-size:11px;color:var(--mute);padding:6px 8px}
+body.rbnoleft .tools{width:0;padding:0;border:0;overflow:hidden}
+@media(max-width:1200px){#rbq{width:140px}.rtab{padding:7px 7px 6px;font-size:13px}}
+@media(max-width:600px){.rsrch{display:none!important}body.rbon #fname{width:100px}.rib{min-height:80px}}
 </style>
 </head>
 <body>
 <div class="app">
  <div class="top">
-  <div class="logo"><b>MMN</b><span>Vẽ 3D</span><small>Bản 4.16.2</small></div>
+  <div class="logo"><b>MMN</b><span>Vẽ 3D</span><small>Bản 4.17</small></div>
   <input id="fname" aria-label="Tên bản vẽ">
   <button class="tb" data-a="new" title="Bản vẽ mới trong tab mới">＋<span class="lb">Mới</span></button>
   <button class="tb" data-a="open" title="Mở bản vẽ .json, hoặc nhập .dae/.obj xuất từ SketchUp">📂<span class="lb">Mở / Nhập</span></button>
@@ -293,6 +352,7 @@ table{border-collapse:collapse;width:100%;font-size:13px}th,td{padding:6px 8px;b
   <li><b>Tỉ lệ (S):</b> chọn đối tượng → hộp bao hiện các ô vuông: ô <i>góc</i> co giãn đều, ô <i>cạnh</i> co 2 chiều, ô <i>mặt</i> (tròn) co 1 chiều. Kéo ô và bắt vào góc/cạnh của vật khác để khớp kích thước, hoặc gõ: <b>1.5</b> = tỉ lệ, <b>1200</b> = kích thước mới (mm), <b>800,600</b> = theo 2 trục, <b>*2</b> = gấp đôi. Ctrl: co quanh tâm · Shift: co đều · Esc: huỷ. Kiểu <i>Thông minh</i> (mặc định) giữ nguyên độ dày ván, bản nẹp và kích thước ≤ 60 mm, lỗ khoan giữ khoảng cách tới mép.</li>
   <li><b>Linh kiện (nút ▦ Linh kiện):</b> kéo thẻ thả vào tủ. <i>Hệ ngăn kéo</i> tạo hộc kèm ray và đánh dấu lỗ ray trên 2 hông + thành hộc; <i>Ray</i> thả ở độ cao muốn lắp; <i>Bản lề</i> thả vào cánh gần cạnh bắt; <i>Tay nắm</i> thả lên mặt cánh/ngăn kéo; <i>Chân</i> và <i>Chốt đợt</i> tự tìm tấm đáy/hông. Bấm (không kéo) vào thẻ để đặt bằng chuột.</li>
   <li><b>Dấu khoan CNC:</b> vòng xanh = lỗ khoan không xuyên, vòng hồng = lỗ xuyên. Xoá linh kiện thì dấu khoan đi kèm tự mất. Xuất <b>DXF CNC</b> (bảng Linh kiện hoặc Bóc tấm): lớp CAT_NGOAI, CAT_LO, KHOAN_D{Ø}_S{sâu}_{A|B}, KHOAN_D{Ø}_XUYEN, POCKET_S{sâu}_{A|B}; mặt B vẽ theo hướng nhìn từ mặt A.</li>
+  <li><b>Giao diện Ribbon:</b> lệnh xếp theo tab Tệp · Vẽ · Sửa · Tủ · Gia công · Kích thước · Hiển thị · Thư viện · Tiện ích. Rê chuột lên nút để xem hướng dẫn. <b>Chuột phải</b> vào nút để ghim vào tab ★ Của tôi hoặc thêm vào thanh truy cập nhanh (cạnh nút Lưu); cũng có thể <b>kéo thả</b> nút vào đó. Đúp chuột vào tên tab hoặc Ctrl+F1 để thu gọn; lăn chuột trên tên tab để chuyển tab. Ô “Tìm lệnh…” góc phải chỉ luôn lệnh nằm ở tab nào. Nút 🌓 đổi sáng/tối. Muốn về kiểu cũ: Hiển thị › Kiểu cổ điển.</li>
   <li><b>Tìm lệnh (Ctrl+K hoặc nút 🔍):</b> gõ tên lệnh, không dấu cũng được (vd "chia deu", "khoet", "ngam") rồi Enter. Lệnh dùng gần đây hiện lên đầu.</li>
   <li><b>Thanh ngữ cảnh:</b> chọn nhóm/mặt/cạnh sẽ hiện thanh nhỏ ngay trên vùng chọn với các lệnh hợp lệ (di chuyển, xoay, lật, gán lớp, xem riêng, bóc tấm…). Tắt/bật qua Tìm lệnh › "thanh ngữ cảnh".</li>
   <li><b>Khối góc nhìn</b> (góc phải vùng vẽ): bấm mặt Trên/Trước/Phải… để chuyển góc nhìn mượt, kéo khối để xoay; ⌂ về Iso, ◫ phối cảnh/song song, ⤢ xem toàn bộ.</li>
@@ -562,7 +622,7 @@ root.MMNGeo={offsetPts,bool2d,polyArea,circle2,rect2,panelGeo,boxToPanel,regionT
 
 </script>
 <script>
-window.MMN_VER="4.16.2";
+window.MMN_VER="4.17";
 /* MMN Vẽ 3D – giao diện & bộ công cụ kiểu SketchUp */
 {
 'use strict';
@@ -2873,6 +2933,149 @@ const _spCommit2=spCommit;spCommit=function(d){const sp=TS.sp;if(!sp||sp.c.kind!
  const tg=[{L:main.L,c:main.c,tn:Math.max(1,sp.opn.t+d)}];for(const p of sp.extra||[]){const it=items.find(x=>M.defs[x.L.ins.def]===p.d0);if(it)tg.push({L:it.L,c:it.c,tn:Math.max(1,p.opn.t+d)})}
  spRestore(sp);for(const t of tg)t.L.pn=PN.get(t.L.ins);const r=thickCore(tg,0);TS.sp=null;LASTPP=null;endOp(`Độ dày ${Math.round(tg[0].tn*10)/10} mm (giữ phủ bì${r.nb?`, chỉnh ${r.nb} tấm tiếp giáp`:''})`)};
 
+/* ====== RIBBON – giao diện kiểu Office (học từ MegaSU): tab theo nhóm việc, thu gọn, ghim nút, truy cập nhanh, tìm lệnh, sáng/tối ====== */
+const RB={tab:'ve',min:false,pins:[],qat:['a:save','a:undo','a:redo'],classic:false,theme:'',noleft:false};
+try{Object.assign(RB,JSON.parse(localStorage.getItem('mmn.rib')||'{}'))}catch(e){}
+const rbSave=()=>{try{localStorage.setItem('mmn.rib',JSON.stringify(RB))}catch(e){}};
+const RBSL={'a:smart':'Thông minh','a:mlib':'Thư viện mô hình','a:mlsave':'Lưu vào thư viện','a:lib':'Linh kiện','a:rai':'Render AI','a:upd':'Cập nhật','a:dxf':'DXF CNC','a:dcsv':'Bảng khoan','a:obj':'Xuất OBJ','a:open':'Mở / Nhập','a:new':'Mới','a:save':'Lưu','a:comp':'Component','a:grp':'Tạo nhóm','a:expl':'Phá nhóm','a:hide':'Ẩn chọn','a:showall':'Hiện đã ẩn','a:inter':'Giao mặt','a:rot90':'Xoay 90°','a:flx':'Lật trục đỏ','a:fly':'Lật trục lục','a:flz':'Lật trục lam','a:delg':'Xoá gióng','a:fit':'Toàn bộ','a:xray':'Xuyên thấu','a:scene':'Lưu cảnh','a:tagm':'Gán lớp','a:tagp':'Bảng lớp','a:scp':'Bảng cảnh','a:medge':'Cạnh mô hình','a:showeb':'Nét nẹp','a:showtem':'Tem mã','a:showd':'Dấu khoan','a:mini':'Mini Tool','a:ctxb':'Thanh ngữ cảnh','a:side':'Bảng phải','a:plug':'Quản lý tiện ích','a:help':'Hướng dẫn','a:selall':'Chọn tất cả','a:undo':'Hoàn tác','a:redo':'Làm lại','t:circle':'Tròn / đa giác','t:follow':'Follow Me','t:move':'Di chuyển','t:tape':'Thước đo','t:dim':'Kích thước','t:text':'Ghi chú','t:orbit':'Xoay cảnh','t:pan':'Dời cảnh','t:select':'Chọn','t:paint':'Tô vật liệu','t:rect':'Chữ nhật','t:line':'Đường thẳng','t:section':'Mặt cắt','r:left':'Thanh trái','r:classic':'Kiểu cổ điển','r:min':'Thu gọn','m:iso':'Xem riêng','m:all':'Hiện tất cả','m:xoay':'Xoay theo trục','m:lat':'Lật / đối xứng','m:dua':'Đũa phép'};
+const RBIC={'a:new':'＋','a:open':'📂','a:save':'💾','a:obj':'⇪','a:dxf':'⌗','a:dcsv':'⋮','a:upd':'⟳','a:undo':'↶','a:redo':'↷','a:selall':'⬚','a:grp':'▣','a:comp':'◈','a:expl':'⇱','a:hide':'◌','a:showall':'◉','a:inter':'⨯','a:delg':'✕','a:viso':'◰','a:vtop':'⊤','a:vbottom':'⊥','a:vfront':'▭','a:vback':'▯','a:vright':'▶','a:vleft':'◀','a:persp':'⬡','a:fit':'⤢','a:xray':'◩','a:scene':'🎬','a:tagm':'◈','a:tagp':'☰','a:scp':'🎞','a:medge':'⬔','a:showeb':'▭','a:showtem':'#','a:showd':'⊙','a:mini':'▤','a:ctxb':'▔','a:side':'◨','a:plug':'🧩','a:help':'?','a:smart':'🧠','a:rai':'✨','a:mlib':'🛋','a:mlsave':'⭳','a:lib':'▦','r:left':'▍','r:classic':'▭','r:min':'▴'};
+const RBMT={ins:'mini',keo:'edgepull',gian:'stretch',do:'domeasure',cattam:'catdoi'};
+const RBTABS=[
+ ['tep','Tệp',[['Bản vẽ',['!a:new','!a:open','!a:save']],['Xuất',['!a:obj','a:dxf','a:dcsv','m:cut']],['Phần mềm',['!a:upd']]]],
+ ['ve','Vẽ',[['Chọn',['!t:select','a:selall']],['Vẽ 2D',['!t:line','!t:rect','!t:circle','!t:arc']],['Dựng khối',['!t:push','!t:offset','!t:follow','!a:smart']],['Tấm',['!m:qpanel','m:f2p','m:taomat','m:vancong']],['Ghi chú',['t:text','t:section']]]],
+ ['sua','Sửa',[['Lịch sử',['!a:undo','!a:redo']],['Biến đổi',['!t:move','!t:rotate','!t:scale']],['Xoay & lật',['a:rot90','m:xoay','m:lat','a:flx','a:fly','a:flz']],['Canh & giao',['m:align','a:inter','m:gop']],['Nhóm',['!a:grp','a:comp','a:expl']],['Xoá',['!t:erase','a:delg']],['Vật liệu',['!t:paint','m:van']]]],
+ ['tu','Tủ',{mg:[0,1,3]}],
+ ['cnc','Gia công',{mg:[2,4]}],
+ ['kt','Kích thước',[['Đo',['!t:tape','!m:do','m:loban']],['Ghi kích thước',['!t:dim','!m:dimtt','m:dimll','m:dimmg']],['Kiểm tra',['!m:ovl','m:canhho','m:fix','m:noinet','m:num','m:khoa']]]],
+ ['xem','Hiển thị',[['Góc nhìn',['!a:viso','a:vtop','a:vfront','a:vright','a:vleft','a:vback','a:vbottom']],['Camera',['!a:fit','a:persp','t:orbit','t:pan']],['Kiểu hiển thị',['!a:xray','a:showeb','a:showtem','a:showd','a:medge']],['Ẩn hiện',['!m:iso','m:all','a:hide','a:showall','m:dua']],['Cảnh & lớp',['a:scene','a:scp','a:tagm','a:tagp']],['Giao diện',['!r:theme','r:left','a:mini','a:ctxb','a:side','r:classic']]]],
+ ['tv','Thư viện',[['Mô hình',['!a:mlib','a:mlsave','a:medge']],['Linh kiện',['!a:lib']],['Render',['!a:rai']]]],
+ ['ti','Tiện ích',{plug:1}],
+ ['my','★ Của tôi',{my:1}]];
+const RBTH={'':['🌓','Theo máy'],light:['☀','Sáng'],dark:['🌙','Tối']};
+function rbSpecial(){return[
+ {id:'r:theme',n:'Giao diện sáng / tối / theo máy',g:'Giao diện',k:'',fn:rbTheme,tip:'Bấm để đổi lần lượt: Theo máy → Sáng → Tối'},
+ {id:'r:left',n:'Ẩn / hiện thanh công cụ bên trái',g:'Giao diện',k:'',fn:()=>{RB.noleft=!RB.noleft;rbSave();rbApply()},tip:'Các công cụ vẫn có đủ trên ribbon – ẩn thanh trái để rộng chỗ vẽ'},
+ {id:'r:classic',n:'Chuyển về giao diện cổ điển (thanh nút cũ)',g:'Giao diện',k:'',fn:()=>{RB.classic=!RB.classic;rbSave();rbApply();toast(RB.classic?'Đã về giao diện cổ điển – bấm nút “Ribbon” trên thanh trên để bật lại':'Đã bật giao diện Ribbon')},tip:'Quay lại hàng nút cũ trên cùng'},
+ {id:'r:min',n:'Thu gọn / mở rộng ribbon',g:'Giao diện',k:'Ctrl+F1',fn:rbToggleMin,tip:'Thu gọn chỉ còn tên tab; bấm tên tab để mở tạm. Đúp chuột vào tên tab cũng được'}]}
+{const cl0=cmdList;cmdList=function(){return cl0().concat(rbSpecial())}}
+let RBC=new Map(),RBPATH={};
+function rbShort(c){if(c.id==='r:theme')return RBTH[RB.theme||''][1];if(c.id==='a:persp')return persp?'Phối cảnh':'Song song';return RBSL[c.id]||String(c.n).replace(/^Góc nhìn /,'').split(/ \(| – |…| \/ (?=[a-zđ])/)[0]}
+function rbIcon(c){const id=c.id,k=id.slice(2);
+ if(id==='r:theme')return RBTH[RB.theme||''][0];
+ if(id.startsWith('t:')&&ICON[k])return`<svg viewBox="0 0 24 24">${ICON[k]}</svg>`;
+ if(id.startsWith('m:')){if(MI[k])return`<svg viewBox="0 0 24 24">${MI[k]}</svg>`;for(const g of MGROUPS){const it=g[1].find(x=>x[0]===k);if(it)return esc(it[1])}}
+ if(id==='a:rot90'&&MI.xoay)return`<svg viewBox="0 0 24 24">${MI.xoay}</svg>`;
+ if(/^a:fl[xyz]$/.test(id)&&MI.lat)return`<svg viewBox="0 0 24 24">${MI.lat}</svg>`;
+ return esc(RBIC[id]||'•')}
+/* bố cục: [tab,[[nhóm,[id…]]]] – '!' = nút lớn */
+function rbLayout(){const L=cmdList();RBC=new Map(L.map(c=>[c.id,c]));RBPATH={};const used=new Set(),out=[];
+ RBTABS.forEach(([,,s])=>{if(Array.isArray(s))s.forEach(([,ids])=>ids.forEach(x=>used.add(x.replace('!',''))))});
+ for(const [tid,tn,s] of RBTABS){let groups=[];
+  if(Array.isArray(s))groups=s.map(([gn,ids])=>[gn,ids]);
+  else if(s.mg)s.mg.forEach(i=>{const g=MGROUPS[i];if(!g)return;const ids=g[1].map(x=>'m:'+x[0]).filter(x=>!used.has(x));ids.forEach((x,j)=>{used.add(x)});groups.push([g[0],ids.map((x,j)=>j<2?'!'+x:x)])});
+  else if(s.plug){groups.push(['Tiện ích',['!a:plug','!a:help']]);const p=L.filter(c=>/^pb?:/.test(c.id)).map(c=>c.id);if(p.length)groups.push(['Plugin đã nạp',p]);
+   const left=L.filter(c=>/^[mt]:/.test(c.id)&&!used.has(c.id)).map(c=>c.id);if(left.length)groups.push(['Khác',left])}
+  else if(s.my){groups.push(['Nút đã ghim',RB.pins.map(x=>'!'+x)]);const rc=RECENT.filter(x=>RBC.has(x)).slice(0,8);if(rc.length)groups.push(['Dùng gần đây',rc])}
+  groups=groups.map(([gn,ids])=>[gn,ids.filter(x=>RBC.has(x.replace('!','')))]).filter(([gn,ids])=>ids.length||s.my);
+  groups.forEach(([gn,ids])=>ids.forEach(x=>{const id=x.replace('!','');if(!RBPATH[id])RBPATH[id]=tn+' › '+gn}));
+  out.push([tid,tn,groups])}
+ return out}
+function rbBtn(id,cls){const c=RBC.get(id);if(!c)return'';return`<button class="rbb ${cls}" data-rid="${esc(id)}" draggable="true" aria-label="${esc(c.n)}"><i>${rbIcon(c)}</i><span>${esc(rbShort(c))}</span></button>`}
+let RBL=[];
+function rbRender(){RBL=rbLayout();if(!RBL.find(t=>t[0]===RB.tab))RB.tab='ve';
+ const tabs=$('#rtabs');if(tabs)tabs.innerHTML=RBL.map(([tid,tn])=>`<button class="rtab ${tid===RB.tab?'on':''}" data-rt="${tid}" role="tab" aria-selected="${tid===RB.tab}">${esc(tn)}</button>`).join('')+`<button class="rtab rmin" id="rbMinB" title="${RB.min?'Mở rộng ribbon (Ctrl+F1)':'Thu gọn ribbon (Ctrl+F1)'}" aria-label="Thu gọn ribbon">${RB.min?'▾':'▴'}</button>`;
+ const T=RBL.find(t=>t[0]===RB.tab),rib=$('#rib');
+ rib.innerHTML=T[2].map(([gn,ids])=>{let h='',col=[];const flush=()=>{if(col.length){h+=`<div class="rcol">${col.join('')}</div>`;col=[]}};
+  ids.forEach(x=>{if(x[0]==='!'){flush();h+=rbBtn(x.slice(1),'big')}else{col.push(rbBtn(x,'sm'));if(col.length===3)flush()}});flush();
+  if(T[0]==='my'&&gn==='Nút đã ghim'&&!ids.length)h=`<div class="rbempty">Chưa có nút nào. <b>Chuột phải</b> vào nút bất kỳ → “Ghim vào ★ Của tôi”, hoặc <b>kéo nút</b> thả vào tab ★ Của tôi.</div>`;
+  return`<div class="rg" data-rg="${esc(gn)}"><div class="rgb">${h}</div><div class="rgl">${esc(gn)}</div></div>`}).join('');
+ const q=$('#qat');if(q)q.innerHTML=RB.qat.map(id=>rbBtn(id,'sm qb')).join('')||'<span class="qhint">Kéo nút vào đây</span>';
+ const th=$('#rbTheme');if(th){th.textContent=RBTH[RB.theme||''][0];th.title='Giao diện: '+RBTH[RB.theme||''][1]+' (bấm để đổi)'}
+ rbRefresh()}
+function rbOn(id){const k=id.slice(2);
+ if(id.startsWith('t:'))return tool===k;
+ if(id.startsWith('m:'))return tool===(RBMT[k]||k);
+ switch(id){case'a:xray':return!!xray;case'a:smart':{const b=$('#smartBtn');return!!(b&&b.classList.contains('on'))}case'a:mini':{const b=$('#miniBtn');return!!(b&&b.classList.contains('on'))}
+  case'a:showeb':return SHOWEB;case'a:showtem':return SHOWTEM;case'a:showd':return SHOWD;case'a:medge':return!!MEDGE;case'a:ctxb':return!!CB.on;case'r:left':return!RB.noleft}return false}
+function rbRefresh(){document.querySelectorAll('.rbb[data-rid]').forEach(b=>{const id=b.dataset.rid;b.classList.toggle('on',rbOn(id));if(id==='a:persp'){const s=b.querySelector('span');const t=persp?'Phối cảnh':'Song song';if(s&&s.textContent!==t)s.textContent=t}})}
+function rbRun(id){const c=RBC.get(id)||cmdList().find(x=>x.id===id);if(!c)return;rbTipHide();rbFloat(false);
+ RECENT=[c.id,...RECENT.filter(x=>x!==c.id)].slice(0,8);try{localStorage.setItem('mmn-recent',JSON.stringify(RECENT))}catch(e){}
+ try{c.fn()}catch(e){console.error(e);toast('Lỗi: '+e.message)}
+ if(RB.tab==='my'||/^r:/.test(id))rbRender();else rbRefresh()}
+function rbTheme(){const o=['','light','dark'];RB.theme=o[(o.indexOf(RB.theme||'')+1)%3];rbSave();rbApplyTheme();rbRender();toast('Giao diện: '+RBTH[RB.theme][1])}
+function rbApplyTheme(){const r=document.documentElement;if(RB.theme)r.setAttribute('data-theme',RB.theme);else r.removeAttribute('data-theme')}
+function rbToggleMin(){RB.min=!RB.min;rbSave();rbFloat(false);rbApply()}
+function rbFloat(on){const rib=$('#rib');if(!rib)return;if(on&&RB.min)rib.classList.add('float');else rib.classList.remove('float')}
+function rbApply(){const B=document.body;B.classList.toggle('rbon',!RB.classic);B.classList.toggle('rbmin',!!RB.min);B.classList.toggle('rbnoleft',!!RB.noleft);rbApplyTheme();rbRender();setTimeout(()=>window.dispatchEvent(new Event('resize')),0)}
+/* tooltip giàu thông tin */
+let RBT=null;
+function rbTipShow(b){const c=RBC.get(b.dataset.rid);if(!c)return;const t=$('#rbtip');const pin=RB.pins.includes(c.id);
+ t.innerHTML=`<b>${esc(c.n)}</b>${c.k?` <kbd>${esc(c.k)}</kbd>`:''}<div class="p">${esc(RBPATH[c.id]||c.g)}</div>${c.tip?`<p>${esc(c.tip)}</p>`:''}<small>Chuột phải: ${pin?'bỏ ghim':'ghim'} · thêm vào truy cập nhanh · kéo thả để sắp xếp</small>`;
+ t.style.display='block';const r=b.getBoundingClientRect(),w=t.offsetWidth,h=t.offsetHeight;let x=Math.max(6,Math.min(innerWidth-w-6,r.left)),y=r.bottom+6;if(y+h>innerHeight-6)y=Math.max(6,r.top-h-6);t.style.left=x+'px';t.style.top=y+'px'}
+function rbTipHide(){clearTimeout(RBT);RBT=null;const t=$('#rbtip');if(t)t.style.display='none'}
+function rbMenu(x,y,id){const c=RBC.get(id);if(!c)return;rbTipHide();const m=$('#rbmenu');const pin=RB.pins.includes(id),q=RB.qat.includes(id);
+ const it=[[pin?'☆ Bỏ ghim khỏi ★ Của tôi':'★ Ghim vào ★ Của tôi',()=>{RB.pins=pin?RB.pins.filter(z=>z!==id):[...RB.pins,id]}],[q?'⚡ Bỏ khỏi thanh truy cập nhanh':'⚡ Thêm vào thanh truy cập nhanh',()=>{RB.qat=q?RB.qat.filter(z=>z!==id):[...RB.qat,id]}],['▸ Chạy lệnh',()=>rbRun(id)],[RB.min?'▾ Mở rộng ribbon':'▴ Thu gọn ribbon',rbToggleMin]];
+ const p=RBPATH[id];m.innerHTML=`<div class="rmh">${esc(rbShort(c))}${p?`<small>${esc(p)}</small>`:''}</div>`+it.map((a,i)=>`<button data-mi="${i}">${esc(a[0])}</button>`).join('');m.style.display='block';
+ m.style.left=Math.min(x,innerWidth-m.offsetWidth-6)+'px';m.style.top=Math.min(y,innerHeight-m.offsetHeight-6)+'px';
+ m.querySelectorAll('[data-mi]').forEach(b=>b.onclick=()=>{m.style.display='none';it[+b.dataset.mi][1]();rbSave();rbRender()})}
+/* tìm lệnh ngay trên ribbon */
+const RQ={R:[],i:0};
+function rbSearch(){const inp=$('#rbq'),box=$('#rbqr');const q=NV(inp.value).trim(),tk=q.split(/\s+/).filter(Boolean);if(!tk.length){box.style.display='none';RQ.R=[];return}
+ if(!RBC.size)rbLayout();
+ RQ.R=[...RBC.values()].map(c=>{const n=NV(c.n),s0=NV(rbShort(c)),h=n+' '+s0+' '+NV(c.g)+' '+NV(c.tip)+' '+NV(c.k)+' '+NV(RBPATH[c.id]);if(!tk.every(t=>h.includes(t)))return null;let s=0;if(n.startsWith(q)||s0.startsWith(q))s+=10;tk.forEach(t=>{if(n.includes(t)||s0.includes(t))s+=3});if(RECENT.includes(c.id))s+=1;return{c,s}}).filter(Boolean).sort((a,b)=>b.s-a.s).slice(0,10).map(x=>x.c);
+ RQ.i=0;rbSearchDraw()}
+function rbSearchDraw(){const inp=$('#rbq'),box=$('#rbqr');const r=inp.getBoundingClientRect();box.style.left=Math.max(6,Math.min(innerWidth-366,r.right-360))+'px';box.style.top=(r.bottom+4)+'px';box.style.display='block';
+ box.innerHTML=RQ.R.length?RQ.R.map((c,i)=>`<button class="rq ${i===RQ.i?'on':''}" data-rq="${i}"><i>${rbIcon(c)}</i><span class="n">${esc(c.n)}</span>${c.k?`<kbd>${esc(c.k)}</kbd>`:''}<span class="p">📍 ${esc(RBPATH[c.id]||c.g)}</span></button>`).join('')+'<div class="rqf">↑↓ chọn · Enter chạy · Esc đóng · gõ không dấu cũng được</div>':'<div class="rqf">Không tìm thấy lệnh</div>';
+ box.querySelectorAll('[data-rq]').forEach(b=>{b.onmousedown=e=>{e.preventDefault();rbSearchRun(+b.dataset.rq)};b.onmousemove=()=>{if(RQ.i!==+b.dataset.rq){RQ.i=+b.dataset.rq;box.querySelectorAll('.rq').forEach((x,j)=>x.classList.toggle('on',j===RQ.i))}}})}
+function rbSearchRun(i){const c=RQ.R[i];if(!c)return;const inp=$('#rbq');inp.value='';$('#rbqr').style.display='none';inp.blur();rbRun(c.id);
+ const p=RBPATH[c.id];if(p)toast('Lệnh này nằm ở: '+p)}
+function initRibbon(){const top=$('.top');if(!top||$('#rib'))return;
+ const rib=document.createElement('div');rib.className='rib';rib.id='rib';rib.setAttribute('role','toolbar');rib.setAttribute('aria-label','Ribbon');top.after(rib);
+ const fn=$('#fname');const frag=document.createElement('div');frag.className='rbtop';
+ fn.insertAdjacentHTML('afterend',`<div class="qat" id="qat" title="Thanh truy cập nhanh – kéo nút vào đây"></div><div class="rtabs" id="rtabs" role="tablist"></div><div class="rfill"></div><div class="rsrch"><span>🔍</span><input id="rbq" placeholder="Tìm lệnh…" autocomplete="off" aria-label="Tìm lệnh trên ribbon"></div><button class="tb rbkeep" id="rbTheme"></button>`);
+ top.insertAdjacentHTML('beforeend',`<button class="tb" id="ribBtn" title="Bật giao diện Ribbon">▦<span class="lb">Ribbon</span></button>`);
+ top.querySelectorAll('[data-a="help"],.sidebtn').forEach(b=>b.classList.add('rbkeep'));
+ document.body.insertAdjacentHTML('beforeend','<div id="rbtip" role="tooltip"></div><div id="rbmenu" class="rbmenu"></div><div id="rbqr" class="rbqr"></div>');
+ $('#ribBtn').onclick=()=>{RB.classic=false;rbSave();rbApply()};$('#rbTheme').onclick=rbTheme;
+ /* bấm nút */
+ const onClick=e=>{const b=e.target.closest('.rbb[data-rid]');if(b){rbRun(b.dataset.rid);return}const t=e.target.closest('[data-rt]');if(t){if(RB.tab===t.dataset.rt&&RB.min&&rib.classList.contains('float')){rbFloat(false);return}RB.tab=t.dataset.rt;rbSave();rbRender();rbFloat(true);return}if(e.target.closest('#rbMinB'))rbToggleMin()};
+ rib.addEventListener('click',onClick);$('#rtabs').addEventListener('click',onClick);$('#qat').addEventListener('click',onClick);
+ $('#rtabs').addEventListener('dblclick',e=>{if(e.target.closest('[data-rt]'))rbToggleMin()});
+ /* lăn chuột trên tab để chuyển tab như Office */
+ $('#rtabs').addEventListener('wheel',e=>{if(!e.target.closest('[data-rt]'))return;e.preventDefault();const i=RBL.findIndex(t=>t[0]===RB.tab),n=(i+(e.deltaY>0?1:-1)+RBL.length)%RBL.length;RB.tab=RBL[n][0];rbSave();rbRender()},{passive:false});
+ /* tooltip + chuột phải */
+ const over=e=>{const b=e.target.closest('.rbb[data-rid]');if(!b)return;clearTimeout(RBT);RBT=setTimeout(()=>rbTipShow(b),450)};
+ const out=e=>{const b=e.target.closest('.rbb[data-rid]');if(b&&!b.contains(e.relatedTarget))rbTipHide()};
+ const ctxm=e=>{const b=e.target.closest('.rbb[data-rid]');if(!b)return;e.preventDefault();e.stopPropagation();rbMenu(e.clientX,e.clientY,b.dataset.rid)};
+ [rib,$('#qat')].forEach(el=>{el.addEventListener('mouseover',over);el.addEventListener('mouseout',out);el.addEventListener('contextmenu',ctxm)});
+ rib.addEventListener('scroll',rbTipHide);
+ /* kéo thả: ghim vào Của tôi / truy cập nhanh / sắp xếp */
+ let DRG=null;
+ document.addEventListener('dragstart',e=>{const b=e.target.closest&&e.target.closest('.rbb[data-rid]');if(!b)return;DRG={id:b.dataset.rid,qat:!!b.closest('#qat'),my:RB.tab==='my'&&!!b.closest('#rib')};rbTipHide();try{e.dataTransfer.setData('text/plain',DRG.id);e.dataTransfer.effectAllowed='copyMove'}catch(er){}});
+ document.addEventListener('dragend',()=>{DRG=null;document.querySelectorAll('.drop').forEach(x=>x.classList.remove('drop'))});
+ const target=e=>{if(!DRG)return null;const q=e.target.closest&&e.target.closest('#qat');if(q)return{k:'qat',el:q};const t=e.target.closest&&e.target.closest('[data-rt="my"]');if(t)return{k:'my',el:t};if(RB.tab==='my'){const r=e.target.closest&&e.target.closest('#rib');if(r)return{k:'my',el:r}}return null};
+ document.addEventListener('dragover',e=>{const t=target(e);document.querySelectorAll('.drop').forEach(x=>{if(!t||x!==t.el)x.classList.remove('drop')});if(!t)return;e.preventDefault();t.el.classList.add('drop')});
+ document.addEventListener('drop',e=>{const t=target(e);if(!t)return;e.preventDefault();const id=DRG.id;const list=t.k==='qat'?RB.qat:RB.pins;const ob=e.target.closest('.rbb[data-rid]');let at=ob?list.indexOf(ob.dataset.rid):-1;
+  const from=list.indexOf(id);if(from>=0){list.splice(from,1);if(at>from)at--}if(at<0)list.push(id);else list.splice(at,0,id);
+  rbSave();rbRender();toast(t.k==='qat'?'Đã thêm vào thanh truy cập nhanh':'Đã ghim vào ★ Của tôi');DRG=null});
+ /* kéo nút ra khỏi thanh truy cập nhanh để bỏ */
+ $('#qat').addEventListener('dragend',e=>{const b=e.target.closest('.rbb');if(!b)return;const r=$('#qat').getBoundingClientRect();if(e.clientY>r.bottom+40){RB.qat=RB.qat.filter(z=>z!==b.dataset.rid);rbSave();rbRender()}});
+ /* đóng nổi / menu */
+ document.addEventListener('pointerdown',e=>{const m=$('#rbmenu');if(m.style.display==='block'&&!m.contains(e.target))m.style.display='none';if(rib.classList.contains('float')&&!rib.contains(e.target)&&!e.target.closest('#rtabs'))rbFloat(false);rbTipHide()},true);
+ /* ô tìm */
+ const inp=$('#rbq');inp.oninput=rbSearch;inp.onfocus=()=>{if(inp.value)rbSearch()};inp.onblur=()=>setTimeout(()=>{$('#rbqr').style.display='none'},120);
+ inp.onkeydown=e=>{e.stopPropagation();if(e.key==='Escape'){inp.value='';$('#rbqr').style.display='none';inp.blur()}if(e.key==='ArrowDown'&&RQ.R.length){e.preventDefault();RQ.i=Math.min(RQ.R.length-1,RQ.i+1);rbSearchDraw()}if(e.key==='ArrowUp'&&RQ.R.length){e.preventDefault();RQ.i=Math.max(0,RQ.i-1);rbSearchDraw()}if(e.key==='Enter'){e.preventDefault();rbSearchRun(RQ.i)}};
+ inp.onkeyup=e=>e.stopPropagation();
+ document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key==='F1'){e.preventDefault();rbToggleMin()}if(e.key==='Escape'){rbFloat(false);$('#rbmenu').style.display='none'}},true);
+ /* đồng bộ trạng thái bật/tắt */
+ {const st0=setTool;setTool=function(t){const r=st0.apply(this,arguments);rbRefresh();return r}}
+ let rq=0;const later=()=>{if(rq)return;rq=requestAnimationFrame(()=>{rq=0;rbRefresh()})};
+ const mo=new MutationObserver(later);['#xrayBtn','#smartBtn','#miniBtn','#perspBtn'].forEach(s=>{const b=$(s);if(b)mo.observe(b,{attributes:true,childList:true,characterData:true,subtree:true})});
+ document.addEventListener('keyup',later);document.addEventListener('pointerup',()=>setTimeout(later,0));
+ addEventListener('resize',()=>{rbTipHide();$('#rbqr').style.display='none'});
+ if(RB.v!==1){RB.v=1;rbSave();try{if(TB.pos!=='hidden'){TB.pos='hidden';saveTB();setTimeout(()=>toast('Đã chuyển sang giao diện Ribbon – Mini Tool nằm ở tab Tủ, Gia công, Kích thước (bật lại thanh cũ ở Hiển thị › Mini Tool)'),800)}}catch(e){}}
+ rbApply()}
+
 function miniOpts(){const sel2=(id,cur,opts)=>`<select id="${id}">${opts.map(([v,t])=>`<option value="${v}" ${String(cur)===String(v)?'selected':''}>${t}</option>`).join('')}</select>`;let h='';
  if(['qpanel','vancong'].includes(tool))h+=`<label>Dày <input id="o2T" type="number" value="${MT.t}"></label>`;if(tool==='vancong')h+=`<label>Cao <input id="o2H" type="number" value="${MT2.ch}"></label>`;
  if(['canh','nk'].includes(tool))h+=`<label>Kiểu lắp ${sel2('o2K',MT2.dk,[['phu','Phủ ngoài'],['lot','Lọt lòng']])}</label><label>Dày <input id="o2T" type="number" value="${MT.t}"></label><label>Khe <input id="o2G" type="number" value="${MT2.gap}"></label>`;
@@ -2917,7 +3120,7 @@ try{const t=JSON.parse(localStorage.getItem('mmn-ve-3d-tabs')||'null');if(t&&Arr
 if(!DOCS.length){try{const d=JSON.parse(localStorage.getItem('mmn-ve-3d')||'null');if(d&&d.root&&d.root.v)DOCS.push({M:Object.assign(blank(),d),hist:[],fut:[],ctx:[]})}catch(e){}}
 if(!DOCS.length){sample();DOCS.push({M,hist:[],fut:[],ctx:[]})}
 setBg();resize();loadDoc(DI);bootPlugins();
-initCube();initCmdk();$('#mlibBtn').onclick=()=>toggleMLib();$('#raiBtn').onclick=()=>openRAI();{const u=$('#updBtn');if(u)u.onclick=openUpdate}{const b=$('#smartBtn');if(b){b.classList.toggle('on',SMART);b.onclick=toggleSmart}}$('#libBtn').onclick=()=>toggleLib();$('#ctDxf').onclick=exportCNC;$('#ctDrill').onclick=drillCsv;renderScenes();$('#ckBtn').onclick=openCmdk;$('#viewBtn').onclick=e=>{const r=e.currentTarget.getBoundingClientRect();openMenuAt(r.left,r.bottom+4,[['Iso','',()=>setViewAnim('iso')],['Trên','',()=>setViewAnim('top')],['Dưới','',()=>setViewAnim('bottom')],['Trước','',()=>setViewAnim('front')],['Sau','',()=>setViewAnim('back')],['Phải','',()=>setViewAnim('right')],['Trái','',()=>setViewAnim('left')],'-',['Lưu thành cảnh','',addScene]])};$('#sum').onclick=cutList;updSum();
+initCube();initCmdk();try{initRibbon()}catch(e){console.error(e)}$('#mlibBtn').onclick=()=>toggleMLib();$('#raiBtn').onclick=()=>openRAI();{const u=$('#updBtn');if(u)u.onclick=openUpdate}{const b=$('#smartBtn');if(b){b.classList.toggle('on',SMART);b.onclick=toggleSmart}}$('#libBtn').onclick=()=>toggleLib();$('#ctDxf').onclick=exportCNC;$('#ctDrill').onclick=drillCsv;renderScenes();$('#ckBtn').onclick=openCmdk;$('#viewBtn').onclick=e=>{const r=e.currentTarget.getBoundingClientRect();openMenuAt(r.left,r.bottom+4,[['Iso','',()=>setViewAnim('iso')],['Trên','',()=>setViewAnim('top')],['Dưới','',()=>setViewAnim('bottom')],['Trước','',()=>setViewAnim('front')],['Sau','',()=>setViewAnim('back')],['Phải','',()=>setViewAnim('right')],['Trái','',()=>setViewAnim('left')],'-',['Lưu thành cảnh','',addScene]])};$('#sum').onclick=cutList;updSum();
 MT.open=TB.pos!=='hidden';$('#miniBtn').classList.toggle('on',MT.open);renderMini();
 [view,$('.app'),document.scrollingElement].forEach(el=>el&&el.addEventListener('scroll',()=>{if(el.scrollLeft||el.scrollTop){el.scrollLeft=0;el.scrollTop=0}}));
 function routeFiles(fs){const L=[...fs];const pl=L.filter(f=>/\.(js|rb|rbz)$/i.test(f.name));if(pl.length)handlePlugFiles(pl);const o=L.find(f=>/\.(json|dae|obj)$/i.test(f.name));if(o){const dt=new DataTransfer();dt.items.add(o);$('#fileIn').files=dt.files;$('#fileIn').dispatchEvent(new Event('change'))}}
@@ -2927,7 +3130,7 @@ addEventListener('beforeunload',()=>{stash();saveLocal()});
 window.MMN={applyHole,PN,MT2,MGROUPS,gopTam,catTheo,mongCai,ngamAmDuong,khuDao,boTatCa,nepOffset,taoMat,fixTam,lamMem,loBan,duoiTam,khoaTruc,stretchDo,makeCompUI,MT,gapAt,panelsIn,collectParts,faceToPanel,checkOverlap,PLUG,addPluginCode,SAMPLES,newDoc,switchDoc,closeDoc,get DOCS(){return DOCS},get DI(){return DI},openMenu,menuFor,pasteClip,copySel,flipSel,get M(){return M},get sel(){return sel},get TS(){return TS},get ctx(){return ctx},get cache(){return cache},runLienKet,runDanNep,ganTemUI,findJoints,lkScope,trimKnife,dimTongThe,magicDim,noiNetHo,timCanhHo,khauMenu,toggleSmart,spStart,hitLeaf,cutLeafLine,holeLeaf,rotAx,alignSel,mirCopy,smartThick:()=>smartThick(),cutLeaf,isoToggle,openRAI,raiPrompt,raiCapture,raiMats,mlPlan,LIBM,libDef,lopt,toggleMLib,serSel,placeMine,polysOfData,hwPlan,exportCNC,drillCsv,cutList,leavesOf,deepHit,setTool,rebuild,proj,walk,setView,fit,undo,intersectSel,openImport,makeGroup,C,placeCam};
 }
 
-setTimeout(()=>{try{const t=document.querySelector("#toast");t.textContent="MMN Vẽ 3D – bản 4.16.2";t.classList.add("show");setTimeout(()=>t.classList.remove("show"),3000)}catch(e){}},600);
+setTimeout(()=>{try{const t=document.querySelector("#toast");t.textContent="MMN Vẽ 3D – bản 4.17";t.classList.add("show");setTimeout(()=>t.classList.remove("show"),3000)}catch(e){}},600);
 </script>
 </body>
 </html>

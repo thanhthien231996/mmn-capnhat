@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="google" content="notranslate">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>MMN Vẽ 3D – bản 4.17</title>
+<title>MMN Vẽ 3D – bản 4.18</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -275,12 +275,50 @@ body:not(.rbon) .rib,body.rbon.rbmin .rib:not(.float){display:none}
 body.rbnoleft .tools{width:0;padding:0;border:0;overflow:hidden}
 @media(max-width:1200px){#rbq{width:140px}.rtab{padding:7px 7px 6px;font-size:13px}}
 @media(max-width:600px){.rsrch{display:none!important}body.rbon #fname{width:100px}.rib{min-height:80px}}
+/* ===== thanh lệnh nổi / thẻ gợi ý / style (học isHUM) ===== */
+.thd{position:absolute;top:10px;left:50%;transform:translateX(-50%);z-index:8;display:none;align-items:center;gap:8px;max-width:calc(100% - 190px);padding:5px 6px 5px 10px;background:color-mix(in srgb,var(--panel) 94%,transparent);border:1px solid var(--line);border-radius:12px;box-shadow:0 6px 20px #0002;backdrop-filter:blur(6px);font-size:13px;flex-wrap:nowrap}
+.thd>i{font-style:normal;width:22px;height:22px;display:grid;place-items:center;color:var(--acc);font-size:17px;flex:none}
+.thd>i svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.thd .tn{font-weight:700;letter-spacing:.2px;text-transform:uppercase;font-size:12.5px;white-space:nowrap;padding-right:8px;border-right:1px solid var(--line)}
+.thd .tn small{display:block;text-transform:none;font-weight:400;color:var(--mute);font-size:10.5px;letter-spacing:0}
+.thd .tc{font-size:12px;color:var(--acc);background:var(--accs);border-radius:20px;padding:3px 9px;white-space:nowrap}
+.thd #opts{display:flex;flex-wrap:nowrap;align-items:center;gap:10px;padding:0;margin:0;border:0;background:none;min-height:0;grid-row:auto;overflow-x:auto;min-width:0;flex:0 1 auto;font-size:12.5px}
+.thd #opts input[type=checkbox]{width:15px;height:15px;min-width:0;padding:0}.thd #opts input:not([type=checkbox]),.thd #opts select{height:28px;font-size:12.5px}.thd #opts label{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.thd #opts .stat{display:none}
+.thd #opts:empty{display:none}
+.thx{border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:8px;padding:5px 9px;font:inherit;font-size:12.5px;cursor:pointer;white-space:nowrap}
+.thx:hover{border-color:var(--acc);color:var(--acc)}.thx kbd{font:600 10px/1 system-ui;border:1px solid var(--line);border-radius:3px;padding:1px 3px;margin-left:3px;position:static}
+.hcard{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);z-index:7;display:none;flex-wrap:wrap;align-items:center;gap:6px 16px;max-width:min(860px,calc(100% - 200px));padding:8px 34px 8px 14px;background:color-mix(in srgb,var(--panel) 93%,transparent);border:1px solid var(--line);border-radius:12px;box-shadow:0 6px 22px #0002;backdrop-filter:blur(6px);font-size:12.5px;color:var(--ink)}
+.hci{display:inline-flex;align-items:center;gap:6px;line-height:1.3}
+.hci kbd{position:static;font:600 11px/1 system-ui;background:var(--soft);border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:3px 6px;color:var(--ink);white-space:nowrap}
+.hci kbd.num{color:var(--acc)}.hci em{font-style:normal;color:var(--mute);font-size:11px}
+.hci .ms{position:relative;display:inline-block;width:14px;height:18px;color:var(--ink);flex:none}.hci .ms svg{width:100%;height:100%}
+.hci .ms b{position:absolute;right:-9px;bottom:-3px;font-size:9px;color:var(--acc)}.hci .ms:has(b){margin-right:8px}
+body.rbon.hcon #hint{display:none}
+.hci .dot{font-style:normal;color:var(--acc)}
+.hcx{position:absolute;right:6px;top:6px;border:0;background:none;color:var(--mute);font-size:17px;line-height:1;cursor:pointer;padding:2px 5px;border-radius:5px}.hcx:hover{background:var(--soft);color:var(--ink)}
+.hcpill{position:absolute;right:12px;bottom:14px;z-index:7;display:none;align-items:center;gap:4px;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:20px;padding:5px 11px;font:inherit;font-size:12px;cursor:pointer;box-shadow:0 3px 12px #0002}
+.rbstat{font-size:12px;color:var(--ink);margin-left:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rbstat b{color:var(--acc);font-weight:600}
+.styp{position:absolute;right:12px;top:58px;z-index:9;display:none;flex-direction:column;width:330px;max-height:calc(100% - 80px);background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:12px;box-shadow:0 14px 34px #0003;font-size:13px}
+.styp .sh{display:flex;align-items:center;gap:8px;padding:10px 10px 8px 14px;border-bottom:1px solid var(--line)}.styp .sh b{flex:1}
+.styp select{font:inherit;font-size:12.5px;border:1px solid var(--line);border-radius:7px;padding:4px 6px;background:var(--bg);color:var(--ink)}
+.styp .sx{border:0;background:none;color:var(--mute);font-size:19px;cursor:pointer;line-height:1}
+.styp .sb{overflow-y:auto;padding:4px 14px 8px}
+.styp .sg{font-size:11px;font-weight:700;color:var(--acc);text-transform:uppercase;letter-spacing:.5px;margin:12px 0 4px}
+.styp .sr{display:grid;grid-template-columns:1fr 34px 92px;align-items:center;gap:8px;padding:4px 0}
+.styp .sr input[type=color]{width:30px;height:22px;border:1px solid var(--line);border-radius:5px;padding:0;background:none;cursor:pointer}
+.styp input[type=range]{width:92px;accent-color:var(--acc)}
+.styp .sc{display:flex;align-items:center;gap:6px;padding:4px 0;border:0;background:none;border-radius:0;min-height:0;box-shadow:none}.styp .sc input{accent-color:var(--acc)}
+.styp .sn{margin:-2px 0 2px;font-size:11px;color:var(--mute)}.styp .sn:empty{display:none}
+.styp .sf{display:flex;align-items:center;justify-content:space-between;padding:8px 14px 10px;border-top:1px solid var(--line);font-size:11.5px}
+.rq.pt i{color:var(--acc)}
+@media(max-width:600px){.thd{max-width:calc(100% - 20px);top:6px}.hcard{max-width:calc(100% - 20px);bottom:8px;font-size:11.5px}.styp{right:6px;left:6px;width:auto;top:6px}.rbstat{display:none}}
 </style>
 </head>
 <body>
 <div class="app">
  <div class="top">
-  <div class="logo"><b>MMN</b><span>Vẽ 3D</span><small>Bản 4.17</small></div>
+  <div class="logo"><b>MMN</b><span>Vẽ 3D</span><small>Bản 4.18</small></div>
   <input id="fname" aria-label="Tên bản vẽ">
   <button class="tb" data-a="new" title="Bản vẽ mới trong tab mới">＋<span class="lb">Mới</span></button>
   <button class="tb" data-a="open" title="Mở bản vẽ .json, hoặc nhập .dae/.obj xuất từ SketchUp">📂<span class="lb">Mở / Nhập</span></button>
@@ -352,6 +390,7 @@ body.rbnoleft .tools{width:0;padding:0;border:0;overflow:hidden}
   <li><b>Tỉ lệ (S):</b> chọn đối tượng → hộp bao hiện các ô vuông: ô <i>góc</i> co giãn đều, ô <i>cạnh</i> co 2 chiều, ô <i>mặt</i> (tròn) co 1 chiều. Kéo ô và bắt vào góc/cạnh của vật khác để khớp kích thước, hoặc gõ: <b>1.5</b> = tỉ lệ, <b>1200</b> = kích thước mới (mm), <b>800,600</b> = theo 2 trục, <b>*2</b> = gấp đôi. Ctrl: co quanh tâm · Shift: co đều · Esc: huỷ. Kiểu <i>Thông minh</i> (mặc định) giữ nguyên độ dày ván, bản nẹp và kích thước ≤ 60 mm, lỗ khoan giữ khoảng cách tới mép.</li>
   <li><b>Linh kiện (nút ▦ Linh kiện):</b> kéo thẻ thả vào tủ. <i>Hệ ngăn kéo</i> tạo hộc kèm ray và đánh dấu lỗ ray trên 2 hông + thành hộc; <i>Ray</i> thả ở độ cao muốn lắp; <i>Bản lề</i> thả vào cánh gần cạnh bắt; <i>Tay nắm</i> thả lên mặt cánh/ngăn kéo; <i>Chân</i> và <i>Chốt đợt</i> tự tìm tấm đáy/hông. Bấm (không kéo) vào thẻ để đặt bằng chuột.</li>
   <li><b>Dấu khoan CNC:</b> vòng xanh = lỗ khoan không xuyên, vòng hồng = lỗ xuyên. Xoá linh kiện thì dấu khoan đi kèm tự mất. Xuất <b>DXF CNC</b> (bảng Linh kiện hoặc Bóc tấm): lớp CAT_NGOAI, CAT_LO, KHOAN_D{Ø}_S{sâu}_{A|B}, KHOAN_D{Ø}_XUYEN, POCKET_S{sâu}_{A|B}; mặt B vẽ theo hướng nhìn từ mặt A.</li>
+  <li><b>Thanh lệnh nổi & thẻ gợi ý:</b> khi đang dùng lệnh, phía trên vùng vẽ hiện tên lệnh, các tuỳ chọn và nút Xong (Esc); phía dưới hiện thẻ hướng dẫn có hình chuột/phím, bấm × để ẩn, bấm “⌨ Gợi ý” để hiện lại. Thanh dưới cùng đếm trực tiếp số tấm, cánh, m² đang chọn. <b>🎨 Style hiển thị:</b> đổi màu nền, mặt, nét, kích thước, lưới; có bộ mẫu Nền tối, In trắng đen, Xanh kỹ thuật, Gỗ ấm. Ô “Tìm lệnh, tấm, mã tem…” tìm được cả tên tấm và mã tem: Enter để chọn và phóng tới, Shift+Enter để cô lập.</li>
   <li><b>Giao diện Ribbon:</b> lệnh xếp theo tab Tệp · Vẽ · Sửa · Tủ · Gia công · Kích thước · Hiển thị · Thư viện · Tiện ích. Rê chuột lên nút để xem hướng dẫn. <b>Chuột phải</b> vào nút để ghim vào tab ★ Của tôi hoặc thêm vào thanh truy cập nhanh (cạnh nút Lưu); cũng có thể <b>kéo thả</b> nút vào đó. Đúp chuột vào tên tab hoặc Ctrl+F1 để thu gọn; lăn chuột trên tên tab để chuyển tab. Ô “Tìm lệnh…” góc phải chỉ luôn lệnh nằm ở tab nào. Nút 🌓 đổi sáng/tối. Muốn về kiểu cũ: Hiển thị › Kiểu cổ điển.</li>
   <li><b>Tìm lệnh (Ctrl+K hoặc nút 🔍):</b> gõ tên lệnh, không dấu cũng được (vd "chia deu", "khoet", "ngam") rồi Enter. Lệnh dùng gần đây hiện lên đầu.</li>
   <li><b>Thanh ngữ cảnh:</b> chọn nhóm/mặt/cạnh sẽ hiện thanh nhỏ ngay trên vùng chọn với các lệnh hợp lệ (di chuyển, xoay, lật, gán lớp, xem riêng, bóc tấm…). Tắt/bật qua Tìm lệnh › "thanh ngữ cảnh".</li>
@@ -622,7 +661,7 @@ root.MMNGeo={offsetPts,bool2d,polyArea,circle2,rect2,panelGeo,boxToPanel,regionT
 
 </script>
 <script>
-window.MMN_VER="4.17";
+window.MMN_VER="4.18";
 /* MMN Vẽ 3D – giao diện & bộ công cụ kiểu SketchUp */
 {
 'use strict';
@@ -672,11 +711,17 @@ const matFaceX=new T.MeshLambertMaterial({vertexColors:true,side:T.DoubleSide,tr
 const matEdge=new T.LineBasicMaterial({vertexColors:true});
 let dirty=true,meshes=[],cache={v:[],e:[],g:[]},pend=null,lastMove=null;const req=()=>dirty=true;
 let BG=new T.Color('#f7f8fa');
-function setBg(){BG=new T.Color(getComputedStyle(view).backgroundColor);scene.background=BG;grid.material.opacity=BG.getHSL({}).l<.4?.3:1;rebuild()}
+/* Style hiển thị (học isHUM): màu nền, mặt, nét, kích thước, lưới – có bộ mẫu */
+const STY0={bg:'',face:'#efede8',mono:false,fsel:'#2f7bf5',fk:.5,edge:'#22262b',ek:1,edim:'#b9bec5',esel:'#1d6fe0',gctx:'#8892a0',dim:'#30343a',grid:true,gk:1,axes:true};
+const STYP={'Mặc định':{},'Nền tối':{bg:'#23272e',face:'#d9d4ca',edge:'#0b0d10',edim:'#4a515b',gctx:'#7d8896',dim:'#e6e9ee',gk:.35},'In trắng đen':{bg:'#ffffff',face:'#ffffff',mono:true,fsel:'#9aa7b8',fk:.35,edge:'#000000',edim:'#9a9a9a',esel:'#000000',gctx:'#666666',dim:'#000000',grid:false,axes:false},'Xanh kỹ thuật':{bg:'#0f3057',face:'#dfe9f5',mono:true,fsel:'#ffd166',fk:.45,edge:'#0a1f3d',edim:'#5a7aa5',esel:'#ffd166',gctx:'#8fb3e0',dim:'#ffffff',gk:.25,axes:false},'Gỗ ấm':{bg:'#f3eee6',face:'#e9dcc6',edge:'#3b2f25',edim:'#c4b6a3',esel:'#c2410c',fsel:'#f59e0b',gctx:'#a08a70',dim:'#3b2f25',gk:.6}};
+let STY=Object.assign({},STY0);try{Object.assign(STY,JSON.parse(localStorage.getItem('mmn.style')||'{}'))}catch(e){}
+const AXL=scene.children.filter(o=>o.isLine&&o!==grid);
+function stE(dim){const c=new T.Color(dim?STY.edim:STY.edge);if(STY.ek<1)c.lerp(BG,1-STY.ek);return c}
+function setBg(){view.style.backgroundColor=STY.bg||'';BG=new T.Color(getComputedStyle(view).backgroundColor);scene.background=BG;grid.visible=STY.grid!==false;grid.material.opacity=(BG.getHSL({}).l<.4?.3:1)*(STY.gk==null?1:STY.gk);AXL.forEach(o=>o.visible=STY.axes!==false);try{CSEL=new T.Color(STY.fsel);CDEF=STY.face}catch(e){}rebuild()}
 new MutationObserver(setBg).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change',setBg);
-const CSEL=new T.Color('#2f7bf5'),CDEF='#efede8';
-function fcol(mid,s,dim){const m=matOf(mid);const c=new T.Color(m?m.c:CDEF);if(s)c.lerp(CSEL,.5);if(dim)c.lerp(BG,.62);return c}
+let CSEL=new T.Color(STY.fsel),CDEF=STY.face;
+function fcol(mid,s,dim){const m=matOf(mid);const c=new T.Color(STY.mono||!m?CDEF:m.c);if(s)c.lerp(CSEL,STY.fk);if(dim)c.lerp(BG,.62);return c}
 const boxMemo=new Map();
 function boxRec(defId){if(boxMemo.has(defId))return boxMemo.get(defId);const g=M.defs[defId].g;const b=G.box(g);
  for(const ins of g.i){if(!M.defs[ins.def])continue;const cb=boxRec(ins.def);if(cb[0]>cb[3])continue;const m=new T.Matrix4().fromArray(ins.m);for(const p of corners(cb)){p.applyMatrix4(m);b[0]=Math.min(b[0],p.x);b[1]=Math.min(b[1],p.y);b[2]=Math.min(b[2],p.z);b[3]=Math.max(b[3],p.x);b[4]=Math.max(b[4],p.y);b[5]=Math.max(b[5],p.z)}}
@@ -694,7 +739,7 @@ function rebuild(){
  if(cache.g.length&&cache.g.length*cache.e.length<300000)for(const gd of cache.g)for(const ed of cache.e){if(ed.soft)continue;const E=ed.b.clone().sub(ed.a);const r=llClosest(gd.p,gd.d,ed.a,E);if(r&&r.dist<.5&&r.t>1e-6&&r.t<1-1e-6)cache.v.push({p:r.p,path:'guide',k:'gx'})}
  {const cu=new Map();for(const ed of cache.e){if(ed.c==null)continue;const k=ed.path+'|'+ed.c;if(!cu.has(k))cu.set(k,{pts:[],n:0});const c=cu.get(k);c.n++;for(const p of[ed.a,ed.b])if(!c.pts.some(q=>q.distanceTo(p)<.01))c.pts.push(p)}
   for(const [k,c] of cu){if(c.pts.length<3)continue;let ctr;if(c.n===c.pts.length){ctr=c.pts.reduce((s,p)=>s.add(p),new T.Vector3()).multiplyScalar(1/c.pts.length)}else{const a=c.pts[0],b=c.pts[Math.floor(c.pts.length/2)],d=c.pts[c.pts.length-1],ab=b.clone().sub(a),ad=d.clone().sub(a),n=ab.clone().cross(ad),L=n.lengthSq();if(L<1e-9)continue;ctr=a.clone().add(n.clone().cross(ab).multiplyScalar(ad.lengthSq()).add(ad.clone().cross(n).multiplyScalar(ab.lengthSq())).multiplyScalar(1/(2*L)))}cache.v.push({p:ctr,path:k.split('|')[0],k:'center'})}}
- if(ctx.length){const W=walk(),last=ctx[ctx.length-1];let g=M.root;for(const id of ctx.slice(0,-1))g=M.defs[g.i.find(x=>x.id===id).def].g;const ins=g.i.find(x=>x.id===last);const b=boxRec(ins.def);if(b[0]<=b[3])world.add(boxLines(b,W.m,0x8892a0,true))}
+ if(ctx.length){const W=walk(),last=ctx[ctx.length-1];let g=M.root;for(const id of ctx.slice(0,-1))g=M.defs[g.i.find(x=>x.id===id).def].g;const ins=g.i.find(x=>x.id===last);const b=boxRec(ins.def);if(b[0]<=b[3])world.add(boxLines(b,W.m,new T.Color(STY.gctx).getHex(),true))}
  syncAnn();drawAnn();req();uiSoon();updSum()}
 function addGeo(g,mw,path,ap,hl,defMat,ne){
  const inside=path===ap||path.startsWith(ap+'/'),own=path===ap,dim=!inside;
@@ -710,14 +755,14 @@ function addGeo(g,mw,path,ap,hl,defMat,ne){
  if(posT.length){const bg=new T.BufferGeometry();bg.setAttribute('position',new T.Float32BufferAttribute(posT,3));bg.setAttribute('normal',new T.Float32BufferAttribute(norT,3));bg.setAttribute('color',new T.Float32BufferAttribute(colT,3));const mesh=new T.Mesh(bg,matGlass);mesh.renderOrder=2;mesh.userData={path,tri2f:triT,own,inside};world.add(mesh);meshes.push(mesh)}
  if(pos.length){const bg=new T.BufferGeometry();bg.setAttribute('position',new T.Float32BufferAttribute(pos,3));bg.setAttribute('normal',new T.Float32BufferAttribute(nor,3));bg.setAttribute('color',new T.Float32BufferAttribute(col,3));
   const mesh=new T.Mesh(bg,xray?matFaceX:matFace);mesh.userData={path,tri2f,own,inside};world.add(mesh);meshes.push(mesh)}
- const ep=[],ec=[],cd=new T.Color(dim?'#b9bec5':'#22262b'),cs=new T.Color('#1d6fe0');
+ const ep=[],ec=[],cd=stE(dim),cs=new T.Color(STY.esel);
  for(const k in g.e){const [a,b]=G.ekv(k),d=g.e[k];if(!W[a]||!W[b]||d.h)continue;cache.e.push({a:W[a],b:W[b],path,key:k,soft:!!d.s,c:d.c});if(d.s||ne&&!hl)continue;
   const c=(hl||(own&&sel.e.has(k)))?cs:cd;ep.push(W[a].x,W[a].y,W[a].z,W[b].x,W[b].y,W[b].z);ec.push(c.r,c.g,c.b,c.r,c.g,c.b)}
  if(ep.length){const bg=new T.BufferGeometry();bg.setAttribute('position',new T.Float32BufferAttribute(ep,3));bg.setAttribute('color',new T.Float32BufferAttribute(ec,3));world.add(new T.LineSegments(bg,matEdge))}
  for(const k in W)cache.v.push({p:W[k],path,vid:+k});
  for(const ins of g.i){if(ins.h||!M.defs[ins.def]||(ins.tag&&TAGOFF.has(ins.tag)))continue;const m2=mw.clone().multiply(new T.Matrix4().fromArray(ins.m));const s=own&&sel.i.has(ins.id);
   addGeo(M.defs[ins.def].g,m2,path+'/'+ins.id,ap,hl||s,ins.mat??defMat,ne||(MEDGE===0&&M.defs[ins.def].type==='Mô hình'));{const dd=M.defs[ins.def];if(SHOWD&&dd.pn&&dd.pn.D&&dd.pn.D.length)world.add(drillObj(dd.pn,m2));if(SHOWEB&&dd.pn&&dd.pn.EB){const o=ebObj(dd.pn,m2);if(o)world.add(o)}}
-  if(s){const b=boxRec(ins.def);if(b[0]<=b[3])world.add(boxLines(b,m2,0x1d6fe0,false))}
+  if(s){const b=boxRec(ins.def);if(b[0]<=b[3])world.add(boxLines(b,m2,new T.Color(STY.esel).getHex(),false))}
   if(own||path===ap){const b=boxRec(ins.def);if(b[0]<=b[3]){const ip=path+'/'+ins.id,xs=[b[0],(b[0]+b[3])/2,b[3]],ys=[b[1],(b[1]+b[4])/2,b[4]],zs=[b[2],b[5]];for(let i=0;i<3;i++)for(let j=0;j<3;j++)for(const z of zs){const c=(i!==1)+(j!==1);if(c===0&&z===b[5])continue;cache.v.push({p:new T.Vector3(xs[i],ys[j],z).applyMatrix4(m2),path:ip,k:c===2?'bbc':c===1?'bbm':'bbz',bb:b,m:m2})}}}}}
 
 /* ---------- camera ---------- */
@@ -1181,9 +1226,9 @@ const clipped=p=>!!clipPlane&&clipPlane.distanceToPoint(p)<-0.5;
 function drawAnn(){annot.traverse(o=>{if(o.geometry)o.geometry.dispose()});annot.clear();
  const L=(pts,c)=>{const l=new T.LineSegments(new T.BufferGeometry().setFromPoints(pts),new T.LineBasicMaterial({color:c}));annot.add(l)};
  M.dims.forEach((d,i)=>{const a=V3(d.a),b=V3(d.b),o=V3(d.o),u=b.clone().sub(a).normalize(),on=o.length()>1e-6?o.clone().normalize():new T.Vector3(),ex=on.clone().multiplyScalar(Math.min(60,Math.max(15,o.length()*.15)));
-  const A=a.clone().add(o),B=b.clone().add(o),tk=u.clone().add(on).normalize().multiplyScalar(22);const c=selAnn&&selAnn.k==='d'&&selAnn.i===i?0x1d6fe0:0x30343a;
+  const A=a.clone().add(o),B=b.clone().add(o),tk=u.clone().add(on).normalize().multiplyScalar(22);const c=selAnn&&selAnn.k==='d'&&selAnn.i===i?0x1d6fe0:new T.Color(STY.dim).getHex();
   L([a,A.clone().add(ex),b,B.clone().add(ex),A,B,A.clone().sub(tk),A.clone().add(tk),B.clone().sub(tk),B.clone().add(tk)],c)});
- M.texts.forEach(t=>{const p=V3(t.p);L([p.clone().add(new T.Vector3(-8,0,0)),p.clone().add(new T.Vector3(8,0,0)),p.clone().add(new T.Vector3(0,-8,0)),p.clone().add(new T.Vector3(0,8,0))],0x30343a)});
+ M.texts.forEach(t=>{const p=V3(t.p);L([p.clone().add(new T.Vector3(-8,0,0)),p.clone().add(new T.Vector3(8,0,0)),p.clone().add(new T.Vector3(0,-8,0)),p.clone().add(new T.Vector3(0,8,0))],new T.Color(STY.dim).getHex())});
  const s=M.section;clipPlane=null;
  if(s){const n=V3(s.n).normalize(),p=V3(s.p).addScaledVector(n,s.off||0);if(s.on)clipPlane=new T.Plane().setFromNormalAndCoplanarPoint(n,p);
   if(s.show!==false){const P=cache.v.map(v=>v.p);const sz=P.length?new T.Box3().setFromPoints(P).getSize(new T.Vector3()).length()*.35:1500;const {u,v}=wBasis(n);const q=[[-1,-1],[1,-1],[1,1],[-1,1]].map(([x,y])=>p.clone().addScaledVector(u,x*sz).addScaledVector(v,y*sz));
@@ -2937,8 +2982,8 @@ const _spCommit2=spCommit;spCommit=function(d){const sp=TS.sp;if(!sp||sp.c.kind!
 const RB={tab:'ve',min:false,pins:[],qat:['a:save','a:undo','a:redo'],classic:false,theme:'',noleft:false};
 try{Object.assign(RB,JSON.parse(localStorage.getItem('mmn.rib')||'{}'))}catch(e){}
 const rbSave=()=>{try{localStorage.setItem('mmn.rib',JSON.stringify(RB))}catch(e){}};
-const RBSL={'a:smart':'Thông minh','a:mlib':'Thư viện mô hình','a:mlsave':'Lưu vào thư viện','a:lib':'Linh kiện','a:rai':'Render AI','a:upd':'Cập nhật','a:dxf':'DXF CNC','a:dcsv':'Bảng khoan','a:obj':'Xuất OBJ','a:open':'Mở / Nhập','a:new':'Mới','a:save':'Lưu','a:comp':'Component','a:grp':'Tạo nhóm','a:expl':'Phá nhóm','a:hide':'Ẩn chọn','a:showall':'Hiện đã ẩn','a:inter':'Giao mặt','a:rot90':'Xoay 90°','a:flx':'Lật trục đỏ','a:fly':'Lật trục lục','a:flz':'Lật trục lam','a:delg':'Xoá gióng','a:fit':'Toàn bộ','a:xray':'Xuyên thấu','a:scene':'Lưu cảnh','a:tagm':'Gán lớp','a:tagp':'Bảng lớp','a:scp':'Bảng cảnh','a:medge':'Cạnh mô hình','a:showeb':'Nét nẹp','a:showtem':'Tem mã','a:showd':'Dấu khoan','a:mini':'Mini Tool','a:ctxb':'Thanh ngữ cảnh','a:side':'Bảng phải','a:plug':'Quản lý tiện ích','a:help':'Hướng dẫn','a:selall':'Chọn tất cả','a:undo':'Hoàn tác','a:redo':'Làm lại','t:circle':'Tròn / đa giác','t:follow':'Follow Me','t:move':'Di chuyển','t:tape':'Thước đo','t:dim':'Kích thước','t:text':'Ghi chú','t:orbit':'Xoay cảnh','t:pan':'Dời cảnh','t:select':'Chọn','t:paint':'Tô vật liệu','t:rect':'Chữ nhật','t:line':'Đường thẳng','t:section':'Mặt cắt','r:left':'Thanh trái','r:classic':'Kiểu cổ điển','r:min':'Thu gọn','m:iso':'Xem riêng','m:all':'Hiện tất cả','m:xoay':'Xoay theo trục','m:lat':'Lật / đối xứng','m:dua':'Đũa phép'};
-const RBIC={'a:new':'＋','a:open':'📂','a:save':'💾','a:obj':'⇪','a:dxf':'⌗','a:dcsv':'⋮','a:upd':'⟳','a:undo':'↶','a:redo':'↷','a:selall':'⬚','a:grp':'▣','a:comp':'◈','a:expl':'⇱','a:hide':'◌','a:showall':'◉','a:inter':'⨯','a:delg':'✕','a:viso':'◰','a:vtop':'⊤','a:vbottom':'⊥','a:vfront':'▭','a:vback':'▯','a:vright':'▶','a:vleft':'◀','a:persp':'⬡','a:fit':'⤢','a:xray':'◩','a:scene':'🎬','a:tagm':'◈','a:tagp':'☰','a:scp':'🎞','a:medge':'⬔','a:showeb':'▭','a:showtem':'#','a:showd':'⊙','a:mini':'▤','a:ctxb':'▔','a:side':'◨','a:plug':'🧩','a:help':'?','a:smart':'🧠','a:rai':'✨','a:mlib':'🛋','a:mlsave':'⭳','a:lib':'▦','r:left':'▍','r:classic':'▭','r:min':'▴'};
+const RBSL={'a:smart':'Thông minh','a:mlib':'Thư viện mô hình','a:mlsave':'Lưu vào thư viện','a:lib':'Linh kiện','a:rai':'Render AI','a:upd':'Cập nhật','a:dxf':'DXF CNC','a:dcsv':'Bảng khoan','a:obj':'Xuất OBJ','a:open':'Mở / Nhập','a:new':'Mới','a:save':'Lưu','a:comp':'Component','a:grp':'Tạo nhóm','a:expl':'Phá nhóm','a:hide':'Ẩn chọn','a:showall':'Hiện đã ẩn','a:inter':'Giao mặt','a:rot90':'Xoay 90°','a:flx':'Lật trục đỏ','a:fly':'Lật trục lục','a:flz':'Lật trục lam','a:delg':'Xoá gióng','a:fit':'Toàn bộ','a:xray':'Xuyên thấu','a:scene':'Lưu cảnh','a:tagm':'Gán lớp','a:tagp':'Bảng lớp','a:scp':'Bảng cảnh','a:medge':'Cạnh mô hình','a:showeb':'Nét nẹp','a:showtem':'Tem mã','a:showd':'Dấu khoan','a:mini':'Mini Tool','a:ctxb':'Thanh ngữ cảnh','a:side':'Bảng phải','a:plug':'Quản lý tiện ích','a:help':'Hướng dẫn','a:selall':'Chọn tất cả','a:undo':'Hoàn tác','a:redo':'Làm lại','t:circle':'Tròn / đa giác','t:follow':'Follow Me','t:move':'Di chuyển','t:tape':'Thước đo','t:dim':'Kích thước','t:text':'Ghi chú','t:orbit':'Xoay cảnh','t:pan':'Dời cảnh','t:select':'Chọn','t:paint':'Tô vật liệu','t:rect':'Chữ nhật','t:line':'Đường thẳng','t:section':'Mặt cắt','r:left':'Thanh trái','r:classic':'Kiểu cổ điển','r:min':'Thu gọn','r:style':'Style hiển thị','m:iso':'Xem riêng','m:all':'Hiện tất cả','m:xoay':'Xoay theo trục','m:lat':'Lật / đối xứng','m:dua':'Đũa phép'};
+const RBIC={'a:new':'＋','a:open':'📂','a:save':'💾','a:obj':'⇪','a:dxf':'⌗','a:dcsv':'⋮','a:upd':'⟳','a:undo':'↶','a:redo':'↷','a:selall':'⬚','a:grp':'▣','a:comp':'◈','a:expl':'⇱','a:hide':'◌','a:showall':'◉','a:inter':'⨯','a:delg':'✕','a:viso':'◰','a:vtop':'⊤','a:vbottom':'⊥','a:vfront':'▭','a:vback':'▯','a:vright':'▶','a:vleft':'◀','a:persp':'⬡','a:fit':'⤢','a:xray':'◩','a:scene':'🎬','a:tagm':'◈','a:tagp':'☰','a:scp':'🎞','a:medge':'⬔','a:showeb':'▭','a:showtem':'#','a:showd':'⊙','a:mini':'▤','a:ctxb':'▔','a:side':'◨','a:plug':'🧩','a:help':'?','a:smart':'🧠','a:rai':'✨','a:mlib':'🛋','a:mlsave':'⭳','a:lib':'▦','r:left':'▍','r:classic':'▭','r:min':'▴','r:style':'🎨'};
 const RBMT={ins:'mini',keo:'edgepull',gian:'stretch',do:'domeasure',cattam:'catdoi'};
 const RBTABS=[
  ['tep','Tệp',[['Bản vẽ',['!a:new','!a:open','!a:save']],['Xuất',['!a:obj','a:dxf','a:dcsv','m:cut']],['Phần mềm',['!a:upd']]]],
@@ -2947,7 +2992,7 @@ const RBTABS=[
  ['tu','Tủ',{mg:[0,1,3]}],
  ['cnc','Gia công',{mg:[2,4]}],
  ['kt','Kích thước',[['Đo',['!t:tape','!m:do','m:loban']],['Ghi kích thước',['!t:dim','!m:dimtt','m:dimll','m:dimmg']],['Kiểm tra',['!m:ovl','m:canhho','m:fix','m:noinet','m:num','m:khoa']]]],
- ['xem','Hiển thị',[['Góc nhìn',['!a:viso','a:vtop','a:vfront','a:vright','a:vleft','a:vback','a:vbottom']],['Camera',['!a:fit','a:persp','t:orbit','t:pan']],['Kiểu hiển thị',['!a:xray','a:showeb','a:showtem','a:showd','a:medge']],['Ẩn hiện',['!m:iso','m:all','a:hide','a:showall','m:dua']],['Cảnh & lớp',['a:scene','a:scp','a:tagm','a:tagp']],['Giao diện',['!r:theme','r:left','a:mini','a:ctxb','a:side','r:classic']]]],
+ ['xem','Hiển thị',[['Góc nhìn',['!a:viso','a:vtop','a:vfront','a:vright','a:vleft','a:vback','a:vbottom']],['Camera',['!a:fit','a:persp','t:orbit','t:pan']],['Kiểu hiển thị',['!a:xray','a:showeb','a:showtem','a:showd','a:medge']],['Ẩn hiện',['!m:iso','m:all','a:hide','a:showall','m:dua']],['Cảnh & lớp',['a:scene','a:scp','a:tagm','a:tagp']],['Giao diện',['!r:style','!r:theme','r:left','a:mini','a:ctxb','a:side','r:classic']]]],
  ['tv','Thư viện',[['Mô hình',['!a:mlib','a:mlsave','a:medge']],['Linh kiện',['!a:lib']],['Render',['!a:rai']]]],
  ['ti','Tiện ích',{plug:1}],
  ['my','★ Của tôi',{my:1}]];
@@ -2956,6 +3001,7 @@ function rbSpecial(){return[
  {id:'r:theme',n:'Giao diện sáng / tối / theo máy',g:'Giao diện',k:'',fn:rbTheme,tip:'Bấm để đổi lần lượt: Theo máy → Sáng → Tối'},
  {id:'r:left',n:'Ẩn / hiện thanh công cụ bên trái',g:'Giao diện',k:'',fn:()=>{RB.noleft=!RB.noleft;rbSave();rbApply()},tip:'Các công cụ vẫn có đủ trên ribbon – ẩn thanh trái để rộng chỗ vẽ'},
  {id:'r:classic',n:'Chuyển về giao diện cổ điển (thanh nút cũ)',g:'Giao diện',k:'',fn:()=>{RB.classic=!RB.classic;rbSave();rbApply();toast(RB.classic?'Đã về giao diện cổ điển – bấm nút “Ribbon” trên thanh trên để bật lại':'Đã bật giao diện Ribbon')},tip:'Quay lại hàng nút cũ trên cùng'},
+ {id:'r:style',n:'Style hiển thị – màu nền, mặt, nét, kích thước, lưới; bộ mẫu Nền tối / In trắng đen / Xanh kỹ thuật',g:'Giao diện',k:'',fn:()=>openStyle(),tip:'Chỉnh màu và độ đậm từng loại nét giống isHUM; chọn “In trắng đen” trước khi chụp/in bản vẽ cho thợ'},
  {id:'r:min',n:'Thu gọn / mở rộng ribbon',g:'Giao diện',k:'Ctrl+F1',fn:rbToggleMin,tip:'Thu gọn chỉ còn tên tab; bấm tên tab để mở tạm. Đúp chuột vào tên tab cũng được'}]}
 {const cl0=cmdList;cmdList=function(){return cl0().concat(rbSpecial())}}
 let RBC=new Map(),RBPATH={};
@@ -2997,7 +3043,7 @@ function rbOn(id){const k=id.slice(2);
  if(id.startsWith('m:'))return tool===(RBMT[k]||k);
  switch(id){case'a:xray':return!!xray;case'a:smart':{const b=$('#smartBtn');return!!(b&&b.classList.contains('on'))}case'a:mini':{const b=$('#miniBtn');return!!(b&&b.classList.contains('on'))}
   case'a:showeb':return SHOWEB;case'a:showtem':return SHOWTEM;case'a:showd':return SHOWD;case'a:medge':return!!MEDGE;case'a:ctxb':return!!CB.on;case'r:left':return!RB.noleft}return false}
-function rbRefresh(){document.querySelectorAll('.rbb[data-rid]').forEach(b=>{const id=b.dataset.rid;b.classList.toggle('on',rbOn(id));if(id==='a:persp'){const s=b.querySelector('span');const t=persp?'Phối cảnh':'Song song';if(s&&s.textContent!==t)s.textContent=t}})}
+function rbRefresh(){document.querySelectorAll('.rbb[data-rid]').forEach(b=>{const id=b.dataset.rid;b.classList.toggle('on',rbOn(id));if(id==='a:persp'){const s=b.querySelector('span');const t=persp?'Phối cảnh':'Song song';if(s&&s.textContent!==t)s.textContent=t}});try{thdRender()}catch(e){}}
 function rbRun(id){const c=RBC.get(id)||cmdList().find(x=>x.id===id);if(!c)return;rbTipHide();rbFloat(false);
  RECENT=[c.id,...RECENT.filter(x=>x!==c.id)].slice(0,8);try{localStorage.setItem('mmn-recent',JSON.stringify(RECENT))}catch(e){}
  try{c.fn()}catch(e){console.error(e);toast('Lỗi: '+e.message)}
@@ -3023,20 +3069,21 @@ const RQ={R:[],i:0};
 function rbSearch(){const inp=$('#rbq'),box=$('#rbqr');const q=NV(inp.value).trim(),tk=q.split(/\s+/).filter(Boolean);if(!tk.length){box.style.display='none';RQ.R=[];return}
  if(!RBC.size)rbLayout();
  RQ.R=[...RBC.values()].map(c=>{const n=NV(c.n),s0=NV(rbShort(c)),h=n+' '+s0+' '+NV(c.g)+' '+NV(c.tip)+' '+NV(c.k)+' '+NV(RBPATH[c.id]);if(!tk.every(t=>h.includes(t)))return null;let s=0;if(n.startsWith(q)||s0.startsWith(q))s+=10;tk.forEach(t=>{if(n.includes(t)||s0.includes(t))s+=3});if(RECENT.includes(c.id))s+=1;return{c,s}}).filter(Boolean).sort((a,b)=>b.s-a.s).slice(0,10).map(x=>x.c);
+ try{findParts(inp.value).forEach(r=>RQ.R.push({part:r}))}catch(e){}
  RQ.i=0;rbSearchDraw()}
 function rbSearchDraw(){const inp=$('#rbq'),box=$('#rbqr');const r=inp.getBoundingClientRect();box.style.left=Math.max(6,Math.min(innerWidth-366,r.right-360))+'px';box.style.top=(r.bottom+4)+'px';box.style.display='block';
- box.innerHTML=RQ.R.length?RQ.R.map((c,i)=>`<button class="rq ${i===RQ.i?'on':''}" data-rq="${i}"><i>${rbIcon(c)}</i><span class="n">${esc(c.n)}</span>${c.k?`<kbd>${esc(c.k)}</kbd>`:''}<span class="p">📍 ${esc(RBPATH[c.id]||c.g)}</span></button>`).join('')+'<div class="rqf">↑↓ chọn · Enter chạy · Esc đóng · gõ không dấu cũng được</div>':'<div class="rqf">Không tìm thấy lệnh</div>';
- box.querySelectorAll('[data-rq]').forEach(b=>{b.onmousedown=e=>{e.preventDefault();rbSearchRun(+b.dataset.rq)};b.onmousemove=()=>{if(RQ.i!==+b.dataset.rq){RQ.i=+b.dataset.rq;box.querySelectorAll('.rq').forEach((x,j)=>x.classList.toggle('on',j===RQ.i))}}})}
-function rbSearchRun(i){const c=RQ.R[i];if(!c)return;const inp=$('#rbq');inp.value='';$('#rbqr').style.display='none';inp.blur();rbRun(c.id);
+ box.innerHTML=RQ.R.length?RQ.R.map((c,i)=>c.part?`<button class="rq pt ${i===RQ.i?'on':''}" data-rq="${i}"><i>▦</i><span class="n">${esc(c.part.d.name||'(không tên)')}</span>${c.part.d.pid?`<kbd>${esc(c.part.d.pid)}</kbd>`:''}<span class="p">${c.part.leaf?'Tấm':'Nhóm'} · Enter chọn & phóng tới · Shift+Enter cô lập</span></button>`:`<button class="rq ${i===RQ.i?'on':''}" data-rq="${i}"><i>${rbIcon(c)}</i><span class="n">${esc(c.n)}</span>${c.k?`<kbd>${esc(c.k)}</kbd>`:''}<span class="p">📍 ${esc(RBPATH[c.id]||c.g)}</span></button>`).join('')+'<div class="rqf">↑↓ chọn · Enter chạy · Esc đóng · tìm cả tên tấm & mã tem</div>':'<div class="rqf">Không tìm thấy lệnh</div>';
+ box.querySelectorAll('[data-rq]').forEach(b=>{b.onmousedown=e=>{e.preventDefault();rbSearchRun(+b.dataset.rq,e.shiftKey)};b.onmousemove=()=>{if(RQ.i!==+b.dataset.rq){RQ.i=+b.dataset.rq;box.querySelectorAll('.rq').forEach((x,j)=>x.classList.toggle('on',j===RQ.i))}}})}
+function rbSearchRun(i,sh){const c=RQ.R[i];if(!c)return;const inp=$('#rbq');inp.value='';$('#rbqr').style.display='none';inp.blur();if(c.part){goPart(c.part,sh);return}rbRun(c.id);
  const p=RBPATH[c.id];if(p)toast('Lệnh này nằm ở: '+p)}
 function initRibbon(){const top=$('.top');if(!top||$('#rib'))return;
  const rib=document.createElement('div');rib.className='rib';rib.id='rib';rib.setAttribute('role','toolbar');rib.setAttribute('aria-label','Ribbon');top.after(rib);
  const fn=$('#fname');const frag=document.createElement('div');frag.className='rbtop';
- fn.insertAdjacentHTML('afterend',`<div class="qat" id="qat" title="Thanh truy cập nhanh – kéo nút vào đây"></div><div class="rtabs" id="rtabs" role="tablist"></div><div class="rfill"></div><div class="rsrch"><span>🔍</span><input id="rbq" placeholder="Tìm lệnh…" autocomplete="off" aria-label="Tìm lệnh trên ribbon"></div><button class="tb rbkeep" id="rbTheme"></button>`);
+ fn.insertAdjacentHTML('afterend',`<div class="qat" id="qat" title="Thanh truy cập nhanh – kéo nút vào đây"></div><div class="rtabs" id="rtabs" role="tablist"></div><div class="rfill"></div><div class="rsrch"><span>🔍</span><input id="rbq" placeholder="Tìm lệnh, tấm, mã tem…" autocomplete="off" aria-label="Tìm lệnh trên ribbon"></div><button class="tb rbkeep" id="rbStyle" title="Style hiển thị" aria-label="Style hiển thị">🎨</button><button class="tb rbkeep" id="rbTheme"></button>`);
  top.insertAdjacentHTML('beforeend',`<button class="tb" id="ribBtn" title="Bật giao diện Ribbon">▦<span class="lb">Ribbon</span></button>`);
  top.querySelectorAll('[data-a="help"],.sidebtn').forEach(b=>b.classList.add('rbkeep'));
  document.body.insertAdjacentHTML('beforeend','<div id="rbtip" role="tooltip"></div><div id="rbmenu" class="rbmenu"></div><div id="rbqr" class="rbqr"></div>');
- $('#ribBtn').onclick=()=>{RB.classic=false;rbSave();rbApply()};$('#rbTheme').onclick=rbTheme;
+ $('#ribBtn').onclick=()=>{RB.classic=false;rbSave();rbApply()};$('#rbTheme').onclick=rbTheme;$('#rbStyle').onclick=()=>openStyle();
  /* bấm nút */
  const onClick=e=>{const b=e.target.closest('.rbb[data-rid]');if(b){rbRun(b.dataset.rid);return}const t=e.target.closest('[data-rt]');if(t){if(RB.tab===t.dataset.rt&&RB.min&&rib.classList.contains('float')){rbFloat(false);return}RB.tab=t.dataset.rt;rbSave();rbRender();rbFloat(true);return}if(e.target.closest('#rbMinB'))rbToggleMin()};
  rib.addEventListener('click',onClick);$('#rtabs').addEventListener('click',onClick);$('#qat').addEventListener('click',onClick);
@@ -3064,7 +3111,7 @@ function initRibbon(){const top=$('.top');if(!top||$('#rib'))return;
  document.addEventListener('pointerdown',e=>{const m=$('#rbmenu');if(m.style.display==='block'&&!m.contains(e.target))m.style.display='none';if(rib.classList.contains('float')&&!rib.contains(e.target)&&!e.target.closest('#rtabs'))rbFloat(false);rbTipHide()},true);
  /* ô tìm */
  const inp=$('#rbq');inp.oninput=rbSearch;inp.onfocus=()=>{if(inp.value)rbSearch()};inp.onblur=()=>setTimeout(()=>{$('#rbqr').style.display='none'},120);
- inp.onkeydown=e=>{e.stopPropagation();if(e.key==='Escape'){inp.value='';$('#rbqr').style.display='none';inp.blur()}if(e.key==='ArrowDown'&&RQ.R.length){e.preventDefault();RQ.i=Math.min(RQ.R.length-1,RQ.i+1);rbSearchDraw()}if(e.key==='ArrowUp'&&RQ.R.length){e.preventDefault();RQ.i=Math.max(0,RQ.i-1);rbSearchDraw()}if(e.key==='Enter'){e.preventDefault();rbSearchRun(RQ.i)}};
+ inp.onkeydown=e=>{e.stopPropagation();if(e.key==='Escape'){inp.value='';$('#rbqr').style.display='none';inp.blur()}if(e.key==='ArrowDown'&&RQ.R.length){e.preventDefault();RQ.i=Math.min(RQ.R.length-1,RQ.i+1);rbSearchDraw()}if(e.key==='ArrowUp'&&RQ.R.length){e.preventDefault();RQ.i=Math.max(0,RQ.i-1);rbSearchDraw()}if(e.key==='Enter'){e.preventDefault();rbSearchRun(RQ.i,e.shiftKey)}};
  inp.onkeyup=e=>e.stopPropagation();
  document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key==='F1'){e.preventDefault();rbToggleMin()}if(e.key==='Escape'){rbFloat(false);$('#rbmenu').style.display='none'}},true);
  /* đồng bộ trạng thái bật/tắt */
@@ -3074,7 +3121,85 @@ function initRibbon(){const top=$('.top');if(!top||$('#rib'))return;
  document.addEventListener('keyup',later);document.addEventListener('pointerup',()=>setTimeout(later,0));
  addEventListener('resize',()=>{rbTipHide();$('#rbqr').style.display='none'});
  if(RB.v!==1){RB.v=1;rbSave();try{if(TB.pos!=='hidden'){TB.pos='hidden';saveTB();setTimeout(()=>toast('Đã chuyển sang giao diện Ribbon – Mini Tool nằm ở tab Tủ, Gia công, Kích thước (bật lại thanh cũ ở Hiển thị › Mini Tool)'),800)}}catch(e){}}
- rbApply()}
+ rbApply();try{initUIPlus()}catch(e){console.error(e)}}
+
+/* ====== Học isHUM: thanh lệnh nổi, thẻ gợi ý chuột/phím, đếm trực tiếp, Style hiển thị, tìm tấm theo tem ====== */
+const MSV={L:'<svg viewBox="0 0 16 20"><rect x="2" y="1" width="12" height="18" rx="6" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M8 1v7M2.3 8h11.4" stroke="currentColor" stroke-width="1.2"/><path d="M8 1.7a5.3 5.3 0 0 0-5.3 5.6H8z" fill="var(--acc)"/></svg>',
+ R:'<svg viewBox="0 0 16 20"><rect x="2" y="1" width="12" height="18" rx="6" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M8 1v7M2.3 8h11.4" stroke="currentColor" stroke-width="1.2"/><path d="M8 1.7a5.3 5.3 0 0 1 5.3 5.6H8z" fill="var(--acc)"/></svg>',
+ W:'<svg viewBox="0 0 16 20"><rect x="2" y="1" width="12" height="18" rx="6" fill="none" stroke="currentColor" stroke-width="1.4"/><rect x="6.8" y="3.5" width="2.4" height="5" rx="1.2" fill="var(--acc)"/></svg>'};
+const HKEY=/^((?:Ctrl|Shift|Alt|Tab|Esc|Enter|Space|Del|Delete|Backspace|Home|Cmd)(?:\s*\+\s*(?:Ctrl|Shift|Alt|Tab|Enter))*)\s*(?:\+\s*(?=bấm|nhấp|kéo|click|lăn|chuột))?\s*(?:=|:)?\s*/i;
+function hcItem(t){t=t.trim();if(!t)return'';let ic='',m;const kb=k=>`<kbd>${esc(k)}</kbd>`;
+ if((m=t.match(HKEY))){ic+=m[1].split(/\s*\+\s*/).map(kb).join('<em>+</em>');t=t.slice(m[0].length)}
+ const n=NV(t);
+ if(/^(←|→|↑|↓)/.test(t)){const a=t.match(/^[←→↑↓\s]+/)[0];ic+=kb(a.replace(/\s/g,''));t=t.slice(a.length)}
+ else if(/^(bam|nhap) dup|^double/.test(n))ic+=`<i class="ms">${MSV.L}<b>2×</b></i>`;
+ else if(/chuot phai/.test(n))ic+=`<i class="ms">${MSV.R}</i>`;
+ else if(/^(lan|cuon)/.test(n))ic+=`<i class="ms">${MSV.W}</i>`;
+ else if(/^(keo|re) /.test(n))ic+=`<i class="ms dr">${MSV.L}<b>↔</b></i>`;
+ else if(/^(bam|nhap|click|chon)/.test(n)||(ic&&/^(bam|nhap|click)/.test(n)))ic+=`<i class="ms">${MSV.L}</i>`;
+ else if(/^(go|nhap) /.test(n))ic+=`<kbd class="num">123</kbd>`;
+ else if(!ic)ic='<i class="dot">•</i>';
+ if(/\+ ?enter/i.test(t)&&!/^<kbd>Enter/.test(ic))ic+='';
+ return`<span class="hci">${ic}<span>${esc(t)}</span></span>`}
+const UI={hc:true};try{Object.assign(UI,JSON.parse(localStorage.getItem('mmn.ui')||'{}'))}catch(e){}
+const uiSave=()=>{try{localStorage.setItem('mmn.ui',JSON.stringify(UI))}catch(e){}};
+let HCLAST='';
+function hcRender(force){const el=$('#hcard'),pill=$('#hcpill');if(!el)return;const t=($('#hint').textContent||'').trim();
+ document.body.classList.toggle('hcon',!!(UI.hc&&t));if(!UI.hc||!t){el.style.display='none';pill.style.display=t&&!UI.hc?'flex':'none';return}
+ pill.style.display='none';if(t!==HCLAST||force){HCLAST=t;const parts=t.split(/\s+·\s+|\s+—\s+(?=\S)/).filter(Boolean);el.innerHTML=parts.map(hcItem).join('')+'<button class="hcx" title="Ẩn gợi ý (bật lại bằng nút ⌨ góc dưới)" aria-label="Ẩn gợi ý">×</button>'}
+ el.style.display='flex'}
+/* tên lệnh đang dùng */
+function curCmd(){if(!RBC.size)rbLayout();for(const [id,c] of RBC){if((id.startsWith('t:')||id.startsWith('m:'))&&rbOn(id))return c}return null}
+function selSummary(){try{const nI=sel.i.size,nF=sel.f.size,nE=sel.e.size;if(!nI&&!nF&&!nE)return'';const out=[];
+ if(nI){let L=[];try{L=selLeaves()}catch(e){}const np=L.length;const canh=L.filter(x=>x.pn&&/canh|cua|door/i.test(NV(String((M.defs[x.ins.def]||{}).name||'')))).length;
+  if(np)out.push(np+' tấm');if(canh)out.push(canh+' cánh');const ng=nI-(np&&nI===np?nI:0);if(nI&&(!np||nI!==np))out.push(nI+' nhóm');
+  if(np){const a=L.reduce((s,x)=>{const b=x.b;if(!b)return s;const d=[b[3]-b[0],b[4]-b[1],b[5]-b[2]].sort((p,q)=>q-p);return s+d[0]*d[1]},0)/1e6;if(a>0)out.push(a.toFixed(2)+' m²')}}
+ if(nF)out.push(nF+' mặt');if(nE)out.push(nE+' cạnh');return out.join(' · ')}catch(e){return''}}
+const THX=new Set(['select','orbit','pan']);
+function thdRender(){const h=$('#thd');if(!h)return;const op=$('#opts');const st=op&&op.querySelector('.stat');const ss=$('#rbstat');
+ const sm=selSummary();if(ss)ss.innerHTML=(sm?`<b>Đang chọn:</b> ${esc(sm)}`:'')+(st?`<span class="mute">${sm?' │ ':''}${esc(st.textContent)}</span>`:'');
+ if(!document.body.classList.contains('rbon')){h.style.display='none';return}
+ const has=op&&[...op.children].some(c=>!c.classList.contains('stat'));const show=!THX.has(tool)||has;h.style.display=show?'flex':'none';if(!show)return;
+ const c=curCmd();const ic=$('#thdI'),nm=$('#thdN'),cn=$('#thdC');
+ ic.innerHTML=c?rbIcon(c):'⚙';nm.innerHTML=c?`${esc(rbShort(c))}<small>${esc(RBPATH[c.id]||'')}</small>`:'Tuỳ chọn';cn.textContent=sm?'Đang chọn: '+sm:'';cn.style.display=sm?'':'none';
+ $('#thdX').style.display=THX.has(tool)?'none':''}
+/* Style hiển thị */
+function styApply(){try{localStorage.setItem('mmn.style',JSON.stringify(STY))}catch(e){}setBg();try{drawAnn()}catch(e){}req()}
+function openStyle(){let p=$('#styp');if(!p){p=document.createElement('div');p.id='styp';p.className='styp';p.setAttribute('role','dialog');p.setAttribute('aria-label','Style hiển thị');view.appendChild(p)}
+ if(p.style.display==='flex'&&!openStyle.re){p.style.display='none';return}openStyle.re=false;
+ const row=(k,n,sl)=>`<label class="sr"><span>${n}</span><input type="color" data-sk="${k}" value="${esc(STY[k]||('#'+BG.getHexString()))}">${sl?`<input type="range" min="${sl[1]}" max="1" step=".05" data-sk="${sl[0]}" value="${STY[sl[0]]}" aria-label="${n} – độ đậm">`:'<i></i>'}</label>`;
+ const chk=(k,n)=>`<label class="sc"><input type="checkbox" data-sk="${k}" ${STY[k]!==false&&STY[k]?'checked':''}> ${n}</label>`;
+ p.innerHTML=`<div class="sh"><b>🎨 Style hiển thị</b><select id="styPre" aria-label="Bộ mẫu"><option value="">Bộ mẫu…</option>${Object.keys(STYP).map(k=>`<option>${esc(k)}</option>`).join('')}</select><button class="sx" id="styX" aria-label="Đóng">×</button></div>
+ <div class="sb"><div class="sg">Nền & mặt</div>${row('bg','Nền bản vẽ')}<p class="sn">${STY.bg?'':'Đang theo giao diện sáng/tối – chọn màu để cố định'}</p>${row('face','Mặt tấm (chưa gán vật liệu)')}${row('fsel','Mặt đang chọn',['fk',.1])}${chk('mono','Bỏ màu vật liệu – mặt một màu (in trắng đen)')}
+ <div class="sg">Nét</div>${row('edge','Nét vẽ',['ek',.15])}${row('edim','Nét mờ (ngoài nhóm đang sửa)')}${row('esel','Nét chọn & khung nhóm chọn')}${row('gctx','Khung nhóm đang sửa')}${row('dim','Kích thước & ghi chú')}
+ <div class="sg">Lưới & trục</div><label class="sr"><span>${chk('grid','Lưới nền')}</span><i></i><input type="range" min="0" max="1" step=".05" data-sk="gk" value="${STY.gk}" aria-label="Độ đậm lưới"></label>${chk('axes','Trục toạ độ')}</div>
+ <div class="sf"><button class="btn" id="styR">↺ Về mặc định</button><span class="mute">Lưu trên máy này</span></div>`;
+ p.style.display='flex';
+ p.querySelectorAll('[data-sk]').forEach(i=>{const k=i.dataset.sk;i.oninput=()=>{STY[k]=i.type==='checkbox'?i.checked:i.type==='range'?+i.value:i.value;styApply();if(k==='bg'){const n=p.querySelector('.sn');if(n)n.textContent=''}}});
+ $('#styPre').onchange=e=>{const v=e.target.value;if(!v)return;STY=Object.assign({},STY0,STYP[v]);styApply();openStyle.re=true;openStyle();toast('Style: '+v)};
+ $('#styR').onclick=()=>{STY=Object.assign({},STY0);styApply();openStyle.re=true;openStyle()};$('#styX').onclick=()=>{p.style.display='none'};
+ p.onkeydown=e=>e.stopPropagation();p.onpointerdown=e=>e.stopPropagation();p.onwheel=e=>e.stopPropagation()}
+/* tìm tấm theo tên / mã tem */
+function findParts(q){const tk=NV(q).trim().split(/\s+/).filter(Boolean);if(!tk.length)return[];const out=[];
+ const w=(g,path,m)=>{for(const ins of g.i){const d=M.defs[ins.def];if(!d||d.hw)continue;const p2=path.concat(ins.id),m2=m.clone().multiply(new T.Matrix4().fromArray(ins.m));const h=NV((d.name||'')+' '+(d.pid||''));
+  if(tk.every(t=>h.includes(t))){let s=0;if(d.pid&&NV(d.pid)===NV(q).trim())s=20;else if(d.pid&&NV(d.pid).startsWith(tk[0]))s=8;out.push({d,ins,path:p2,m:m2,s,leaf:!!PN.get(ins)})}
+  if(out.length<400)w(d.g,p2,m2)}};
+ w(M.root,[],new T.Matrix4());return out.sort((a,b)=>b.s-a.s||(b.leaf-a.leaf)).slice(0,8)}
+function goPart(r,iso){ctx=r.path.slice(0,-1);clearSel();sel.i.add(r.path[r.path.length-1]);
+ const b=boxRec(r.ins.def);if(b[0]<=b[3]){const B=new T.Box3();corners(b).forEach(p=>B.expandByPoint(p.applyMatrix4(r.m)));const c=B.getCenter(new T.Vector3()),s=B.getSize(new T.Vector3()).length();C.tx=c.x;C.ty=c.y;C.tz=c.z;C.r=Math.max(500,s*1.6/Math.min(1,pc.aspect));placeCam()}
+ rebuild();if(iso)try{isolate()}catch(e){}try{renderSide()}catch(e){}toast((iso?'Đã cô lập: ':'Đã chọn: ')+(r.d.name||'')+(r.d.pid?' · tem '+r.d.pid:''))}
+function initUIPlus(){if($('#thd'))return;
+ view.insertAdjacentHTML('beforeend',`<div class="thd" id="thd" role="toolbar" aria-label="Thanh lệnh"><i id="thdI"></i><span class="tn" id="thdN"></span><span class="tc" id="thdC"></span><button class="thx" id="thdX" title="Thoát lệnh (Esc)">Xong <kbd>Esc</kbd></button></div><div class="hcard" id="hcard" aria-live="polite"></div><button class="hcpill" id="hcpill" title="Hiện gợi ý chuột / phím">⌨ Gợi ý</button>`);
+ const op=$('#opts'),thd=$('#thd');
+ const place=()=>{const on=document.body.classList.contains('rbon');if(on&&op.parentNode!==thd)thd.insertBefore(op,$('#thdX'));else if(!on&&op.parentNode===thd){$('.app').insertBefore(op,$('.tools')||$('#view'))}thdRender()};
+ place();new MutationObserver(place).observe(document.body,{attributes:true,attributeFilter:['class']});
+ $('#thdX').onclick=()=>{setTool('select')};
+ const st=document.createElement('span');st.id='rbstat';st.className='rbstat';const hs=$('#hint');hs.after(st);
+ new MutationObserver(()=>hcRender()).observe(hs,{childList:true,characterData:true,subtree:true});
+ let q=0;new MutationObserver(()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;thdRender()})}).observe(op,{childList:true});
+ $('#hcard').addEventListener('click',e=>{if(e.target.closest('.hcx')){UI.hc=false;uiSave();hcRender();toast('Đã ẩn gợi ý – bấm ⌨ Gợi ý để hiện lại')}});
+ $('#hcpill').onclick=()=>{UI.hc=true;uiSave();hcRender(true)};
+ hcRender(true);thdRender()}
 
 function miniOpts(){const sel2=(id,cur,opts)=>`<select id="${id}">${opts.map(([v,t])=>`<option value="${v}" ${String(cur)===String(v)?'selected':''}>${t}</option>`).join('')}</select>`;let h='';
  if(['qpanel','vancong'].includes(tool))h+=`<label>Dày <input id="o2T" type="number" value="${MT.t}"></label>`;if(tool==='vancong')h+=`<label>Cao <input id="o2H" type="number" value="${MT2.ch}"></label>`;
@@ -3130,7 +3255,7 @@ addEventListener('beforeunload',()=>{stash();saveLocal()});
 window.MMN={applyHole,PN,MT2,MGROUPS,gopTam,catTheo,mongCai,ngamAmDuong,khuDao,boTatCa,nepOffset,taoMat,fixTam,lamMem,loBan,duoiTam,khoaTruc,stretchDo,makeCompUI,MT,gapAt,panelsIn,collectParts,faceToPanel,checkOverlap,PLUG,addPluginCode,SAMPLES,newDoc,switchDoc,closeDoc,get DOCS(){return DOCS},get DI(){return DI},openMenu,menuFor,pasteClip,copySel,flipSel,get M(){return M},get sel(){return sel},get TS(){return TS},get ctx(){return ctx},get cache(){return cache},runLienKet,runDanNep,ganTemUI,findJoints,lkScope,trimKnife,dimTongThe,magicDim,noiNetHo,timCanhHo,khauMenu,toggleSmart,spStart,hitLeaf,cutLeafLine,holeLeaf,rotAx,alignSel,mirCopy,smartThick:()=>smartThick(),cutLeaf,isoToggle,openRAI,raiPrompt,raiCapture,raiMats,mlPlan,LIBM,libDef,lopt,toggleMLib,serSel,placeMine,polysOfData,hwPlan,exportCNC,drillCsv,cutList,leavesOf,deepHit,setTool,rebuild,proj,walk,setView,fit,undo,intersectSel,openImport,makeGroup,C,placeCam};
 }
 
-setTimeout(()=>{try{const t=document.querySelector("#toast");t.textContent="MMN Vẽ 3D – bản 4.17";t.classList.add("show");setTimeout(()=>t.classList.remove("show"),3000)}catch(e){}},600);
+setTimeout(()=>{try{const t=document.querySelector("#toast");t.textContent="MMN Vẽ 3D – bản 4.18";t.classList.add("show");setTimeout(()=>t.classList.remove("show"),3000)}catch(e){}},600);
 </script>
 </body>
 </html>

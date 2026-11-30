@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="google" content="notranslate">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>MMN Vẽ 3D – bản 4.20</title>
+<title>MMN Vẽ 3D – bản 4.21</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -336,12 +336,22 @@ body.rbon.hcon #hint{display:none}
 .nsv .dr{fill:none;stroke:#1971c2;stroke-width:2}.nsv .dr.x{stroke:#c2255c}.nsv .lb{text-anchor:middle;font-weight:700;fill:#3b2f25;font-family:system-ui}.nsv .lb2{text-anchor:middle;fill:#6b5a45;font-family:system-ui}
 .nnote{margin-top:16px;font-size:12px}
 @media(max-width:700px){.nw{grid-template-columns:1fr}.ns{max-height:40vh;border-right:0;border-bottom:1px solid var(--line)}.nsg{grid-template-columns:1fr}.ebp{width:auto}}
+/* ===== bảng cài đặt liên kết / CNC ===== */
+.lkg{flex:1;overflow-y:auto;padding:14px 16px 30px;display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:12px;align-content:start}
+.lkc{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 14px 12px;font-size:12.5px}.lkc.wide{grid-column:span 2}
+.lkc h4{margin:0 0 6px;font-size:13.5px;color:var(--acc)}.lkc p.mute{font-size:11.5px;margin:8px 0 0;line-height:1.45}
+.lkc .nf{grid-template-columns:1fr 110px 34px}.lkc .nf.wide{grid-template-columns:120px 1fr 10px}.lkc .nf select{width:100%}.lkc .nf:has(select){grid-template-columns:1fr 200px 0}
+.lkc .dim{opacity:.4;pointer-events:none}.lkb{display:flex;gap:6px;margin-top:8px}.lkb .btn{width:auto;flex:1}
+.tt{width:100%;border-collapse:collapse;font-size:12px}.tt th{text-align:left;color:var(--mute);font-weight:600;padding:3px 3px}.tt td{padding:2px 3px}
+.tt input,.tt select{width:100%;min-width:0;height:26px;box-sizing:border-box;border:1px solid var(--line);border-radius:6px;padding:0 5px;background:var(--bg);color:var(--ink);font:inherit;font-size:12px}
+.tt td:first-child{width:48px}.tt td:nth-child(2){width:110px}.tt td:last-child{width:28px}
+@media(max-width:760px){.lkc.wide{grid-column:auto}.lkg{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 <div class="app">
  <div class="top">
-  <div class="logo"><b>MMN</b><span>Vẽ 3D</span><small>Bản 4.20</small></div>
+  <div class="logo"><b>MMN</b><span>Vẽ 3D</span><small>Bản 4.21</small></div>
   <input id="fname" aria-label="Tên bản vẽ">
   <button class="tb" data-a="new" title="Bản vẽ mới trong tab mới">＋<span class="lb">Mới</span></button>
   <button class="tb" data-a="open" title="Mở bản vẽ .json, hoặc nhập .dae/.obj xuất từ SketchUp">📂<span class="lb">Mở / Nhập</span></button>
@@ -413,6 +423,7 @@ body.rbon.hcon #hint{display:none}
   <li><b>Tỉ lệ (S):</b> chọn đối tượng → hộp bao hiện các ô vuông: ô <i>góc</i> co giãn đều, ô <i>cạnh</i> co 2 chiều, ô <i>mặt</i> (tròn) co 1 chiều. Kéo ô và bắt vào góc/cạnh của vật khác để khớp kích thước, hoặc gõ: <b>1.5</b> = tỉ lệ, <b>1200</b> = kích thước mới (mm), <b>800,600</b> = theo 2 trục, <b>*2</b> = gấp đôi. Ctrl: co quanh tâm · Shift: co đều · Esc: huỷ. Kiểu <i>Thông minh</i> (mặc định) giữ nguyên độ dày ván, bản nẹp và kích thước ≤ 60 mm, lỗ khoan giữ khoảng cách tới mép.</li>
   <li><b>Linh kiện (nút ▦ Linh kiện):</b> kéo thẻ thả vào tủ. <i>Hệ ngăn kéo</i> tạo hộc kèm ray và đánh dấu lỗ ray trên 2 hông + thành hộc; <i>Ray</i> thả ở độ cao muốn lắp; <i>Bản lề</i> thả vào cánh gần cạnh bắt; <i>Tay nắm</i> thả lên mặt cánh/ngăn kéo; <i>Chân</i> và <i>Chốt đợt</i> tự tìm tấm đáy/hông. Bấm (không kéo) vào thẻ để đặt bằng chuột.</li>
   <li><b>Dấu khoan CNC:</b> vòng xanh = lỗ khoan không xuyên, vòng hồng = lỗ xuyên. Xoá linh kiện thì dấu khoan đi kèm tự mất. Xuất <b>DXF CNC</b> (bảng Linh kiện hoặc Bóc tấm): lớp CAT_NGOAI, CAT_LO, KHOAN_D{Ø}_S{sâu}_{A|B}, KHOAN_D{Ø}_XUYEN, POCKET_S{sâu}_{A|B}; mặt B vẽ theo hướng nhìn từ mặt A.</li>
+  <li><b>Cài đặt liên kết & mồi</b> (tab Sản xuất): chỉnh Ø và độ sâu cho cam Minifix, chốt gỗ, vít Confirmat, <b>vít mồi</b>; <b>mồi ray</b> ngăn kéo theo lỗ (vị trí tính từ đầu ray) hoặc theo đường thẳng (layer MOI_RAY), có thể mồi cả thành hộc. <b>Cài đặt CNC</b>: mẫu máy (NCStudio, Syntec, Mach3, LinuxCNC…), bảng dao T#, đầu/cuối chương trình, lưu/nạp hồ sơ máy; xếp tấm <b>theo hình dạng thật</b> cho tấm cong và tấm đặc biệt (xoay theo bước, lồng tấm nhỏ vào lỗ tấm lớn); <b>chống văng siêu cấp</b> (chừa lớp da, cắt da cuối chương trình, cầu trên cạnh dài, chạy chậm tấm nhỏ); <b>mộng dogbone</b> khoét lẹm góc vuông trong.</li>
   <li><b>Rãnh LED:</b> khi xuất DXF CNC, rãnh LED nằm ở layer riêng <code>RANH_LED_R(rộng)_S(sâu)_A/B</code>, kèm layer <code>…_TAM</code> là đường tâm rãnh để chạy 1 đường dao. Trong G-code, rãnh rộng bằng dao được phay 1 đường tâm. <b>💡 Mô phỏng LED</b> (Hiển thị hoặc Sản xuất › Rãnh LED, hay ô “Mô phỏng đèn” khi đang vẽ rãnh) làm rãnh phát sáng để trình bày khách, có 4 màu: trắng 6500K, trung tính 4000K, vàng ấm 3000K, xanh dương. Bật/tắt mô phỏng không ảnh hưởng file CNC.</li>
   <li><b>Tab Sản xuất:</b> <b>Bản lề tự động</b> lắp bản lề cho mọi cánh (hoặc cánh đang chọn), tự tìm hông tủ, cánh đôi lắp 2 bên ngoài, khoét Ø35 và lỗ đế trên hông; <b>Xoá bản lề</b>. <b>Dán cạnh theo loại nẹp</b>: mỗi loại một màu, bấm cạnh để dán (Shift bỏ, Ctrl cả tấm, Alt hút), bảng có tổng mét nẹp từng loại. <b>Xếp tấm & G-code</b>: xếp chi tiết theo vật liệu và độ dày lên tờ ván, xem hiệu suất, xuất G-code từng tờ (.zip có bảng dao), DXF xếp sẵn, danh sách CSV và in tem có sơ đồ nẹp. Luôn chạy thử Z cao trước khi cắt thật.</li>
   <li><b>Thanh lệnh nổi & thẻ gợi ý:</b> khi đang dùng lệnh, phía trên vùng vẽ hiện tên lệnh, các tuỳ chọn và nút Xong (Esc); phía dưới hiện thẻ hướng dẫn có hình chuột/phím, bấm × để ẩn, bấm “⌨ Gợi ý” để hiện lại. Thanh dưới cùng đếm trực tiếp số tấm, cánh, m² đang chọn. <b>🎨 Style hiển thị:</b> đổi màu nền, mặt, nét, kích thước, lưới; có bộ mẫu Nền tối, In trắng đen, Xanh kỹ thuật, Gỗ ấm. Ô “Tìm lệnh, tấm, mã tem…” tìm được cả tên tấm và mã tem: Enter để chọn và phóng tới, Shift+Enter để cô lập.</li>
@@ -686,7 +697,7 @@ root.MMNGeo={offsetPts,bool2d,polyArea,circle2,rect2,panelGeo,boxToPanel,regionT
 
 </script>
 <script>
-window.MMN_VER="4.20";
+window.MMN_VER="4.21";
 /* MMN Vẽ 3D – giao diện & bộ công cụ kiểu SketchUp */
 {
 'use strict';
@@ -1898,7 +1909,7 @@ const MGROUPS=[
  ['Cắt, khoét & mộng',[['cattam','✂','Cắt đôi / Cắt bỏ',()=>setTool('catdoi'),'Rê lên tấm: đường cắt bám giữa + 2 kích thước · Tab đổi hướng/tự do · gõ số cắt cách mép · /N chia đều · Ctrl+bấm cắt bỏ'],['cattheo','⊟','Cắt theo tấm khác',()=>catTheo(false),'Lấy 1 tấm làm dao cắt các tấm đang chọn'],['gop','⊞','Gộp tấm',gopTam,'Gộp nhiều tấm cùng mặt phẳng thành 1'],['khoet','◻','Khoét lỗ nhanh',()=>setTool('khoet'),'Khoét lỗ chữ nhật/tròn, xuyên hoặc sâu (cốc bản lề, rãnh)'],
   ['khau','⊓','Các kiểu khấu',khauMenu,'Khấu cột / xà, ngàm âm dương, mộng cài, khử góc dao, bo vát'],['trimk','✄','Cắt theo biên dạng',trimKnife,'Vẽ biên dạng (mặt) lên tấm, chọn mặt + tấm: giữ phần trong, khoét xuyên hoặc khoét hốc'],['ngam','⋈','Khấu ngàm âm dương',ngamAmDuong,'Chọn 2 tấm: chữ T/L → rãnh âm + chân dương/lưỡi gà; cùng mặt phẳng → chồng mí, lưỡi gà, răng lược'],['mong','⊥','Mộng cài',mongCai,'Xẻ rãnh cài 2 tấm cắt chéo nhau'],['bogoc','◜','Bo góc',()=>setTool('bogoc'),'Bấm gần góc tấm để bo tròn'],['boall','◠','Bo tất cả góc',boTatCa,'Bo tròn mọi góc ngoài của tấm đang chọn'],['khudao','◉','Khử góc dao',khuDao,'Tạo lỗ tránh dao ở góc trong']]],
  ['Ván cong & nan',[['vancong','◠','Vẽ ván uốn cong',()=>setTool('vancong'),'Bấm 2 điểm, kéo độ cong; chiều cao ở thanh trên'],['duoi','▬','Duỗi tấm cong',duoiTam,'Trải phẳng ván cong đúng kích thước thật'],['nan','≋','Nan sóng',nanSong,'Tạo vách nan lượn sóng'],['mem','∿','Làm mềm cạnh cong',lamMem,'Ẩn nét gãy giữa các mặt gần phẳng']]],
- ['Liên kết & CNC',[['lket','⊷','Liên kết tự động',lienKetUI,'Chọn tủ/tấm (hoặc để trống = cả vùng): tự tìm mối ghép chữ T/L, khoan cam Minifix, chốt gỗ hoặc vít Confirmat, có khoan ngang ở cạnh'],['xlk','⊘','Xoá liên kết',xoaLienKet,'Xoá các lỗ liên kết đã tạo trên tấm đang chọn / cả vùng'],['dnep','▭','Dán nẹp tự động',danNepUI,'Tự dán nẹp các cạnh lộ ra ngoài; bóc tấm có cột nẹp và kích thước cắt đã trừ nẹp'],['tem','#','Gán tem mã tấm',ganTemUI,'Đánh mã cho từng loại tấm theo tủ (T1-01…), hiện tem trên mô hình, có trong bóc tấm và DXF'],['led','💡','Rãnh LED',()=>setTool('led'),'Vẽ rãnh LED trên mặt tấm: bấm 2 điểm, rộng/sâu ở thanh trên'],['cncx','⇩','Xuất DXF CNC',exportCNC,'Đường cắt, lỗ khoan mặt A/B, khoan ngang, rãnh theo lớp'],['bkh','≡','Bảng khoan CSV',drillCsv,'Toạ độ mọi lỗ khoan theo từng tấm'],['blauto','⌓','Bản lề tự động',()=>hingeUI(),'Lắp bản lề cho mọi cánh (hoặc cánh đang chọn): tự tìm hông tủ, cánh đôi lắp 2 bên ngoài, khoét Ø35 + lỗ đế trên hông'],['bldel','⌀','Xoá bản lề',()=>hingeDel(),'Xoá bản lề và lỗ khoan bản lề của cánh đang chọn (hoặc cả vùng)'],['ebp','▭','Dán cạnh theo loại nẹp',()=>{ebPanel();setTool('ebpaint')},'Mỗi loại nẹp một màu: bấm cạnh để dán, Shift bỏ, Ctrl cả tấm, Alt hút; có tổng mét nẹp theo loại'],['nest','▦','Xếp tấm & G-code',()=>openNest(),'Xếp chi tiết lên tờ ván theo vật liệu/độ dày, xuất G-code từng tờ, DXF xếp sẵn, danh sách CSV, in tem']]],
+ ['Liên kết & CNC',[['lket','⊷','Liên kết tự động',lienKetUI,'Chọn tủ/tấm (hoặc để trống = cả vùng): tự tìm mối ghép chữ T/L, khoan cam Minifix, chốt gỗ hoặc vít Confirmat, có khoan ngang ở cạnh'],['xlk','⊘','Xoá liên kết',xoaLienKet,'Xoá các lỗ liên kết đã tạo trên tấm đang chọn / cả vùng'],['dnep','▭','Dán nẹp tự động',danNepUI,'Tự dán nẹp các cạnh lộ ra ngoài; bóc tấm có cột nẹp và kích thước cắt đã trừ nẹp'],['tem','#','Gán tem mã tấm',ganTemUI,'Đánh mã cho từng loại tấm theo tủ (T1-01…), hiện tem trên mô hình, có trong bóc tấm và DXF'],['led','💡','Rãnh LED',()=>setTool('led'),'Vẽ rãnh LED trên mặt tấm: bấm 2 điểm, rộng/sâu ở thanh trên'],['cncx','⇩','Xuất DXF CNC',exportCNC,'Đường cắt, lỗ khoan mặt A/B, khoan ngang, rãnh theo lớp'],['bkh','≡','Bảng khoan CSV',drillCsv,'Toạ độ mọi lỗ khoan theo từng tấm'],['blauto','⌓','Bản lề tự động',()=>hingeUI(),'Lắp bản lề cho mọi cánh (hoặc cánh đang chọn): tự tìm hông tủ, cánh đôi lắp 2 bên ngoài, khoét Ø35 + lỗ đế trên hông'],['bldel','⌀','Xoá bản lề',()=>hingeDel(),'Xoá bản lề và lỗ khoan bản lề của cánh đang chọn (hoặc cả vùng)'],['ebp','▭','Dán cạnh theo loại nẹp',()=>{ebPanel();setTool('ebpaint')},'Mỗi loại nẹp một màu: bấm cạnh để dán, Shift bỏ, Ctrl cả tấm, Alt hút; có tổng mét nẹp theo loại'],['nest','▦','Xếp tấm & G-code',()=>openNest(),'Xếp chi tiết lên tờ ván theo vật liệu/độ dày, xuất G-code từng tờ, DXF xếp sẵn, danh sách CSV, in tem'],['lks','⚙','Cài đặt liên kết & mồi',()=>openLKS(),'Kích thước cam, chốt, vít Confirmat, vít mồi; mồi ray ngăn kéo theo lỗ hoặc đường thẳng; mộng dogbone'],['cncs','⚙','Cài đặt CNC',()=>openCNC(),'Mẫu máy, bảng dao, đầu/cuối chương trình, xếp tấm theo hình dạng, chống văng siêu cấp, dogbone'],['moiray','═','Mồi ray ngăn kéo',()=>moiRay(),'Khoan mồi (hoặc khắc đường mồi) lên hông tủ và thành hộc đúng tâm ray'],['moidel','⌀','Xoá mồi ray',()=>moiRayDel(),'Xoá lỗ/đường mồi ray trong vùng chọn']]],
  ['Sửa bản vẽ & tiện ích',[['fix','✚','Fix tấm lỗi',fixTam,'Vá mặt thiếu, xoá nét thừa, mảnh rác'],['noinet','⌇','Nối nét hở',noiNetHo,'Nối các đầu nét hở gần nhau (DXF/CAD nhập vào) rồi tạo mặt'],['canhho','⚠','Tìm cạnh hở',timCanhHo,'Chọn các cạnh có đầu hở để kiểm tra'],['van','≡','Chiều vân',chieuVan,'Gán chiều vân gỗ (Dọc/Ngang)'],['dua','✦','Đũa phép',duaPhep,'Chọn/ẩn/xoá hàng loạt theo vật liệu, loại, độ dày'],['do','⌖','Đo kích thước',()=>setTool('domeasure'),'Rê lên tấm để xem dài × rộng × dày'],['dimtt','⟷','DIM tổng thể',dimTongThe,'Đặt kích thước rộng × sâu × cao cho tủ đang chọn'],['dimll','⇿','DIM lọt lòng',()=>setTool('dimll'),'Rê vào khoang: xem kích thước thông thuỷ, bấm để đặt'],['dimmg','✦','Magic Dim',magicDim,'Tự đặt kích thước các khoang, đợt, vách của tủ đang chọn'],['khoa','⤢','Khoá trục scale',khoaTruc,'Đổi dài/rộng tấm, giữ nguyên độ dày'],['loban','☯','Thước Lỗ Ban',loBan,'Xem kích thước rơi vào cung tốt/xấu'],
   ['num','#','Đánh số tấm',numberPanels,'Đặt tên T01, T02… theo vị trí'],['ovl','⚠','Kiểm tra chồng lấn',checkOverlap,'Tìm tấm đè lên nhau'],['iso','◎','Ẩn / hiện xung quanh',isoToggle,'Bấm 1 lần: chỉ hiện đối tượng đang chọn · bấm lần nữa: hiện lại xung quanh'],['all','◌','Hiện lại tất cả',unIsolate,'Hiện lại mọi thứ đã ẩn'],['cut','☰','Bóc tấm',cutList,'Danh sách tấm, xuất Excel']]]];
 const MTOOLKEYS={dimll:1,catdoi:1,tcanh:1,led:1,kgdn:1,qpanel:1,mini:1,edgepull:1,stretch:1,canh:1,nk:1,oru:1,cattam:1,khoet:1,bogoc:1,vancong:1,domeasure:1};
@@ -2161,7 +2172,7 @@ function exportCNC(){const L0=cncParts();if(!L0.length)return toast('Chưa có t
  L0.forEach((lf,idx)=>{const pn=lf.pn,d=M.defs[lf.ins.def];const all=pn.P.flatMap(P=>P.o);const u0=Math.min(...all.map(q=>q[0])),v0=Math.min(...all.map(q=>q[1])),w=Math.max(...all.map(q=>q[0]))-u0,h=Math.max(...all.map(q=>q[1]))-v0;
   if(X>0&&X+w>WMAX){X=0;Y+=rowH+220;rowH=0}const tp=q=>[X+q[0]-u0,Y+q[1]-v0];
   for(const P of pn.P){poly(P.o.map(tp),lay('CAT_NGOAI',7));for(const hh of P.h||[])poly(hh.map(tp),lay('CAT_LO',1))}
-  for(const k of pn.K||[])if(k.sh&&k.sh.length>2){const sd=k.s==='bot'?'B':'A';if(k.led){const L=ledLn(k),nm='RANH_LED_R'+f1(L.w)+'_S'+f1(k.d)+'_'+sd;poly(k.sh.map(tp),lay(nm,30));const a=tp(L.a),b=tp(L.b);E.push('0','LINE','8',lay(nm+'_TAM',40),'10',a[0].toFixed(3),'20',a[1].toFixed(3),'30','0','11',b[0].toFixed(3),'21',b[1].toFixed(3),'31','0')}else poly(k.sh.map(tp),lay('POCKET_S'+f1(k.d)+'_'+sd,3))}
+  for(const k of pn.K||[])if(k.sh&&k.sh.length>2){const sd=k.s==='bot'?'B':'A';if(k.moi){const L=ledLn(k),a=tp(L.a),b=tp(L.b);E.push('0','LINE','8',lay('MOI_RAY_S'+f1(k.d)+'_'+sd,4),'10',a[0].toFixed(3),'20',a[1].toFixed(3),'30','0','11',b[0].toFixed(3),'21',b[1].toFixed(3),'31','0')}else if(k.led){const L=ledLn(k),nm='RANH_LED_R'+f1(L.w)+'_S'+f1(k.d)+'_'+sd;poly(k.sh.map(tp),lay(nm,30));const a=tp(L.a),b=tp(L.b);E.push('0','LINE','8',lay(nm+'_TAM',40),'10',a[0].toFixed(3),'20',a[1].toFixed(3),'30','0','11',b[0].toFixed(3),'21',b[1].toFixed(3),'31','0')}else poly(k.sh.map(tp),lay('POCKET_S'+f1(k.d)+'_'+sd,3))}
   for(const D of pn.D||[]){if(D.s==='e'){const [x,y]=tp([D.u,D.v]),lay2=lay('KHOAN_NGANG_D'+f1(D.d)+'_S'+f1(D.z)+'_C'+f1(D.w-pn.o),30);E.push('0','LINE','8',lay2,'10',x.toFixed(3),'20',y.toFixed(3),'30','0','11',(x+D.du*D.z).toFixed(3),'21',(y+D.dv*D.z).toFixed(3),'31','0');nD++;continue}const thr=D.z>=pn.t-.01;const [x,y]=tp([D.u,D.v]);circ(x,y,D.d/2,lay(thr?'KHOAN_D'+f1(D.d)+'_XUYEN':'KHOAN_D'+f1(D.d)+'_S'+f1(D.z)+'_'+(D.s==='bot'?'B':'A'),thr?6:5));nD++}
   text(X,Y-45,28,`${d.pid?d.pid+' ':idx+1+'. '}${d.name} ${f1(w)}x${f1(h)}x${f1(pn.t)}`,lay('TEN',2));X+=w+150;rowH=Math.max(rowH,h)});
  const tb=['0','SECTION','2','HEADER','9','$ACADVER','1','AC1009','9','$INSUNITS','70','4','0','ENDSEC','0','SECTION','2','TABLES','0','TABLE','2','LAYER','70',String(LY.size)];for(const [n,c] of LY)tb.push('0','LAYER','2',n,'70','0','62',String(c),'6','CONTINUOUS');tb.push('0','ENDTAB','0','ENDSEC');
@@ -2320,12 +2331,13 @@ function runLienKet(){const L=lkScope();if(!L.length)return toast('Chưa có t�
  snap();lkClear(L);const T0=MT2.lkT,cd=+MT2.camD||34;let nc=0,nd=0,nv=0;
  for(const j of J){const V=(gv,ev,fv)=>{const p=new T.Vector3();p.setComponent(j.g,gv);p.setComponent(j.e,ev);p.setComponent(j.f,fv);return p};const into=new T.Vector3();into.setComponent(j.f,j.sgn);
   const P=lkPositions(j.g0,j.g1),camFaceE=j.ec+j.inside*j.tE/2;
-  const cam=gv=>{addDrillK(j.E,V(gv,camFaceE,j.cf+j.sgn*cd),15,12.5,'LK cam','cam');addEdgeDrill(j.E,V(gv,j.ec,j.endE),into,8,cd+8,'LK bulông','bolt');addDrillK(j.F,V(gv,j.ec,j.cf),5,12,'LK bulông','boltF');nc++};
-  const dow=gv=>{addEdgeDrill(j.E,V(gv,j.ec,j.endE),into,8,25,'LK chốt','dowel');addDrillK(j.F,V(gv,j.ec,j.cf),8,Math.min(12,j.F.pn.t-5),'LK chốt','dowelF');nd++};
-  const vit=gv=>{addEdgeDrill(j.E,V(gv,j.ec,j.endE),into,5,45,'LK vít','vit');addDrillK(j.F,V(gv,j.ec,j.cf),7,j.F.pn.t,'LK vít','vitF');nv++};
-  if(T0==='cam')P.forEach(cam);else if(T0==='chot')P.forEach(dow);else if(T0==='vit')P.forEach(vit);
-  else P.forEach((gv,i)=>{cam(gv);const s=(i===P.length-1&&P.length>1)?-1:1;const gd=gv+s*32;if(gd>j.g0+20&&gd<j.g1-20)dow(gd)})}
- endOp(`Liên kết ${J.length} mối ghép: ${nc?nc+' cam':''}${nd?(nc?', ':'')+nd+' chốt gỗ':''}${nv?nv+' vít':''}`)}
+  const cam=gv=>{addDrillK(j.E,V(gv,camFaceE,j.cf+j.sgn*cd),+LKS.camD||15,+LKS.camS||12.5,'LK cam','cam');addEdgeDrill(j.E,V(gv,j.ec,j.endE),into,+LKS.bolD||8,cd+(+LKS.bolX||8),'LK bulông','bolt');addDrillK(j.F,V(gv,j.ec,j.cf),+LKS.bolFD||5,Math.min(+LKS.bolFS||12,j.F.pn.t-3),'LK bulông','boltF');nc++};
+  const dow=gv=>{addEdgeDrill(j.E,V(gv,j.ec,j.endE),into,+LKS.dowD||8,+LKS.dowE||25,'LK chốt','dowel');addDrillK(j.F,V(gv,j.ec,j.cf),+LKS.dowD||8,Math.min(+LKS.dowF||12,j.F.pn.t-5),'LK chốt','dowelF');nd++};
+  const vit=gv=>{addEdgeDrill(j.E,V(gv,j.ec,j.endE),into,+LKS.vitED||5,+LKS.vitES||45,'LK vít','vit');addDrillK(j.F,V(gv,j.ec,j.cf),+LKS.vitFD||7,j.F.pn.t,'LK vít','vitF');nv++};
+  const vm=gv=>{addEdgeDrill(j.E,V(gv,j.ec,j.endE),into,+LKS.vmED||3,+LKS.vmES||30,'LK vít mồi','vm');addDrillK(j.F,V(gv,j.ec,j.cf),+LKS.vmFD||4,+LKS.vmFS>0?Math.min(+LKS.vmFS,j.F.pn.t):j.F.pn.t,'LK vít mồi','vmF');nv++};
+  if(T0==='cam')P.forEach(cam);else if(T0==='chot')P.forEach(dow);else if(T0==='vit')P.forEach(vit);else if(T0==='vitmoi')P.forEach(vm);
+  else P.forEach((gv,i)=>{cam(gv);const s=(i===P.length-1&&P.length>1)?-1:1;const gd=gv+s*(+LKS.dowO||32);if(gd>j.g0+20&&gd<j.g1-20)dow(gd)})}
+ endOp(`Liên kết ${J.length} mối ghép: ${nc?nc+' cam':''}${nd?(nc?', ':'')+nd+' chốt gỗ':''}${nv?(nc||nd?', ':'')+nv+(T0==='vitmoi'?' vít mồi':' vít'):''}`)}
 function xoaLienKet(){const L=lkScope();snap();const n=lkClear(L);endOp(n?`Đã xoá ${n} lỗ liên kết`:'Không có lỗ liên kết')}
 async function lienKetUI(){const v=await UIAPI.inputbox(['Kiểu liên kết','Cách đầu mối ghép (mm)','Khoảng cách tối đa giữa 2 liên kết (mm)','Tâm cam cách mép tấm (mm)'],[LKT.find(x=>x[0]===MT2.lkT)[1],MT2.lkO,MT2.lkMax,MT2.camD],'Liên kết tự động – '+(sel.i.size?'các tấm đang chọn':'cả vùng đang sửa'),[LKT.map(x=>x[1]).join('|'),'','','']);if(!v)return;
  MT2.lkT=(LKT.find(x=>x[1]===v[0])||LKT[0])[0];MT2.lkO=Math.max(10,+v[1]||50);MT2.lkMax=Math.max(80,+v[2]||400);MT2.camD=Math.max(15,+v[3]||34);runLienKet()}
@@ -3016,7 +3028,7 @@ const RBTABS=[
  ['sua','Sửa',[['Lịch sử',['!a:undo','!a:redo']],['Biến đổi',['!t:move','!t:rotate','!t:scale']],['Xoay & lật',['a:rot90','m:xoay','m:lat','a:flx','a:fly','a:flz']],['Canh & giao',['m:align','a:inter','m:gop']],['Nhóm',['!a:grp','a:comp','a:expl']],['Xoá',['!t:erase','a:delg']],['Vật liệu',['!t:paint','m:van']]]],
  ['tu','Tủ',{mg:[0,1,3]}],
  ['cnc','Gia công',{mg:[2,4]}],
- ['sx','Sản xuất',[['Bản lề',['!m:blauto','m:bldel']],['Dán cạnh',['!m:ebp','!m:dnep']],['Liên kết',['!m:lket','m:xlk']],['Rãnh LED',['!m:led','!r:ledsim']],['Tem & bóc tấm',['!m:tem','m:cut']],['Xếp tấm & CNC',['!m:nest','m:cncx','m:bkh']]]],
+ ['sx','Sản xuất',[['Bản lề',['!m:blauto','m:bldel']],['Dán cạnh',['!m:ebp','!m:dnep']],['Liên kết',['!m:lket','m:xlk','m:lks']],['Mồi ray',['!m:moiray','m:moidel']],['Rãnh LED',['!m:led','!r:ledsim']],['Tem & bóc tấm',['!m:tem','m:cut']],['Xếp tấm & CNC',['!m:nest','!m:cncs','m:cncx','m:bkh']]]],
  ['kt','Kích thước',[['Đo',['!t:tape','!m:do','m:loban']],['Ghi kích thước',['!t:dim','!m:dimtt','m:dimll','m:dimmg']],['Kiểm tra',['!m:ovl','m:canhho','m:fix','m:noinet','m:num','m:khoa']]]],
  ['xem','Hiển thị',[['Góc nhìn',['!a:viso','a:vtop','a:vfront','a:vright','a:vleft','a:vback','a:vbottom']],['Camera',['!a:fit','a:persp','t:orbit','t:pan']],['Kiểu hiển thị',['!a:xray','!r:ledsim','a:showeb','a:showtem','a:showd','a:medge']],['Ẩn hiện',['!m:iso','m:all','a:hide','a:showall','m:dua']],['Cảnh & lớp',['a:scene','a:scp','a:tagm','a:tagp']],['Giao diện',['!r:style','!r:theme','r:left','a:mini','a:ctxb','a:side','r:classic']]]],
  ['tv','Thư viện',[['Mô hình',['!a:mlib','a:mlsave','a:medge']],['Linh kiện',['!a:lib']],['Render',['!a:rai']]]],
@@ -3327,13 +3339,13 @@ function prodParts(){const out=[],skip=[];
   if(d.type==='Mô hình')continue;
   const fm={};Object.values(d.g.f).forEach(f=>{if(f.m)fm[f.m]=(fm[f.m]||0)+1});const mm=matOf(mt||Object.keys(fm).sort((a,b)=>fm[b]-fm[a])[0]);const mn=mm?mm.n:'Chưa gán vật liệu';
   if(d.curve){const c=d.curve;out.push({name:d.name,pid:d.pid||'',cab:path.join(' › '),mat:mn,t:c.t,outer:[[0,0],[c.L,0],[c.L,c.H],[0,c.H]],holes:[],dr:[],pk:[],eb:[],w:c.L,h:c.H,fw:c.L,fh:c.H,nB:0,nE:0,curve:1});continue}
-  const pn=PN.get(ins);if(!pn||!pn.P||!pn.P[0]){skip.push(d.name);continue}if(pn.t>60){skip.push(d.name+' (dày '+pn.t+')');continue}
+  const pn=PN.get(ins)||prismPanel(d.g);if(!pn||!pn.P||!pn.P[0]){skip.push(d.name);continue}if(pn.t>60){skip.push(d.name+' (dày '+pn.t+')');continue}
   const o0=pn.P[0].o,ccw=pArea(o0)>=0;const EB=pn.EB||{};const ebd=o0.map((_,i)=>-(+EB[i]||0));
   let outer=pOff(ccw?o0.map(q=>q.slice()):o0.slice().reverse(),ccw?ebd:o0.map((_,j)=>ebd[((o0.length-2-j)%o0.length+o0.length)%o0.length]));
   const ebl=outlineEdges(pn).filter(e=>EB[e.i]).map(e=>({out:e.out,a:e.a,b:e.b,ty:ebEdgeType(pn,e.i)}));
   let holes=(pn.P[0].h||[]).map(h=>h.slice());for(const P of pn.P.slice(1))skip.push(d.name+' (phần rời)');
   let dr=[],pk=[],nE=0;for(const D of pn.D||[]){if(D.s==='e'){nE++;continue}const thr=D.z>=pn.t-.01;dr.push({x:D.u,y:D.v,d:D.d,z:thr?pn.t:D.z,f:thr?'X':D.s==='bot'?'B':'A',tag:D.tag||''})}
-  for(const K of pn.K||[])if(K.sh&&K.sh.length>2)pk.push({sh:K.sh.map(q=>q.slice()),d:+K.d||3,f:K.s==='bot'?'B':'A',led:K.led?1:0});
+  for(const K of pn.K||[])if(K.sh&&K.sh.length>2)pk.push({sh:K.sh.map(q=>q.slice()),d:+K.d||3,f:K.s==='bot'?'B':'A',led:K.led?1:0,moi:K.moi?1:0});
   /* lật tấm nếu mặt B có nhiều gia công hơn → mặt B lên trên máy */
   let flip=false;const cA=dr.filter(x=>x.f==='A').length+pk.filter(x=>x.f==='A').length,cB=dr.filter(x=>x.f==='B').length+pk.filter(x=>x.f==='B').length;
   if(CNC.flip&&cB>cA){flip=true;const mx=q=>[-q[0],q[1]];outer=outer.map(mx).reverse();holes=holes.map(h=>h.map(mx));dr=dr.map(x=>({...x,x:-x.x,f:x.f==='A'?'B':x.f==='B'?'A':x.f}));pk=pk.map(k=>({...k,sh:k.sh.map(mx),f:k.f==='A'?'B':'A'}))}
@@ -3350,18 +3362,18 @@ function mrPack(W,H,items,rot){const sheets=[];const newS=()=>{const s={free:[{x
   s.free=nf.filter((a,i)=>a.w>.5&&a.h>.5&&!nf.some((c,j)=>j!==i&&a.x>=c.x&&a.y>=c.y&&a.x+a.w<=c.x+c.w&&a.y+a.h<=c.y+c.h&&(j<i||a.x!==c.x||a.y!==c.y||a.w!==c.w||a.h!==c.h)))};
  const bad=[];for(const it of items){let done=false;for(const s of sheets){const b=fit(s,it.w,it.h);if(b){place(s,b);s.pl.push({it,x:b.x,y:b.y,r:b.r});done=true;break}}
   if(!done){const s=newS();const b=fit(s,it.w,it.h);if(!b){sheets.pop();bad.push(it);continue}place(s,b);s.pl.push({it,x:b.x,y:b.y,r:b.r})}}return{sheets,bad}}
-function nestGroup(parts){const g=CNC.gap,m=CNC.m,W=CNC.sw-2*m+g,H=CNC.sh-2*m+g;const its=parts.map(p=>({p,w:p.w+g,h:p.h+g}));
+function nestGroup(parts){const irr=p=>p.curve||p.holes.length||p.outer.length!==4||Math.abs(pArea(p.outer))<p.w*p.h*.97;if(CNC.nm==='smart'||(CNC.nm!=='rect'&&parts.some(irr))){const r=nestSmart(parts);return{sheets:r.sheets,bad:r.bad,smart:1}}const g=CNC.gap,m=CNC.m,W=CNC.sw-2*m+g,H=CNC.sh-2*m+g;const its=parts.map(p=>({p,w:p.w+g,h:p.h+g}));
  const orders=[(a,b)=>b.w*b.h-a.w*a.h,(a,b)=>Math.max(b.w,b.h)-Math.max(a.w,a.h),(a,b)=>b.w+b.h-a.w-a.h,(a,b)=>b.h-a.h||b.w-a.w,(a,b)=>b.w-a.w||b.h-a.h,(a,b)=>Math.min(b.w,b.h)-Math.min(a.w,a.h)];
  let best=null;for(const o of orders){const r=mrPack(W,H,its.slice().sort(o),CNC.rot);const last=r.sheets.length?r.sheets[r.sheets.length-1].pl.reduce((s,q)=>s+q.it.w*q.it.h,0):0;const sc=r.bad.length*1e6+r.sheets.length*1e3+last/(W*H)*999;if(!best||sc<best.sc)best={...r,sc}}
  return{sheets:best.sheets.map(s=>s.pl.map(q=>({p:q.it.p,x:m+q.x,y:m+q.y,r:q.r}))),bad:best.bad.map(x=>x.p)}}
 /* toạ độ chi tiết trên tờ ván (r=1: xoay 90°) */
-const plT=(pl,q)=>pl.r?[pl.x+q[1],pl.y+pl.p.w-q[0]]:[pl.x+q[0],pl.y+q[1]];
+const plT=(pl,q)=>pl.m?[pl.m[0]*q[0]-pl.m[1]*q[1]+pl.m[2],pl.m[1]*q[0]+pl.m[0]*q[1]+pl.m[3]]:pl.r?[pl.x+q[1],pl.y+pl.p.w-q[0]]:[pl.x+q[0],pl.y+q[1]];
 let NEST=null;
 function runNest(){const R=prodParts();if(!R.parts.length)return null;const grp=new Map();for(const p of R.parts){const k=p.mat+' · '+f1(p.t)+' mm';if(!grp.has(k))grp.set(k,[]);grp.get(k).push(p)}
- const G2=[];for(const [k,ps] of grp){const r=nestGroup(ps);G2.push({k,mat:ps[0].mat,t:ps[0].t,sheets:r.sheets,bad:r.bad,n:ps.length})}
+ const G2=[];for(const [k,ps] of grp){const r=nestGroup(ps);G2.push({k,mat:ps[0].mat,t:ps[0].t,sheets:r.sheets,bad:r.bad,n:ps.length,smart:r.smart})}
  G2.sort((a,b)=>b.t-a.t||a.k.localeCompare(b.k));let no=0;for(const g of G2)g.sheets=g.sheets.map(pl=>({no:++no,pl,g}));NEST={G:G2,skip:R.skip,parts:R.parts};return NEST}
 /* ---- G-code ---- */
-function gcSheet(S){const t=S.g.t,zt=CNC.z0==='top'?0:t,zb=zt-t-CNC.over,sf=zt+CNC.safe,r=CNC.dao/2;const F=x=>(Math.round(x*1000)/1000).toFixed(3).replace(/\.?0+$/,'')||'0';const o=[];const miss={};let cur=null;
+function gcSheet0(S){const t=S.g.t,zt=CNC.z0==='top'?0:t,zb=zt-t-CNC.over,sf=zt+CNC.safe,r=CNC.dao/2;const F=x=>(Math.round(x*1000)/1000).toFixed(3).replace(/\.?0+$/,'')||'0';const o=[];const miss={};let cur=null;
  const bits=String(CNC.drills).split(/[ ,;]+/).map(Number).filter(x=>x>0);const tn=d=>{const i=bits.findIndex(b=>Math.abs(b-d)<.05);return i<0?0:i+2};
  const tool=(n,dsc,rpm)=>{if(cur===n)return;if(cur!==null)o.push(`G0 Z${F(sf)}`,'M5');o.push(`(${dsc})`);if(CNC.atc)o.push(`T${n} M6`);else o.push(`(DOI DAO: T${n} - ${dsc} - bam Start de tiep tuc)`,'M0');o.push(`S${rpm} M3`,'G4 P2');cur=n};
  const lv=(p)=>{const q=[];for(const pl of S.pl)q.push(...p(pl));return q};
@@ -3402,8 +3414,8 @@ function nestDXF(){const E=[],LY=new Map();const lay=(n,c)=>{if(!LY.has(n))LY.se
  const poly=(pts,l)=>{E.push('0','POLYLINE','8',l,'66','1','70','1','10','0','20','0','30','0');for(const [x,y] of pts)E.push('0','VERTEX','8',l,'10',F(x),'20',F(y),'30','0');E.push('0','SEQEND','8',l)};
  const circ=(x,y,r,l)=>E.push('0','CIRCLE','8',l,'10',F(x),'20',F(y),'30','0','40',F(r));const text=(x,y,h,s,l)=>E.push('0','TEXT','8',l,'10',F(x),'20',F(y),'30','0','40',String(h),'1',ascii(s));
  let oy=0;for(const g of NEST.G)for(const S of g.sheets){poly([[0,oy],[CNC.sw,oy],[CNC.sw,oy+CNC.sh],[0,oy+CNC.sh]],lay('TO_VAN',8));text(0,oy+CNC.sh+30,40,`To ${S.no} - ${g.k}`,lay('TEN',2));
-  for(const pl of S.pl){const T2=q=>{const p=plT(pl,q);return[p[0],p[1]+oy]};poly(pl.p.outer.map(T2),lay('CAT_NGOAI',7));for(const h of pl.p.holes)poly(h.map(T2),lay('CAT_LO',1));
-   for(const k of pl.p.pk)if(k.f==='A'){if(k.led){const L=ledLn(k),nm='RANH_LED_R'+f1(L.w)+'_S'+f1(k.d);poly(k.sh.map(T2),lay(nm,30));const a=T2(L.a),b=T2(L.b);E.push('0','LINE','8',lay(nm+'_TAM',40),'10',F(a[0]),'20',F(a[1]),'30','0','11',F(b[0]),'21',F(b[1]),'31','0')}else poly(k.sh.map(T2),lay('POCKET_S'+f1(k.d),3))}
+  for(const pl of S.pl){const T2=q=>{const p=plT(pl,q);return[p[0],p[1]+oy]};const rr=millT().d/2,DG=(P,v,on)=>CNC.dog&&on?dogGeom(pCCW(P),rr,v):P;poly(DG(pl.p.outer.map(T2),false,CNC.dogO),lay('CAT_NGOAI',7));for(const h of pl.p.holes)poly(DG(h.map(T2),true,CNC.dogH!==false),lay('CAT_LO',1));
+   for(const k of pl.p.pk)if(k.f==='A'){if(k.moi){const L=ledLn(k),a=T2(L.a),b=T2(L.b);E.push('0','LINE','8',lay('MOI_RAY_S'+f1(k.d),4),'10',F(a[0]),'20',F(a[1]),'30','0','11',F(b[0]),'21',F(b[1]),'31','0')}else if(k.led){const L=ledLn(k),nm='RANH_LED_R'+f1(L.w)+'_S'+f1(k.d);poly(k.sh.map(T2),lay(nm,30));const a=T2(L.a),b=T2(L.b);E.push('0','LINE','8',lay(nm+'_TAM',40),'10',F(a[0]),'20',F(a[1]),'30','0','11',F(b[0]),'21',F(b[1]),'31','0')}else poly(CNC.dog&&CNC.dogP!==false?dogGeom(pCCW(k.sh.map(T2)),millT().d/2,true):k.sh.map(T2),lay('POCKET_S'+f1(k.d),3))}
    for(const D of pl.p.dr){if(D.f==='B')continue;const [x,y]=T2([D.x,D.y]);circ(x,y,D.d/2,lay(D.f==='X'?'KHOAN_D'+f1(D.d)+'_XUYEN':'KHOAN_D'+f1(D.d)+'_S'+f1(D.z),D.f==='X'?6:5))}
    const c=T2([pl.p.w/2,pl.p.h/2]);text(c[0]-60,c[1],Math.min(30,Math.max(10,Math.min(pl.p.w,pl.p.h)/6)),(pl.p.pid||'#'+pl.p.no)+' '+f1(pl.p.fw)+'x'+f1(pl.p.fh),lay('TEN',2))}
   oy+=CNC.sh+300}
@@ -3417,11 +3429,10 @@ function zipStore(files){const enc=new TextEncoder(),parts=[],cd=[];let off=0;co
   cd.push(new Uint8Array([...u32(0x02014b50),...u16(20),...u16(20),...u16(0x800),...u16(0),...u16(0),...u16(0x21),...u32(c),...u32(data.length),...u32(data.length),...u16(nm.length),...u16(0),...u16(0),...u16(0),...u16(0),...u32(0),...u32(off)]),nm);off+=h.length+nm.length+data.length}
  const cs=cd.reduce((s,a)=>s+a.length,0);const end=new Uint8Array([...u32(0x06054b50),...u16(0),...u16(0),...u16(files.length),...u16(files.length),...u32(cs),...u32(off),...u16(0)]);return new Blob([...parts,...cd,end],{type:'application/zip'})}
 function nestCSV(){const rows=[['To van','Vat lieu','STT','Ma tem','Ten tam','Tu','Dai','Rong','Day','Dai cat','Rong cat','X','Y','Xoay','Lat mat','Nep','Khoan mat B','Khoan ngang']];
- for(const g of NEST.G)for(const S of g.sheets)for(const pl of S.pl){const p=pl.p;rows.push([S.no,g.k,p.no,p.pid,p.name,p.cab,f1(p.fw),f1(p.fh),f1(p.t),f1(p.w),f1(p.h),f1(pl.x),f1(pl.y),pl.r?'90':'0',p.flip?'Co':'',p.ebTxt||'',p.nB||'',p.nE||''])}
+ for(const g of NEST.G)for(const S of g.sheets)for(const pl of S.pl){const p=pl.p;rows.push([S.no,g.k,p.no,p.pid,p.name,p.cab,f1(p.fw),f1(p.fh),f1(p.t),f1(p.w),f1(p.h),f1(pl.m?pl.m[2]:pl.x),f1(pl.m?pl.m[3]:pl.y),pl.m?String(pl.a||0):pl.r?'90':'0',p.flip?'Co':'',p.ebTxt||'',p.nB||'',p.nE||''])}
  return'﻿'+rows.map(r=>r.map(c=>{const s=String(c);return/[",;\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s}).join(',')).join('\r\n')}
-async function nestZip(){if(!NEST)return;const files=[];const miss={};for(const g of NEST.G)for(const S of g.sheets){const r=gcSheet(S);for(const k in r.miss)miss[k]=(miss[k]||0)+r.miss[k];files.push({name:`To${String(S.no).padStart(2,'0')}_${safe(g.mat)}_${f1(g.t)}mm.nc`,data:r.txt})}
- const bits=String(CNC.drills).split(/[ ,;]+/).map(Number).filter(x=>x>0);
- files.push({name:'Xep-tam.dxf',data:nestDXF()},{name:'Danh-sach-chi-tiet.csv',data:nestCSV()},{name:'DOC-TRUOC.txt',data:[`MMN Ve 3D - ${ascii(M.name||'')}`,`So to van: ${NEST.G.reduce((s,g)=>s+g.sheets.length,0)}  (kho ${CNC.sw} x ${CNC.sh}, chua bien ${CNC.m}, khoang cach ${CNC.gap})`,'',`Bang dao:`,` T1 = dao phay D${CNC.dao} - ${CNC.rpm} v/p - an ${CNC.feed} mm/p - xuong ${CNC.plg} - moi lop ${CNC.step} mm - an lo ban ${CNC.over} mm`,...bits.map((b,i)=>` T${i+2} = mui khoan D${b} - ${CNC.rpmD} v/p - ${CNC.feedD} mm/p`),'',`Z0 = ${CNC.z0==='top'?'mat tren to van':'mat ban may (ban hut)'} ; goc X0 Y0 = goc trai duoi to van`,CNC.atc?'May co thay dao tu dong (M6).':'May KHONG thay dao tu dong: chuong trinh dung (M0) moi lan doi dao.',`Thu tu: khoan -> phay lo to/hoc -> lo trong -> duong bao (tam nho truoc, tam < ${CNC.tabA} m2 co cau chong bay ${CNC.tabL}x${CNC.tabH} mm).`,'',Object.keys(miss).length?'CHUA CO MUI cho cac lo: '+Object.entries(miss).map(([k,v])=>k+' x'+v).join(', ')+' -> them mui vao bang dao hoac khoan tay.':'Tat ca lo mat tren da co mui.',`Lo mat B / khoan ngang: xem cot "Khoan mat B", "Khoan ngang" trong Danh-sach-chi-tiet.csv (lam tay hoac lat tam).`,'','KIEM TRA CHAY KHONG (chay thu Z cao) truoc khi cat that.'].join('\r\n')});
+async function nestZip(){if(!NEST)return;const files=[];const miss={};for(const g of NEST.G)for(const S of g.sheets){const r=gcSheet(S);for(const k in r.miss)miss[k]=(miss[k]||0)+r.miss[k];files.push({name:`To${String(S.no).padStart(2,'0')}_${safe(g.mat)}_${f1(g.t)}mm.${CNC.ext||'nc'}`,data:r.txt})}
+ files.push({name:'Xep-tam.dxf',data:nestDXF()},{name:'Danh-sach-chi-tiet.csv',data:nestCSV()},{name:'DOC-TRUOC.txt',data:[`MMN Ve 3D - ${ascii(M.name||'')}`,`So to van: ${NEST.G.reduce((s,g)=>s+g.sheets.length,0)}  (kho ${CNC.sw} x ${CNC.sh}, chua bien ${CNC.m}, khoang cach ${CNC.gap})`,'',`Bang dao (${(DIAL[CNC.dial]||DIAL.chuan)[0]}):`,...cncTools().map(T=>` T${T.n} = ${T.k==='drill'?'mui khoan':T.k==='vbit'?'mui khac V':'dao phay'} D${T.d} - ${T.rpm} v/p - an ${T.f} mm/p${T.k!=='drill'?' - xuong '+T.p+' - moi lop '+T.s+' mm':''}`),` An lo xuong ban ${CNC.over} mm`,`Chong vang: ${({off:'tat',tab:'cau giu tam nho',skin:'chua lop da '+CNC.skin+' mm, cat da cuoi chuong trinh',super:'SIEU CAP - chua lop da '+CNC.skin+' mm + cau giu + tam nho chay '+CNC.smallF+'% toc do'}[CNC.af])}`,CNC.dog?'Dogbone: bat (goc trong da khoet le de mong vuong lap khit)':'','',`Z0 = ${CNC.z0==='top'?'mat tren to van':'mat ban may (ban hut)'} ; goc X0 Y0 = goc trai duoi to van`,CNC.atc?'May co thay dao tu dong (M6).':'May KHONG thay dao tu dong: chuong trinh dung (M0) moi lan doi dao.',`Thu tu: khoan -> phay lo to/hoc -> lo trong -> duong bao (tam nho truoc, tam < ${CNC.tabA} m2 co cau chong bay ${CNC.tabL}x${CNC.tabH} mm).`,'',Object.keys(miss).length?'CHUA CO MUI cho cac lo: '+Object.entries(miss).map(([k,v])=>k+' x'+v).join(', ')+' -> them mui vao bang dao hoac khoan tay.':'Tat ca lo mat tren da co mui.',`Lo mat B / khoan ngang: xem cot "Khoan mat B", "Khoan ngang" trong Danh-sach-chi-tiet.csv (lam tay hoac lat tam).`,'','KIEM TRA CHAY KHONG (chay thu Z cao) truoc khi cat that.'].join('\r\n')});
  await download(safe(M.name)+'-CNC-xep-tam.zip',zipStore(files));if(Object.keys(miss).length)toast('Thiếu mũi khoan: '+Object.keys(miss).join(', ')+' – xem DOC-TRUOC.txt')}
 /* ---- in tem ---- */
 function temHTML(){const [tw,th]=String(CNC.tem).split('x').map(Number);const css=`@page{size:${tw}mm ${th}mm;margin:0}body{margin:0;font-family:Arial,sans-serif}.t{width:${tw}mm;height:${th}mm;box-sizing:border-box;padding:2.2mm 2.6mm;page-break-after:always;display:grid;grid-template-columns:1fr ${Math.min(th*.5,24)}mm;gap:1.5mm;overflow:hidden}.id{font-size:${th>45?6:5}mm;font-weight:800;line-height:1}.n{font-size:3.2mm;font-weight:700;margin-top:.8mm;line-height:1.15}.s{font-size:3.9mm;font-weight:800;margin-top:1mm}.m{font-size:2.5mm;color:#222;line-height:1.3;margin-top:.6mm}.d svg{display:block;max-width:100%;max-height:${th-18}mm;width:auto;height:auto;margin:0 auto}.f{grid-column:1/3;font-size:2.3mm;color:#333;border-top:.2mm solid #000;padding-top:.6mm;display:flex;justify-content:space-between}`;
@@ -3436,28 +3447,28 @@ function temPrint(){if(!NEST)return;const html=temHTML();let f=$('#temfr');if(f)
 /* ---- giao diện Xếp tấm ---- */
 function openNest(){let el=$('#nest');if(!el){el=document.createElement('div');el.id='nest';el.className='nest';el.setAttribute('role','dialog');el.setAttribute('aria-label','Xếp tấm & CNC');document.body.appendChild(el)}
  const N=runNest();el.style.display='flex';if(!N){el.innerHTML=`<div class="nh"><b>▦ Xếp tấm & xuất CNC</b><span class="sp"></span><button class="btn" data-x>Đóng</button></div><div class="nb"><p style="padding:30px">Chưa có tấm ván nào trong bản vẽ.</p></div>`;el.querySelector('[data-x]').onclick=()=>el.style.display='none';return}
- const tot=N.G.reduce((s,g)=>s+g.sheets.length,0),ar=N.parts.reduce((s,p)=>s+p.w*p.h,0)/1e6,shA=tot*CNC.sw*CNC.sh/1e6,eff=shA?ar/shA*100:0,cutL=N.parts.reduce((s,p)=>s+pLen(p.outer)+p.holes.reduce((a,h)=>a+pLen(h),0),0)/1000,nd=N.parts.reduce((s,p)=>s+p.dr.filter(x=>x.f!=='B').length,0),nB=N.parts.reduce((s,p)=>s+p.nB,0),nE=N.parts.reduce((s,p)=>s+p.nE,0),bad=N.G.flatMap(g=>g.bad);
+ const tot=N.G.reduce((s,g)=>s+g.sheets.length,0),ar=N.parts.reduce((s,p)=>s+partA(p),0)/1e6,shA=tot*CNC.sw*CNC.sh/1e6,eff=shA?ar/shA*100:0,cutL=N.parts.reduce((s,p)=>s+pLen(p.outer)+p.holes.reduce((a,h)=>a+pLen(h),0),0)/1000,nd=N.parts.reduce((s,p)=>s+p.dr.filter(x=>x.f!=='B').length,0),nB=N.parts.reduce((s,p)=>s+p.nB,0),nE=N.parts.reduce((s,p)=>s+p.nE,0),bad=N.G.flatMap(g=>g.bad);
  const fld=(k,n,u,st)=>`<label class="nf"><span>${n}</span><input type="number" data-c="${k}" value="${CNC[k]}" ${st?`step="${st}"`:''}><em>${u||''}</em></label>`;
  const svgS=S=>{const W=CNC.sw,H=CNC.sh;let s=`<svg viewBox="-10 -10 ${W+20} ${H+20}" class="nsv"><g transform="translate(0 ${H}) scale(1 -1)"><rect x="0" y="0" width="${W}" height="${H}" class="sht"/>`;
   for(const pl of S.pl){const p=pl.p,P=q=>plT(pl,q).map(v=>v.toFixed(1)).join(',');s+=`<g class="pt" data-no="${p.no}"><title>${esc((p.pid?p.pid+' · ':'')+p.name)} – ${f1(p.fw)}×${f1(p.fh)}×${f1(p.t)} (cắt ${f1(p.w)}×${f1(p.h)})${p.cab?' – '+esc(p.cab):''}${p.flip?' – lật mặt B lên':''}</title><path d="M${p.outer.map(P).join('L')}Z${p.holes.map(h=>'M'+h.map(P).join('L')+'Z').join('')}" fill-rule="evenodd"/>`;
    for(const k of p.pk)if(k.f==='A')s+=`<path class="pk" d="M${k.sh.map(P).join('L')}Z"/>`;for(const D of p.dr)if(D.f!=='B'){const c=plT(pl,[D.x,D.y]);s+=`<circle class="dr${D.f==='X'?' x':''}" cx="${c[0].toFixed(1)}" cy="${c[1].toFixed(1)}" r="${Math.max(2.5,D.d/2)}"/>`}
-   const c=plT(pl,[p.w/2,p.h/2]),fs=Math.max(14,Math.min(60,Math.min(p.w,p.h)/4));s+=`<text x="${c[0].toFixed(1)}" y="${(-c[1]).toFixed(1)}" transform="scale(1 -1)" font-size="${fs}" class="lb">${esc(p.pid||'#'+p.no)}</text><text x="${c[0].toFixed(1)}" y="${(-c[1]+fs*.95).toFixed(1)}" transform="scale(1 -1)" font-size="${fs*.62}" class="lb2">${f1(p.fw)}×${f1(p.fh)}</text></g>`}
+   const c=plT(pl,p.lp||(p.lp=labelPt(p))),fs=Math.max(14,Math.min(60,Math.min(p.w,p.h)/4));s+=`<text x="${c[0].toFixed(1)}" y="${(-c[1]).toFixed(1)}" transform="scale(1 -1)" font-size="${fs}" class="lb">${esc(p.pid||'#'+p.no)}</text><text x="${c[0].toFixed(1)}" y="${(-c[1]+fs*.95).toFixed(1)}" transform="scale(1 -1)" font-size="${fs*.62}" class="lb2">${f1(p.fw)}×${f1(p.fh)}</text></g>`}
   return s+'</g></svg>'};
  el.innerHTML=`<div class="nh"><b>▦ Xếp tấm & xuất CNC</b><span class="mute">${esc(M.name||'')}</span><span class="sp"></span><button class="btn" data-tem>🏷 In tem</button><button class="btn" data-csv>⇩ Danh sách CSV</button><button class="btn" data-dxf>⇩ DXF xếp sẵn</button><button class="btn pri" data-zip>⇩ G-code (.zip)</button><button class="btn" data-x aria-label="Đóng">✕</button></div>
- <div class="nw"><aside class="ns"><div class="ng">Tờ ván</div>${fld('sw','Dài (X)','mm')}${fld('sh','Rộng (Y)','mm')}${fld('m','Chừa biên','mm')}${fld('gap','Khoảng cách tấm','mm')}<label class="nc"><input type="checkbox" data-c="rot" ${CNC.rot?'checked':''}> Cho xoay 90° (tắt nếu ván có vân)</label><label class="nc"><input type="checkbox" data-c="flip" ${CNC.flip?'checked':''}> Tự lật tấm để mặt nhiều lỗ lên trên</label>
- <div class="ng">Dao phay (T1)</div>${fld('dao','Đường kính','mm',.5)}${fld('rpm','Tốc độ trục','v/p')}${fld('feed','Tốc độ cắt','mm/p')}${fld('plg','Tốc độ xuống','mm/p')}${fld('step','Mỗi lớp sâu','mm',.5)}${fld('over','Ăn lố xuống bàn','mm',.1)}${fld('ramp','Đoạn vào dao xiên','mm')}
- <div class="ng">Mũi khoan (T2, T3…)</div><label class="nf"><span>Các mũi có</span><input data-c="drills" value="${esc(CNC.drills)}" style="width:110px"><em>Ø</em></label>${fld('rpmD','Tốc độ trục','v/p')}${fld('feedD','Tốc độ khoan','mm/p')}
- <div class="ng">Máy</div><label class="nf"><span>Gốc Z0</span><select data-c="z0"><option value="top" ${CNC.z0==='top'?'selected':''}>Mặt trên ván</option><option value="ban" ${CNC.z0==='ban'?'selected':''}>Mặt bàn máy</option></select></label>${fld('safe','Z an toàn','mm')}<label class="nc"><input type="checkbox" data-c="atc" ${CNC.atc?'checked':''}> Thay dao tự động (M6)</label>
- <div class="ng">Chống bay tấm nhỏ</div><label class="nc"><input type="checkbox" data-c="tabs" ${CNC.tabs?'checked':''}> Để cầu giữ tấm</label>${fld('tabA','Tấm nhỏ hơn','m²',.01)}${fld('tabL','Dài cầu','mm')}${fld('tabH','Dày cầu','mm',.5)}
- <div class="ng">Tem</div><label class="nf"><span>Khổ tem</span><select data-c="tem">${['70x50','100x60','60x40','100x70'].map(x=>`<option ${CNC.tem===x?'selected':''}>${x}</option>`).join('')}</select><em>mm</em></label>
- <button class="btn pri" data-re style="margin-top:12px">↻ Xếp lại</button></aside>
+ <div class="nw"><aside class="ns"><button class="btn pri" data-cncs>⚙ Cài đặt CNC đầy đủ</button><div class="ng">Tờ ván</div>${fld('sw','Dài (X)','mm')}${fld('sh','Rộng (Y)','mm')}${fld('m','Chừa biên','mm')}${fld('gap','Khoảng cách tấm','mm')}
+ <div class="ng">Xếp tấm</div><label class="nf"><span>Cách xếp</span><select data-c="nm"><option value="auto" ${CNC.nm==='auto'?'selected':''}>Tự động</option><option value="rect" ${CNC.nm==='rect'?'selected':''}>Chữ nhật (nhanh)</option><option value="smart" ${CNC.nm==='smart'?'selected':''}>Theo hình dạng</option></select><em></em></label><label class="nf"><span>Bước xoay tấm cong</span><select data-c="rstep">${[90,45,30,15].map(x=>`<option value="${x}" ${+CNC.rstep===x?'selected':''}>${x}°</option>`).join('')}</select><em></em></label>
+ <label class="nc"><input type="checkbox" data-c="rot" ${CNC.rot?'checked':''}> Cho xoay (tắt nếu ván có vân)</label><label class="nc"><input type="checkbox" data-c="pip" ${CNC.pip!==false?'checked':''}> Lồng tấm nhỏ vào lỗ tấm lớn</label><label class="nc"><input type="checkbox" data-c="flip" ${CNC.flip?'checked':''}> Tự lật mặt nhiều lỗ lên trên</label>
+ <div class="ng">Chống văng ván</div><label class="nf"><span>Chế độ</span><select data-c="af"><option value="off" ${CNC.af==='off'?'selected':''}>Tắt</option><option value="tab" ${CNC.af==='tab'?'selected':''}>Cầu giữ</option><option value="skin" ${CNC.af==='skin'?'selected':''}>Lớp da</option><option value="super" ${CNC.af==='super'?'selected':''}>Siêu cấp</option></select><em></em></label>${fld('tabA','Tấm nhỏ hơn','m²',.01)}${fld('skin','Dày lớp da','mm',.1)}
+ <div class="ng">Mộng dogbone</div><label class="nc"><input type="checkbox" data-c="dog" ${CNC.dog?'checked':''}> Khoét lẹm góc vuông trong</label>
+ <p class="mute" style="font-size:11.5px">Dao: ${cncTools().map(T=>'T'+T.n+' Ø'+T.d).join(' · ')}<br>Máy: ${esc((DIAL[CNC.dial]||DIAL.chuan)[0])} · .${esc(CNC.ext||'nc')}</p>
+ <button class="btn" data-re style="margin-top:8px">↻ Xếp lại</button></aside>
  <main class="nm"><div class="nst"><span><b>${tot}</b> tờ ván</span><span><b>${N.parts.length}</b> chi tiết</span><span>Hiệu suất <b>${eff.toFixed(1)}%</b></span><span>Đường cắt <b>${cutL.toFixed(1)} m</b></span><span><b>${nd}</b> lỗ mặt trên</span>${nB?`<span class="wr">${nB} gia công mặt B</span>`:''}${nE?`<span class="wr">${nE} lỗ khoan ngang (làm tay)</span>`:''}${bad.length?`<span class="er">${bad.length} tấm to hơn tờ ván!</span>`:''}${N.skip.length?`<span class="wr" title="${esc(N.skip.join(', '))}">Bỏ qua ${N.skip.length}</span>`:''}</div>
- ${N.G.map(g=>`<section><h3>${esc(g.k)} <small>${g.n} chi tiết · ${g.sheets.length} tờ${g.bad.length?' · <span class="er">không xếp được: '+g.bad.map(p=>esc(p.pid||p.name)+' '+f1(p.w)+'×'+f1(p.h)).join(', ')+'</span>':''}</small></h3><div class="nsg">${g.sheets.map(S=>{const a=S.pl.reduce((s,q)=>s+q.p.w*q.p.h,0)/(CNC.sw*CNC.sh)*100;return`<figure><figcaption>Tờ ${S.no} · ${S.pl.length} chi tiết · ${a.toFixed(0)}%<button class="lnk" data-gc="${S.no}">⇩ .nc</button></figcaption>${svgS(S)}</figure>`}).join('')}</div></section>`).join('')}
- <p class="mute nnote">Tấm hình đặc biệt được xếp theo khung chữ nhật bao ngoài. Kích thước cắt đã trừ độ dày nẹp. Lỗ mặt B và lỗ khoan ngang không nằm trong G-code – xem file CSV. Luôn chạy thử với Z cao trước khi cắt thật.</p></main></div>`;
+ ${N.G.map(g=>`<section><h3>${esc(g.k)} <small>${g.n} chi tiết · ${g.sheets.length} tờ${g.bad.length?' · <span class="er">không xếp được: '+g.bad.map(p=>esc(p.pid||p.name)+' '+f1(p.w)+'×'+f1(p.h)).join(', ')+'</span>':''}</small></h3><div class="nsg">${g.sheets.map(S=>{const a=S.pl.reduce((s,q)=>s+partA(q.p),0)/(CNC.sw*CNC.sh)*100;return`<figure><figcaption>Tờ ${S.no} · ${S.pl.length} chi tiết · ${a.toFixed(0)}%<button class="lnk" data-gc="${S.no}">⇩ .nc</button></figcaption>${svgS(S)}</figure>`}).join('')}</div></section>`).join('')}
+ <p class="mute nnote">${N.G.some(g=>g.smart)?'Nhóm có tấm cong/đặc biệt được xếp theo hình dạng thật (lưới '+CNC.cell+' mm, xoay '+(CNC.rot?CNC.rstep+'°':'0/180°')+(CNC.pip!==false?', lồng vào lỗ tấm lớn':'')+'). ':'Các tấm được xếp theo hình chữ nhật. '}Kích thước cắt đã trừ độ dày nẹp. Lỗ mặt B và lỗ khoan ngang không nằm trong G-code – xem file CSV. Luôn chạy thử với Z cao trước khi cắt thật.</p></main></div>`;
  el.querySelector('[data-x]').onclick=()=>el.style.display='none';el.onkeydown=e=>{e.stopPropagation();if(e.key==='Escape')el.style.display='none'};
- el.querySelectorAll('[data-c]').forEach(i=>i.onchange=()=>{const k=i.dataset.c;CNC[k]=i.type==='checkbox'?i.checked:i.type==='number'?+i.value:i.value;cncSave();if(['sw','sh','m','gap','rot','flip'].includes(k))openNest()});
+ el.querySelectorAll('[data-c]').forEach(i=>i.onchange=()=>{const k=i.dataset.c;CNC[k]=i.type==='checkbox'?i.checked:i.type==='number'?+i.value:i.value;cncSave();if(['sw','sh','m','gap','rot','flip','nm','rstep','pip'].includes(k)){if(k==='rstep')CNC.rstep=+CNC.rstep;cncSave();openNest()}});
  el.querySelector('[data-re]').onclick=()=>openNest();el.querySelector('[data-zip]').onclick=nestZip;el.querySelector('[data-dxf]').onclick=()=>download(safe(M.name)+'-xep-tam.dxf',nestDXF());el.querySelector('[data-csv]').onclick=()=>download(safe(M.name)+'-chi-tiet.csv',nestCSV());el.querySelector('[data-tem]').onclick=temPrint;
- el.querySelectorAll('[data-gc]').forEach(b=>b.onclick=()=>{const S=N.G.flatMap(g=>g.sheets).find(s=>s.no===+b.dataset.gc);const r=gcSheet(S);download(`To${String(S.no).padStart(2,'0')}_${safe(S.g.mat)}_${f1(S.g.t)}mm.nc`,r.txt)})}
+ el.querySelectorAll('[data-gc]').forEach(b=>b.onclick=()=>{const S=N.G.flatMap(g=>g.sheets).find(s=>s.no===+b.dataset.gc);const r=gcSheet(S);download(`To${String(S.no).padStart(2,'0')}_${safe(S.g.mat)}_${f1(S.g.t)}mm.${CNC.ext||'nc'}`,r.txt)});const cs=el.querySelector('[data-cncs]');if(cs)cs.onclick=()=>openCNC()}
 
 /* ====== Rãnh LED: layer CNC + mô phỏng đèn ====== */
 const ledLn=k=>{const s=k.sh,m=(p,q)=>[(p[0]+q[0])/2,(p[1]+q[1])/2];return{a:m(s[0],s[3]),b:m(s[1],s[2]),w:Math.hypot(s[0][0]-s[3][0],s[0][1]-s[3][1])}};
@@ -3480,6 +3491,197 @@ function ledSimAdd(){if(!LS.on)return;const col=new T.Color((LEDK[LS.k]||LEDK['3
 {const rb0=rebuild;rebuild=function(){const r=rb0.apply(this,arguments);try{ledSimAdd()}catch(e){console.error(e)}return r}}
 function ledSimToggle(v){LS.on=v==null?!LS.on:!!v;lsSave();rebuild();req();toast(LS.on?'Đã bật mô phỏng LED ('+(LEDK[LS.k]||LEDK['3000'])[0]+')':'Đã tắt mô phỏng LED');try{rbRefresh()}catch(e){}}
 document.addEventListener('change',e=>{const t=e.target;if(t.id==='o2LS')ledSimToggle(t.checked);if(t.id==='o2LC'){LS.k=t.value;lsSave();if(!LS.on)LS.on=true;lsSave();rebuild();req();try{rbRefresh()}catch(er){}}});
+
+/* ====== Cài đặt liên kết: cam · chốt · vít · vít mồi · mồi ray · dogbone ====== */
+const LKS0={camD:15,camS:12.5,bolD:8,bolX:8,bolFD:5,bolFS:12,dowD:8,dowE:25,dowF:12,dowO:32,vitED:5,vitES:45,vitFD:7,vmED:3,vmES:30,vmFD:4,vmFS:0,
+ rayM:'lo',rayD:3,raySd:10,rayPos:'37,165,293,421,549',rayW:2,rayLd:.6,rayS:20,rayH:true};
+const LKS=Object.assign({},LKS0);try{Object.assign(LKS,JSON.parse(localStorage.getItem('mmn.lks')||'{}'))}catch(e){}
+const lksSave=()=>{try{localStorage.setItem('mmn.lks',JSON.stringify(LKS))}catch(e){}};
+for(const k of['lkT','lkO','lkMax','camD'])if(LKS['m_'+k]!=null)MT2[k]=LKS['m_'+k];
+if(!LKT.find(x=>x[0]==='vitmoi'))LKT.push(['vitmoi','Vít mồi (khoan mồi + bắt vít)']);
+/* ---- mồi ray ngăn kéo: theo lỗ hoặc đường thẳng ---- */
+function railsIn(g,m,out,path){for(const ins of g.i){if(ins.h)continue;const d=M.defs[ins.def];if(!d)continue;const m2=m.clone().multiply(new T.Matrix4().fromArray(ins.m));
+ if(d.hw&&d.hw.k==='ray'){const L=+d.hw.L||400;const bb=boxRec(ins.def);if(bb[0]>bb[3])continue;const b={min:new T.Vector3(1e18,1e18,1e18),max:new T.Vector3(-1e18,-1e18,-1e18)};corners(bb).forEach(p=>{p.applyMatrix4(m2);for(const k of["x","y","z"]){b.min[k]=Math.min(b.min[k],p[k]);b.max[k]=Math.max(b.max[k],p[k])}});out.push({ins,d,m:m2,b,L,v:d.hw.v,path})}
+ else if(!d.hw)railsIn(d.g,m2,out,[...path,ins.id])}return out}
+function moiRay(){const W=walk(),L0=leavesOf(W.g,new T.Matrix4(),[]);let R=railsIn(W.g,new T.Matrix4(),[],[]);
+ if(sel.i.size){const ok=new Set(lkScope().map(l=>l.ins.id));const selIds=new Set(sel.i);R=R.filter(r=>r.path.some(id=>selIds.has(id))||selIds.has(r.ins.id)||L0.some(l=>ok.has(l.ins.id)&&[0,1,2].every(a=>bxa(l.b,a)[0]<=bxa(r.b,a)[1]+2&&bxa(l.b,a)[1]>=bxa(r.b,a)[0]-2)))}
+ if(!R.length)return toast('Không thấy ray ngăn kéo nào (tạo ngăn kéo có ray bằng công cụ Ngăn kéo)');
+ snap();const pos=String(LKS.rayPos).split(/[ ,;]+/).map(Number).filter(x=>x>0);let nh=0,nl=0,np=0;
+ for(const r of R){const b=r.b,ax=tAx(b);if(ax===2)continue;const l=ax,a=1-ax;/* l: trục ngang (bề dày ray), a: chiều dài ray */
+  const [y0,y1]=bxa(b,a),[z0,z1]=bxa(b,2),zc=r.v==='am'?(z0+z1)/2:(z0+z1)/2;
+  const front=Math.min(y0,y1);
+  for(const face of[0,1]){/* 0: mặt hông tủ, 1: thành hộc */if(face===1&&!LKS.rayH)continue;
+   const fx=bxa(b,l);/* tìm tấm chạm 2 phía ray */
+   const cand=L0.filter(o=>tAx(o.b)===l&&bxa(o.b,2)[0]<=zc&&bxa(o.b,2)[1]>=zc&&bxa(o.b,a)[0]<y1-20&&bxa(o.b,a)[1]>y0+20).map(o=>{const [o0,o1]=bxa(o.b,l);const dl=Math.min(Math.abs(o1-fx[0]),Math.abs(o0-fx[1]));const fc=Math.abs(o1-fx[0])<Math.abs(o0-fx[1])?o1:o0;return{o,dl,fc}}).filter(x=>x.dl<3).sort((p,q)=>p.dl-q.dl);
+   /* phân biệt hông tủ (dài hơn ray, chạm từ ngoài) và thành hộc (ngắn ~ bằng ray) */
+   const pick=cand.filter(c=>{const len=bxa(c.o.b,a)[1]-bxa(c.o.b,a)[0];const nm=NV((M.defs[c.o.ins.def]||{}).name||'');const isBox=/thanh hoc|hoc keo|thanh ngan/.test(nm);return face===1?isBox:!isBox&&len>=r.L*.8});
+   const t=pick[0];if(!t)continue;np++;
+   if(LKS.rayM==='line'){const P1=new T.Vector3(),P2=new T.Vector3();P1.setComponent(l,t.fc);P2.setComponent(l,t.fc);P1.setComponent(a,front+LKS.rayS);P2.setComponent(a,front+r.L-LKS.rayS);P1.z=P2.z=zc;
+    const q1=lfUV(t.o,P1),q2=lfUV(t.o,P2);const d=PN.uniq(t.o.ins),pn=d.pn;const side=q1[2]<pn.o+pn.t/2?'bot':'top';const dx=q2[0]-q1[0],dy=q2[1]-q1[1],ll=Math.hypot(dx,dy)||1,w=(+LKS.rayW||2)/2,nx=-dy/ll*w,ny=dx/ll*w;
+    pn.K=(pn.K||[]).filter(k=>!(k.moi&&k.own==='i'+r.ins.id)).concat([{s:side,d:Math.min(+LKS.rayLd||.6,pn.t-2),sh:[[q1[0]+nx,q1[1]+ny],[q2[0]+nx,q2[1]+ny],[q2[0]-nx,q2[1]-ny],[q1[0]-nx,q1[1]-ny]],moi:1,own:'i'+r.ins.id}]);PN.regen(d);nl++}
+   else for(const s of pos){if(s>r.L-15)continue;const P=new T.Vector3();P.setComponent(l,t.fc);P.setComponent(a,front+s);P.z=zc;if(addDrill(t.o,P,+LKS.rayD||3,+LKS.raySd||10,'i'+r.ins.id,'Mồi ray'))nh++}}}
+ endOp(np?`Mồi ray: ${R.length} ray · ${nh?nh+' lỗ mồi':''}${nl?nl+' đường mồi':''}`:'Không tìm thấy hông tủ / thành hộc chạm ray')}
+function moiRayDel(){const L=lkScope();snap();let n=0;for(const lf of L){const d=M.defs[lf.ins.def];if(!d||!d.pn)continue;const D0=(d.pn.D||[]).length,K0=(d.pn.K||[]).length;if(D0)d.pn.D=d.pn.D.filter(x=>x.tag!=='Mồi ray');if(K0)d.pn.K=d.pn.K.filter(k=>!k.moi);const dn=D0-(d.pn.D||[]).length+K0-(d.pn.K||[]).length;if(dn){n+=dn;if(K0!==(d.pn.K||[]).length)PN.regen(d)}}endOp(n?`Đã xoá ${n} mồi ray`:'Không có mồi ray')}
+/* ---- bảng cài đặt ---- */
+function openLKS(){let p=$('#lksp');if(!p){p=document.createElement('div');p.id='lksp';p.className='nest lksp';p.setAttribute('role','dialog');p.setAttribute('aria-label','Cài đặt liên kết');document.body.appendChild(p)}
+ const f=(k,n,u,st)=>`<label class="nf"><span>${n}</span><input type="number" data-l="${k}" value="${LKS[k]}" ${st?`step="${st}"`:''}><em>${u||'mm'}</em></label>`;
+ const card=(ic,t,body,note)=>`<div class="lkc"><h4>${ic} ${t}</h4>${body}${note?`<p class="mute">${note}</p>`:''}</div>`;
+ p.style.display='flex';p.innerHTML=`<div class="nh"><b>⚙ Cài đặt liên kết, mồi & mộng</b><span class="mute">lưu trên máy này, dùng cho mọi bản vẽ</span><span class="sp"></span><button class="btn" data-def>↺ Mặc định</button><button class="btn pri" data-run>⊷ Áp dụng liên kết</button><button class="btn" data-del>Xoá liên kết</button><button class="btn" data-x aria-label="Đóng">✕</button></div>
+ <div class="lkg">
+ ${card('⊷','Liên kết tự động',`<label class="nf"><span>Kiểu mặc định</span><select data-m="lkT">${LKT.map(x=>`<option value="${x[0]}" ${MT2.lkT===x[0]?'selected':''}>${esc(x[1])}</option>`).join('')}</select><em></em></label><label class="nf"><span>Cách đầu mối ghép</span><input type="number" data-m="lkO" value="${MT2.lkO||50}"><em>mm</em></label><label class="nf"><span>Khoảng cách tối đa</span><input type="number" data-m="lkMax" value="${MT2.lkMax||400}"><em>mm</em></label>`,'Chọn tủ/tấm rồi bấm Áp dụng; không chọn = cả vùng đang sửa.')}
+ ${card('◎','Cam Minifix',`${f('camD','Ø khoét cam')}${f('camS','Sâu cam')}<label class="nf"><span>Tâm cam cách mép</span><input type="number" data-m="camD" value="${MT2.camD||34}"><em>mm</em></label>${f('bolD','Ø lỗ bulông cạnh')}${f('bolX','Bulông sâu thêm')}${f('bolFD','Ø chân bulông mặt')}${f('bolFS','Sâu chân bulông')}`,'Lỗ bulông cạnh sâu = tâm cam cách mép + phần sâu thêm.')}
+ ${card('┃','Chốt gỗ',`${f('dowD','Ø chốt')}${f('dowE','Sâu lỗ cạnh')}${f('dowF','Sâu lỗ mặt')}${f('dowO','Cách tâm cam')}`,'Kiểu “Cam + chốt” đặt chốt cạnh mỗi cam.')}
+ ${card('⚲','Vít Confirmat',`${f('vitED','Ø lỗ cạnh')}${f('vitES','Sâu lỗ cạnh')}${f('vitFD','Ø lỗ mặt (xuyên)')}`)}
+ ${card('↧','Vít mồi',`${f('vmFD','Ø lỗ mồi mặt')}${f('vmFS','Sâu mặt (0 = xuyên)')}${f('vmED','Ø lỗ mồi cạnh')}${f('vmES','Sâu lỗ cạnh')}`,'Kiểu “Vít mồi”: CNC khoan mồi, thợ bắt vít đúng chỗ, không lệch.')}
+ ${card('═','Mồi ray ngăn kéo',`<label class="nf"><span>Kiểu mồi</span><select data-l="rayM"><option value="lo" ${LKS.rayM==='lo'?'selected':''}>Theo lỗ</option><option value="line" ${LKS.rayM==='line'?'selected':''}>Đường thẳng</option></select><em></em></label>
+  <div class="${LKS.rayM==='lo'?'':'dim'}">${f('rayD','Ø lỗ mồi')}${f('raySd','Sâu lỗ')}<label class="nf wide"><span>Vị trí lỗ tính từ đầu ray</span><input data-l="rayPos" value="${esc(LKS.rayPos)}"><em>mm</em></label></div>
+  <div class="${LKS.rayM==='line'?'':'dim'}">${f('rayW','Rộng đường')}${f('rayLd','Sâu đường','mm',.1)}${f('rayS','Chừa 2 đầu')}</div>
+  <label class="nc"><input type="checkbox" data-l="rayH" ${LKS.rayH?'checked':''}> Mồi cả thành hộc</label>
+  <div class="lkb"><button class="btn pri" data-ray>═ Mồi ray</button><button class="btn" data-raydel>Xoá mồi ray</button></div>`,'Tự tìm ray trong ngăn kéo, mồi lên hông tủ (và thành hộc) đúng tâm ray. Đường thẳng xuất ra layer MOI_RAY.')}
+ ${card('⌗','Mộng dogbone (CNC)',`<label class="nc"><input type="checkbox" data-c="dog" ${CNC.dog?'checked':''}> Bật dogbone góc vuông</label><label class="nc"><input type="checkbox" data-c="dogH" ${CNC.dogH!==false?'checked':''}> Lỗ khoét / mộng âm trong tấm</label><label class="nc"><input type="checkbox" data-c="dogP" ${CNC.dogP!==false?'checked':''}> Hốc / rãnh</label><label class="nc"><input type="checkbox" data-c="dogO" ${CNC.dogO?'checked':''}> Góc lõm biên ngoài (mộng dương)</label><label class="nf"><span>Chỉ góc nhọn hơn</span><input type="number" data-c="dogA" value="${CNC.dogA||135}"><em>độ</em></label>`,'Dao tròn không cắt được góc vuông trong; dogbone khoét lẹm góc để mộng vuông lắp khít. Áp dụng khi xuất G-code và DXF.')}
+ </div>`;
+ p.onkeydown=e=>{e.stopPropagation();if(e.key==='Escape')p.style.display='none'};
+ p.querySelector('[data-x]').onclick=()=>p.style.display='none';
+ p.querySelectorAll('[data-l]').forEach(i=>i.onchange=()=>{const k=i.dataset.l;LKS[k]=i.type==='checkbox'?i.checked:i.type==='number'?+i.value:i.value;lksSave();if(k==='rayM')openLKS()});
+ p.querySelectorAll('[data-m]').forEach(i=>i.onchange=()=>{const k=i.dataset.m;MT2[k]=i.type==='number'?+i.value:i.value;LKS['m_'+k]=MT2[k];lksSave()});
+ p.querySelectorAll('[data-c]').forEach(i=>i.onchange=()=>{const k=i.dataset.c;CNC[k]=i.type==='checkbox'?i.checked:+i.value;cncSave()});
+ p.querySelector('[data-def]').onclick=()=>{Object.assign(LKS,LKS0);lksSave();openLKS()};
+ p.querySelector('[data-run]').onclick=()=>{p.style.display='none';runLienKet()};p.querySelector('[data-del]').onclick=()=>{p.style.display='none';xoaLienKet()};
+ p.querySelector('[data-ray]').onclick=()=>{p.style.display='none';moiRay()};p.querySelector('[data-raydel]').onclick=()=>{p.style.display='none';moiRayDel()}}
+
+/* ====== CÀI ĐẶT CNC · chống văng siêu cấp · dogbone · xếp tấm theo hình dạng thật ====== */
+const CNCD={nm:'auto',cell:5,rstep:90,pip:true,af:'super',skin:.4,smallF:60,dog:false,dogH:true,dogP:true,dogO:false,dogA:135,dial:'chuan',ext:'nc',dec:3,cmt:'(',tcf:'T{n} M6',g43:false,pct:true,head:'G21 G90 G17 G40 G49 G80',foot:'M5|G0 X0 Y0|M30'};
+for(const k in CNCD)if(CNC[k]==null)CNC[k]=CNCD[k];
+const DIAL={chuan:['G-code chuẩn (Fanuc)',{ext:'nc',cmt:'(',tcf:'T{n} M6',pct:true,head:'G21 G90 G17 G40 G49 G80',foot:'M5|G0 X0 Y0|M30'}],
+ ncstudio:['NCStudio / Weihong',{ext:'nc',cmt:'(',tcf:'T{n} M6',pct:false,head:'G21 G90 G17 G40 G49 G80',foot:'M5|G0 X0 Y0|M30'}],
+ syntec:['Syntec',{ext:'nc',cmt:'(',tcf:'T{n} M6',pct:true,head:'G90 G17 G21 G40 G49 G80',foot:'M5|G91 G28 Z0|G90|M30'}],
+ mach3:['Mach3 / Mach4',{ext:'tap',cmt:'(',tcf:'T{n} M6',pct:false,head:'G21 G90 G40 G49 G80',foot:'M5|G0 X0 Y0|M30'}],
+ linuxcnc:['LinuxCNC',{ext:'ngc',cmt:'(',tcf:'T{n} M6',pct:true,head:'G21 G90 G17 G40 G49 G80 G64 P0.05',foot:'M5|M2'}]};
+function cncTools(){if(!Array.isArray(CNC.tools)||!CNC.tools.length){const bits=String(CNC.drills||'5,8,15,35').split(/[ ,;]+/).map(Number).filter(x=>x>0);
+ CNC.tools=[{n:1,k:'mill',d:+CNC.dao||6,rpm:+CNC.rpm||18000,f:+CNC.feed||9000,p:+CNC.plg||2500,s:+CNC.step||9},...bits.map((d,i)=>({n:i+2,k:'drill',d,rpm:+CNC.rpmD||6000,f:+CNC.feedD||3000,p:+CNC.feedD||3000,s:0}))]}return CNC.tools}
+const millT=()=>cncTools().find(t=>t.k==='mill')||{n:1,k:'mill',d:6,rpm:18000,f:9000,p:2500,s:9};
+cncTools();CNC.dao=millT().d;
+/* tấm vẽ tay (mặt bất kỳ + kéo đẩy) → nhận làm tấm để sản xuất */
+function prismPanel(g){if(!g||g.i.length)return null;const fs=Object.values(g.f);if(fs.length<5)return null;const V=Object.values(g.v);let ax=-1,lo=0,hi=0;
+ for(const a of[0,1,2]){const L=[...new Set(V.map(p=>Math.round(p[a]*50)/50))];if(L.length===2){const t=Math.abs(L[0]-L[1]);if(t>0&&t<=60&&(ax<0||t<hi-lo)){ax=a;lo=Math.min(...L);hi=Math.max(...L)}}}
+ if(ax<0)return null;const [u,v]=[0,1,2].filter(x=>x!==ax);const top=fs.filter(f=>f.L&&f.L[0].every(i=>Math.abs(g.v[i][ax]-hi)<.05)).sort((a,b)=>b.L[0].length-a.L[0].length)[0];if(!top)return null;
+ const P2=L=>L.map(i=>[g.v[i][u],g.v[i][v]]);return{u,v,n:ax,o:lo,t:hi-lo,P:[{o:P2(top.L[0]),h:top.L.slice(1).map(P2)}],K:[],D:[],EB:{}}}
+const partA=p=>Math.max(0,Math.abs(pArea(p.outer))-p.holes.reduce((s,h)=>s+Math.abs(pArea(h)),0));
+function labelPt(p){const P=p.outer,ins=(x,y)=>{let c=false;for(let i=0,j=P.length-1;i<P.length;j=i++){const a=P[i],b=P[j];if((a[1]>y)!==(b[1]>y)&&x<(b[0]-a[0])*(y-a[1])/(b[1]-a[1])+a[0])c=!c}return c};
+ if(ins(p.w/2,p.h/2)&&!p.holes.length)return[p.w/2,p.h/2];let best=null;for(const f of[.5,.35,.65,.2,.8]){const y=p.h*f;for(const [a,b] of scanX([P],y))if(!best||b-a>best.l)best={l:b-a,x:(a+b)/2,y}}return best?[best.x,best.y]:[p.w/2,p.h/2]}
+/* ---- dogbone ---- */
+function dogCorners(P,voidIn){const n=P.length,out=[],lim=Math.cos((CNC.dogA||135)*Math.PI/180);for(let i=0;i<n;i++){const A=P[(i-1+n)%n],V=P[i],B=P[(i+1)%n];const u1=[A[0]-V[0],A[1]-V[1]],u2=[B[0]-V[0],B[1]-V[1]],l1=Math.hypot(...u1),l2=Math.hypot(...u2);if(l1<.5||l2<.5)continue;
+ const cr=(V[0]-A[0])*(B[1]-V[1])-(V[1]-A[1])*(B[0]-V[0]);const sharpVoid=voidIn?cr>0:cr<0;if(!sharpVoid)continue;const c=(u1[0]*u2[0]+u1[1]*u2[1])/(l1*l2);if(c<lim)continue;/* góc quá tù */
+ const b=[u1[0]/l1+u2[0]/l2,u1[1]/l1+u2[1]/l2],bl=Math.hypot(...b)||1;out.push({i,V,b:[b[0]/bl,b[1]/bl],u1:[u1[0]/l1,u1[1]/l1],u2:[u2[0]/l2,u2[1]/l2],l1,l2})}return out}
+/* hình học dogbone (cho DXF / xem trước) – P CCW */
+function dogGeom(P,r,voidIn){const C=dogCorners(P,voidIn);if(!C.length)return P;const by=new Map(C.map(c=>[c.i,c]));const out=[];
+ P.forEach((V,i)=>{const c=by.get(i);if(!c){out.push(V);return}const cx=V[0]+c.b[0]*r,cy=V[1]+c.b[1]*r;const d1=2*r*(c.u1[0]*c.b[0]+c.u1[1]*c.b[1]),d2=2*r*(c.u2[0]*c.b[0]+c.u2[1]*c.b[1]);if(d1>c.l1*.45||d2>c.l2*.45){out.push(V);return}
+  const P1=[V[0]+c.u1[0]*d1,V[1]+c.u1[1]*d1],P2=[V[0]+c.u2[0]*d2,V[1]+c.u2[1]*d2];const a1=Math.atan2(P1[1]-cy,P1[0]-cx),aV=Math.atan2(V[1]-cy,V[0]-cx);let a2=Math.atan2(P2[1]-cy,P2[0]-cx);
+  const norm=a=>{while(a<0)a+=2*Math.PI;while(a>=2*Math.PI)a-=2*Math.PI;return a};let sw=norm(a2-a1);if(norm(aV-a1)>sw)sw=sw-2*Math.PI;const N=12;for(let k=0;k<=N;k++){const a=a1+sw*k/N;out.push([cx+r*Math.cos(a),cy+r*Math.sin(a)])}});return out}
+/* chèn đường dao vào góc (cho G-code): path = offset của P (cùng chỉ số đỉnh) */
+function dogPath(P,path,r,voidIn){const C=dogCorners(P,voidIn);if(!C.length)return path;const by=new Map(C.map(c=>[c.i,c]));const out=[];path.forEach((q,i)=>{out.push(q);const c=by.get(i);if(c){out.push([c.V[0]+c.b[0]*r,c.V[1]+c.b[1]*r],q)}});return out}
+/* ---- xếp tấm theo hình dạng thật (lưới) ---- */
+function scanX(polys,y){const xs=[];for(const P of polys){const n=P.length;for(let i=0;i<n;i++){const a=P[i],b=P[(i+1)%n];if((a[1]<=y&&b[1]>y)||(b[1]<=y&&a[1]>y))xs.push(a[0]+(y-a[1])*(b[0]-a[0])/(b[1]-a[1]))}}xs.sort((p,q)=>p-q);const iv=[];for(let i=0;i+1<xs.length;i+=2)iv.push([xs[i],xs[i+1]]);return iv}
+const ivUnion=L=>{L=L.slice().sort((a,b)=>a[0]-b[0]);const o=[];for(const v of L){const l=o[o.length-1];if(l&&v[0]<=l[1]+1e-9)l[1]=Math.max(l[1],v[1]);else o.push(v.slice())}return o};
+const ivInter=(A,B)=>{const o=[];let i=0,j=0;while(i<A.length&&j<B.length){const a=Math.max(A[i][0],B[j][0]),b=Math.min(A[i][1],B[j][1]);if(a<b)o.push([a,b]);if(A[i][1]<B[j][1])i++;else j++}return o};
+function rasterPart(outer,holes,cell,dl,pip){const bb=pBB(outer),w=bb[2]-bb[0],h=bb[3]-bb[1],sx=bb[0],sy=bb[1];const O=outer.map(q=>[q[0]-sx,q[1]-sy]),H=holes.map(h0=>h0.map(q=>[q[0]-sx,q[1]-sy]));
+ const mh=Math.ceil((h+2*dl)/cell),rows=[];for(let r=0;r<mh;r++){const y0=r*cell-dl,ys=[];for(let y=y0-dl;y<=y0+cell+dl+1e-9;y+=Math.max(.5,cell/3))ys.push(Math.min(Math.max(y,1e-6),h-1e-6));
+  let U=[];for(const y of ys)U.push(...scanX([O],y));for(const q of O)if(q[1]>=y0-dl&&q[1]<=y0+cell+dl)U.push([q[0],q[0]]);U=ivUnion(U);if(!U.length){rows.push([]);continue}
+  let C=U.map(([a,b])=>[Math.floor(a/cell),Math.ceil((b+2*dl)/cell)-1]);
+  if(pip&&H.length){let I=null;for(const y of ys){const s=scanX(H,y);I=I===null?s:ivInter(I,s)}if(I&&I.length){for(const [a0,b0] of I){const a=a0+dl,b=b0-dl;if(b-a<cell*2)continue;const c0=Math.ceil((a+dl)/cell),c1=Math.floor((b+dl)/cell)-1;if(c1<c0)continue;const N=[];for(const [x0,x1] of C){if(c1<x0||c0>x1){N.push([x0,x1]);continue}if(c0>x0)N.push([x0,c0-1]);if(c1<x1)N.push([c1+1,x1])}C=N}}}
+  rows.push(C)}
+ return{rows,mw:Math.ceil((w+2*dl)/cell),mh,sx,sy}}
+function rotPts(P,a){const c=Math.cos(a),s=Math.sin(a);return P.map(q=>[c*q[0]-s*q[1],s*q[0]+c*q[1]])}
+function nestSmart(parts){const cell=Math.max(1,+CNC.cell||5),m=CNC.m,dl=CNC.gap/2,gw=Math.floor((CNC.sw-2*m)/cell),gh=Math.floor((CNC.sh-2*m)/cell);
+ const sheets=[],bad=[];const newS=()=>{const s={occ:new Uint8Array(gw*gh),pre:[...Array(gh)].map(()=>new Int32Array(gw+1)),pl:[]};sheets.push(s);return s};
+ const upd=(s,y)=>{const P=s.pre[y],o=y*gw;for(let x=0;x<gw;x++)P[x+1]=P[x]+s.occ[o+x]};
+ const fits=(s,R,px,py)=>{for(let r=0;r<R.rows.length;r++){const Y=py+r,P=s.pre[Y];for(const [c0,c1] of R.rows[r]){if(P[px+c1+1]-P[px+c0]>0)return false}}return true};
+ const irr=p=>p.curve||p.holes.length||p.outer.length!==4||Math.abs(pArea(p.outer))<p.w*p.h*.97;
+ const angs=p=>{const st=Math.max(5,+CNC.rstep||90);let A;if(!CNC.rot)A=[0,180];else if(irr(p)&&st<90){A=[];for(let a=0;a<360;a+=st)A.push(a)}else A=irr(p)?[0,90,180,270]:[0,90];return A};
+ const order=parts.slice().sort((a,b)=>b.w*b.h-a.w*a.h);let t0=performance.now();
+ for(const p of order){const vars=angs(p).map(a=>{const ar=a*Math.PI/180,O=rotPts(p.outer,ar),H=p.holes.map(h=>rotPts(h,ar));return{a,ar,R:rasterPart(O,H,cell,dl,CNC.pip!==false)}}).filter(v=>v.R.mw<=gw&&v.R.mh<=gh);
+  if(!vars.length){bad.push(p);continue}let done=false;
+  for(const s of sheets.concat([null])){const S=s||newS();let best=null;
+   for(const v of vars){const R=v.R;let hit=null;for(let px=0;px+R.mw<=gw&&!hit;px++){if(best&&px>best.px)break;for(let py=0;py+R.mh<=gh;py++){if(fits(S,R,px,py)){hit={px,py};break}}}if(hit&&(!best||hit.px<best.px||(hit.px===best.px&&hit.py<best.py)))best={...hit,v}}
+   if(best){const R=best.v.R;for(let r=0;r<R.rows.length;r++){const Y=best.py+r;for(const [c0,c1] of R.rows[r])for(let x=c0;x<=c1;x++)S.occ[Y*gw+best.px+x]=1;upd(S,Y)}
+    const c=Math.cos(best.v.ar),sn=Math.sin(best.v.ar);S.pl.push({p,m:[c,sn,m+best.px*cell+dl-R.sx,m+best.py*cell+dl-R.sy],x:m+best.px*cell,y:m+best.py*cell,r:0,a:best.v.a});done=true;break}
+   if(!s){sheets.pop()}}
+  if(!done)bad.push(p);if(performance.now()-t0>25000){bad.push(...order.slice(order.indexOf(p)+1));break}}
+ return{sheets:sheets.map(s=>s.pl),bad}}
+/* ---- tab trên các cạnh dài ---- */
+function tabsOn(op,per,k,ramp){const n=op.length,seg=[];let s=0;for(let i=0;i<n;i++){const a=op[i],b=op[(i+1)%n],l=Math.hypot(b[0]-a[0],b[1]-a[1]);seg.push({s,l});s+=l}
+ const L=CNC.tabL,long=seg.filter(g=>g.l>=L*3&&g.s+g.l/2>ramp+L).sort((a,b)=>b.l-a.l);let T=[];
+ if(long.length>=Math.min(k,2)){for(const g of long){if(T.length>=k)break;const c=g.s+g.l/2;if(T.every(t=>Math.abs((t[0]+t[1])/2-c)>per/(k*2)))T.push([c-L/2,c+L/2])}}
+ if(T.length<k){T=[...Array(k)].map((_,i)=>{const c=ramp+20+(per-ramp-40)*(i+.5)/k;return[c-L/2,c+L/2]})}return T}
+/* ---- G-code (thay bản cũ) ---- */
+function gcSheet(S){const t=S.g.t,zt=CNC.z0==='top'?0:t,sf=zt+CNC.safe,MT=millT(),r=MT.d/2,dp=Math.max(0,Math.min(4,+CNC.dec||3));
+ const F=x=>{let v=(Math.round(x*10**dp)/10**dp).toFixed(dp);if(dp)v=v.replace(/\.?0+$/,'');return v==='-0'||v===''?'0':v};
+ const cm=s=>CNC.cmt===';'?'; '+s:'('+String(s).replace(/[()]/g,'')+')';const o=[],miss={};let cur=null;const TL=cncTools();
+ const tool=T=>{if(cur===T.n)return;if(cur!==null)o.push(`G0 Z${F(sf)}`,'M5');o.push(cm((T.k==='drill'?'Mui khoan D':T.k==='vbit'?'Mui khac D':'Dao phay D')+T.d));
+  if(CNC.atc)o.push(...String(CNC.tcf||'T{n} M6').replace(/\{n\}/g,T.n).split('|'));else o.push(cm('DOI DAO T'+T.n+' D'+T.d+' - bam Start de tiep tuc'),'M0');if(CNC.g43)o.push('G43 H'+T.n);o.push(`S${T.rpm} M3`,'G4 P2');cur=T.n};
+ const lv=f=>{const q=[];for(const pl of S.pl)q.push(...f(pl));return q};
+ /* 1. khoan */
+ const drills=lv(pl=>pl.p.dr.filter(x=>x.f!=='B').map(x=>({pl,x,P:plT(pl,[x.x,x.y])})));const byT=new Map(),mill=[];
+ for(const D of drills){const T2=TL.find(z=>z.k==='drill'&&Math.abs(z.d-D.x.d)<.05);if(T2){if(!byT.has(T2.n))byT.set(T2.n,{T:T2,L:[]});byT.get(T2.n).L.push(D)}else if(D.x.d>MT.d+.4)mill.push(D);else miss['Ø'+D.x.d]=(miss['Ø'+D.x.d]||0)+1}
+ for(const {T:T2,L} of[...byT.values()].sort((a,b)=>a.T.n-b.T.n)){tool(T2);let p=[0,0];const rest=L.slice();while(rest.length){let bi=0,bd=1e18;rest.forEach((D,i)=>{const dd=Math.hypot(D.P[0]-p[0],D.P[1]-p[1]);if(dd<bd){bd=dd;bi=i}});const D=rest.splice(bi,1)[0];p=D.P;
+  const dep=D.x.f==='X'?t+CNC.over:D.x.z;o.push(`G0 X${F(D.P[0])} Y${F(D.P[1])}`,`G0 Z${F(zt+2)}`,`G1 Z${F(zt-dep)} F${T2.f}`,`G0 Z${F(zt+2)}`)}}
+ /* 2. dao phay */
+ const cut=()=>tool(MT);
+ const loop=(pts,zA,zB,opt={})=>{const n=pts.length;if(n<2)return;const segL=pts.map((p,i)=>Math.hypot(pts[(i+1)%n][0]-p[0],pts[(i+1)%n][1]-p[1])),per=segL.reduce((a,b)=>a+b,0);if(per<.1)return;const fd=opt.f||MT.f,fp=MT.p;
+  const at=s=>{s=((s%per)+per)%per;let k=0;while(k<n-1&&s>segL[k]){s-=segL[k];k++}const a=pts[k],b=pts[(k+1)%n],u=segL[k]?s/segL[k]:0;return[a[0]+(b[0]-a[0])*u,a[1]+(b[1]-a[1])*u]};
+  const cum=[0];for(let i=0;i<n;i++)cum.push(cum[i]+segL[i]);const ramp=Math.min(CNC.ramp,per*.45),tabs=opt.tabs;
+  const run=(s0,s1,zf,ex)=>{const br=new Set([s0,s1,...(ex||[]).filter(v=>v>s0&&v<s1)]);for(let k=Math.floor(s0/per)-1;k<=Math.ceil(s1/per)+1;k++){for(const c of cum){const v=c+k*per;if(v>s0&&v<s1)br.add(v)}if(tabs)for(const [a,b] of tabs)for(const c of[a,b]){const v=c+k*per;if(v>s0&&v<s1)br.add(v)}}
+   const B=[...br].sort((a,b)=>a-b);let zc=null;for(let i=0;i<B.length-1;i++){const m=(B[i]+B[i+1])/2,z1=zf(B[i]+1e-6),z2=zf(B[i+1]-1e-6);const q=at(B[i+1]);if(zc!==null&&Math.abs(zf(m)-zc)>.001&&Math.abs(z1-zc)>.001){const q0=at(B[i]);o.push(`G1 X${F(q0[0])} Y${F(q0[1])} Z${F(z1)} F${fp}`)}
+    o.push(`G1 X${F(q[0])} Y${F(q[1])} Z${F(z2)} F${fd}`);zc=z2}};
+  const dep=zA-zB,np=Math.max(1,Math.ceil(dep/(MT.s||9)-1e-6)),ps=[...Array(np)].map((_,i)=>zA-dep*(i+1)/np);const s0=at(0);
+  o.push(`G0 Z${F(sf)}`,`G0 X${F(s0[0])} Y${F(s0[1])}`,`G0 Z${F(zt+2)}`);if(zA<zt-.01)o.push(`G1 Z${F(zA)} F${fp}`);let zp=zA,pos=0;
+  ps.forEach((z,pi)=>{const last=pi===ps.length-1,tb=last&&tabs&&tabs.length?tabs:null,ztab=zt-t+CNC.tabH;const p0=pos;
+   const zf=s=>{let zz=s-p0<ramp?zp+(z-zp)*(s-p0)/ramp:z;const sm=((s%per)+per)%per;if(tb&&tb.some(([a,b])=>sm>=a&&sm<=b))zz=Math.max(zz,ztab);return zz};
+   o.push(`G1 Z${F(zp)} F${fp}`);run(p0,p0+per+ramp,zf,[p0+ramp]);pos=p0+per+ramp;zp=z});o.push(`G0 Z${F(sf)}`)};
+ const circle=(c,R)=>[...Array(32)].map((_,i)=>[c[0]+R*Math.cos(-i/32*2*Math.PI),c[1]+R*Math.sin(-i/32*2*Math.PI)]);
+ if(mill.length){cut();o.push(cm('Lo to bang dao phay'));for(const D of mill){const R=(D.x.d-MT.d)/2,dep=D.x.f==='X'?t+CNC.over:D.x.z;for(let rr=R;rr>.05;rr-=MT.d*.45)loop(circle(D.P,rr),zt,zt-dep)}}
+ /* hốc / rãnh / LED / mồi ray */
+ const pks=lv(pl=>pl.p.pk.filter(k=>k.f==='A').map(k=>({pl,k})));if(pks.length){cut();for(const {pl,k} of pks){const sh=pCCW(pClean(k.sh.map(q=>plT(pl,q))));
+   if(k.led||k.moi){const L=ledLn({sh:k.sh.map(q=>plT(pl,q))});const vb=k.moi&&TL.find(z=>z.k==='vbit');if(k.moi||L.w<=MT.d+.2){if(vb){tool(vb)}else cut();o.push(cm((k.moi?'Duong moi ray':'Ranh LED')+' rong '+f1(L.w)+' sau '+f1(k.d)));loop([L.a,L.b],zt,zt-k.d);cut();continue}o.push(cm('Ranh LED rong '+f1(L.w)+' sau '+f1(k.d)))}
+   const bb=pBB(sh);if(Math.min(bb[2]-bb[0],bb[3]-bb[1])<=MT.d+.2){const cx=(bb[0]+bb[2])/2,cy=(bb[1]+bb[3])/2,hz=bb[2]-bb[0]>bb[3]-bb[1];const a=hz?[[bb[0]+r,cy],[bb[2]-r,cy]]:[[cx,bb[1]+r],[cx,bb[3]-r]];loop(a,zt,zt-k.d);continue}
+   let ring=pOff(sh,-r),first=true,guard=0;while(ring.length>2&&pArea(ring)>MT.d*MT.d*.2&&guard++<200){let path=first&&CNC.dog&&CNC.dogP!==false?dogPath(sh,ring,r,true):ring;loop(path.slice().reverse(),zt,zt-k.d);first=false;const nx=pOff(ring,-MT.d*.45);if(pArea(nx)<=0||pArea(nx)>=pArea(ring))break;ring=nx}}}
+ /* lỗ trong + đường bao: chống văng */
+ const af=CNC.af||'tab',skin=Math.max(.2,+CNC.skin||.4),zSkin=zt-t+skin,zEnd=zt-t-CNC.over,useSkin=af==='skin'||af==='super';
+ const order=S.pl.slice().sort((a,b)=>a.p.w*a.p.h-b.p.w*b.p.h);cut();const outerPaths=[];
+ for(const pl of order){for(const h of pl.p.holes){const hp=pCCW(pClean(h.map(q=>plT(pl,q))));if(hp.length<3)continue;let ip=pOff(hp,-r);if(pArea(ip)<=0)continue;if(CNC.dog&&CNC.dogH!==false)ip=dogPath(hp,ip,r,true);loop(ip.slice().reverse(),zt,zEnd)}
+  const base=pCCW(pl.p.outer.map(q=>plT(pl,q)));let op=pOff(base,r);if(CNC.dog&&CNC.dogO)op=dogPath(base,op,r,false);op=op.slice().reverse();
+  const per=pLen(op),small=pl.p.w*pl.p.h/1e6<CNC.tabA;let tabs=null;if((af==='tab'||af==='super')&&CNC.tabs!==false&&small&&per>200){const k=per>1200?4:per>600?3:2;tabs=tabsOn(op,per,k,CNC.ramp)}
+  const f=small&&(af==='super'||af==='skin')?Math.round(MT.f*(+CNC.smallF||60)/100):MT.f;
+  if(useSkin){loop(op,zt,zSkin,{f});outerPaths.push({op,tabs,f})}else loop(op,zt,zEnd,{tabs,f})}
+ if(useSkin&&outerPaths.length){o.push(cm('CAT LOP DA CUOI - tam nho truoc'));for(const q of outerPaths)loop(q.op,zSkin,zEnd,{tabs:q.tabs,f:q.f})}
+ const subs=s=>String(s||'').replace(/\{safe\}/g,F(sf)).split('|').filter(x=>x.trim());
+ const head=[...(CNC.pct?['%']:[]),cm(`MMN Ve 3D - ${ascii(M.name||'ban-ve')}`),cm(`To van ${S.no}: ${ascii(S.g.k)} - ${CNC.sw}x${CNC.sh} - ${S.pl.length} chi tiet`),cm(`Z0 = ${CNC.z0==='top'?'MAT TREN VAN':'MAT BAN MAY'} - X0Y0 = goc trai duoi to van`),cm('Chong vang: '+({off:'tat',tab:'cau giu',skin:'lop da',super:'sieu cap: lop da + cau + cham tam nho'}[af]||af)),...subs(CNC.head),`G0 Z${F(sf)}`];
+ const tail=[`G0 Z${F(sf)}`,...subs(CNC.foot),...(CNC.pct?['%']:[])];return{txt:[...head,...o,...tail].join('\n'),miss}}
+/* ---- bảng Cài đặt CNC ---- */
+function openCNC(){let p=$('#cncp');if(!p){p=document.createElement('div');p.id='cncp';p.className='nest lksp';p.setAttribute('role','dialog');p.setAttribute('aria-label','Cài đặt CNC');document.body.appendChild(p)}cncTools();
+ const f=(k,n,u,st)=>`<label class="nf"><span>${n}</span><input type="number" data-c="${k}" value="${CNC[k]}" ${st?`step="${st}"`:''}><em>${u==null?'mm':u}</em></label>`;
+ const ck=(k,n)=>`<label class="nc"><input type="checkbox" data-c="${k}" ${CNC[k]?'checked':''}> ${n}</label>`;
+ const sl=(k,n,opts)=>`<label class="nf"><span>${n}</span><select data-c="${k}">${opts.map(([v,t])=>`<option value="${v}" ${String(CNC[k])===String(v)?'selected':''}>${esc(t)}</option>`).join('')}</select><em></em></label>`;
+ const card=(ic,t,body,note,wide)=>`<div class="lkc${wide?' wide':''}"><h4>${ic} ${t}</h4>${body}${note?`<p class="mute">${note}</p>`:''}</div>`;
+ const tools=CNC.tools.map((T,i)=>`<tr data-ti="${i}"><td><input type="number" data-t="n" value="${T.n}" aria-label="Số dao"></td><td><select data-t="k" aria-label="Loại"><option value="mill" ${T.k==='mill'?'selected':''}>Dao phay</option><option value="drill" ${T.k==='drill'?'selected':''}>Mũi khoan</option><option value="vbit" ${T.k==='vbit'?'selected':''}>Mũi khắc V</option></select></td><td><input type="number" step=".1" data-t="d" value="${T.d}" aria-label="Đường kính"></td><td><input type="number" data-t="rpm" value="${T.rpm}" aria-label="Tốc độ trục"></td><td><input type="number" data-t="f" value="${T.f}" aria-label="Tốc độ ăn"></td><td><input type="number" data-t="p" value="${T.p}" aria-label="Tốc độ xuống"></td><td><input type="number" step=".5" data-t="s" value="${T.s||0}" aria-label="Mỗi lớp"></td><td><button class="sx" data-tdel aria-label="Xoá dao">🗑</button></td></tr>`).join('');
+ p.style.display='flex';p.innerHTML=`<div class="nh"><b>⚙ Cài đặt CNC</b><span class="mute">máy, dao, xếp tấm, chống văng – lưu trên máy này</span><span class="sp"></span><button class="btn" data-exp>⇩ Lưu hồ sơ máy</button><label class="btn" style="cursor:pointer">⇧ Nạp hồ sơ<input type="file" accept=".json" data-imp hidden></label><button class="btn pri" data-nest>▦ Xếp tấm</button><button class="btn" data-x aria-label="Đóng">✕</button></div>
+ <div class="lkg">
+ ${card('🖥','Máy & bộ điều khiển',`${sl('dial','Mẫu máy',Object.entries(DIAL).map(([k,v])=>[k,v[0]]))}${sl('ext','Đuôi file',[['nc','.nc'],['tap','.tap'],['cnc','.cnc'],['ngc','.ngc'],['gcode','.gcode']])}${sl('cmt','Kiểu ghi chú',[['(','( ghi chú )'],[';','; ghi chú']])}${f('dec','Số lẻ','')}${sl('z0','Gốc Z0',[['top','Mặt trên ván'],['ban','Mặt bàn máy']])}${f('safe','Z an toàn')}${ck('atc','Thay dao tự động')}<label class="nf"><span>Lệnh thay dao</span><input data-c="tcf" value="${esc(CNC.tcf)}"><em></em></label>${ck('g43','Bù chiều dài dao G43 H#')}${ck('pct','Dấu % đầu/cuối file')}
+  <label class="nf wide"><span>Đầu chương trình</span><input data-c="head" value="${esc(CNC.head)}"><em></em></label><label class="nf wide"><span>Cuối chương trình</span><input data-c="foot" value="${esc(CNC.foot)}"><em></em></label>`,'Dùng dấu | để xuống dòng; {n} = số dao; {safe} = Z an toàn. Chọn mẫu máy rồi so với 1 file .nc máy đang chạy tốt.')}
+ ${card('🔧','Bảng dao',`<table class="tt"><thead><tr><th>T#</th><th>Loại</th><th>Ø</th><th>v/p</th><th>Ăn</th><th>Xuống</th><th>Lớp</th><th></th></tr></thead><tbody>${tools}</tbody></table><button class="btn" data-tadd style="margin-top:6px">＋ Thêm dao</button>`,'Dao phay đầu tiên dùng để cắt. Lỗ không có mũi khoan trùng Ø: lỗ to hơn dao phay thì phay tròn, nhỏ hơn thì ghi vào file hướng dẫn. Mũi khắc V dùng cho đường mồi ray.',true)}
+ ${card('▦','Tờ ván & xếp tấm',`${f('sw','Dài tờ ván (X)')}${f('sh','Rộng tờ ván (Y)')}${f('m','Chừa biên')}${f('gap','Khoảng cách tấm')}${f('over','Ăn lố xuống bàn','mm',.1)}${f('ramp','Đoạn vào dao xiên')}
+  ${sl('nm','Cách xếp',[['auto','Tự động (có tấm cong → xếp theo hình)'],['rect','Nhanh theo hình chữ nhật'],['smart','Theo hình dạng thật']])}${ck('rot','Cho xoay tấm (tắt nếu ván có vân)')}${sl('rstep','Bước xoay tấm cong',[[90,'90°'],[45,'45°'],[30,'30°'],[15,'15°']])}${ck('pip','Lồng tấm nhỏ vào lỗ khoét tấm lớn')}${sl('cell','Độ mịn khi xếp hình',[[2,'2 mm (chậm, sát)'],[5,'5 mm'],[10,'10 mm (nhanh)']])}${ck('flip','Tự lật tấm để mặt nhiều lỗ lên trên')}`)}
+ ${card('🛡','Chống văng ván',`${sl('af','Chế độ',[['off','Tắt'],['tab','Cầu giữ tấm nhỏ'],['skin','Chừa lớp da, cắt da sau cùng'],['super','Siêu cấp: lớp da + cầu + chạy chậm tấm nhỏ']])}${f('tabA','Tấm nhỏ hơn','m²',.01)}${f('skin','Dày lớp da','mm',.1)}${f('smallF','Tốc độ tấm nhỏ','%')}${f('tabL','Dài cầu')}${f('tabH','Dày cầu','mm',.5)}`,'Siêu cấp: mọi tấm cắt chừa lớp da mỏng để bàn hút còn giữ chặt, cuối chương trình mới cắt lớp da (tấm nhỏ trước, chạy chậm, có cầu). Cầu được đặt trên cạnh dài, tránh góc.')}
+ ${card('⌗','Mộng dogbone',`${ck('dog','Bật dogbone góc vuông')}${ck('dogH','Lỗ khoét / mộng âm')}${ck('dogP','Hốc / rãnh')}${ck('dogO','Góc lõm biên ngoài')}${f('dogA','Chỉ góc nhọn hơn','độ')}`,'Khoét lẹm góc trong bằng dao tròn để mộng vuông lắp khít.')}
+ </div>`;
+ p.onkeydown=e=>{e.stopPropagation();if(e.key==='Escape')p.style.display='none'};p.querySelector('[data-x]').onclick=()=>p.style.display='none';
+ p.querySelectorAll('[data-c]').forEach(i=>i.onchange=()=>{const k=i.dataset.c;CNC[k]=i.type==='checkbox'?i.checked:i.type==='number'?+i.value:i.value;if(k==='dial'){Object.assign(CNC,DIAL[i.value][1]);cncSave();openCNC();return}if(['rstep','cell'].includes(k))CNC[k]=+CNC[k];cncSave()});
+ p.querySelectorAll('[data-t]').forEach(i=>i.onchange=()=>{const T=CNC.tools[+i.closest('tr').dataset.ti],k=i.dataset.t;T[k]=k==='k'?i.value:+i.value;CNC.dao=millT().d;cncSave()});
+ p.querySelectorAll('[data-tdel]').forEach(b=>b.onclick=()=>{CNC.tools.splice(+b.closest('tr').dataset.ti,1);cncSave();openCNC()});
+ p.querySelector('[data-tadd]').onclick=()=>{const n=Math.max(0,...CNC.tools.map(t=>t.n))+1;CNC.tools.push({n,k:'drill',d:5,rpm:6000,f:3000,p:3000,s:0});cncSave();openCNC()};
+ p.querySelector('[data-exp]').onclick=()=>download('ho-so-may-CNC.json',JSON.stringify(CNC,null,1));
+ p.querySelector('[data-imp]').onchange=async e=>{const fl=e.target.files[0];if(!fl)return;try{const j=JSON.parse(await fl.text());Object.assign(CNC,j);cncSave();openCNC();toast('Đã nạp hồ sơ máy')}catch(er){toast('File hồ sơ không hợp lệ')}};
+ p.querySelector('[data-nest]').onclick=()=>{p.style.display='none';openNest()}}
 
 function miniOpts(){const sel2=(id,cur,opts)=>`<select id="${id}">${opts.map(([v,t])=>`<option value="${v}" ${String(cur)===String(v)?'selected':''}>${t}</option>`).join('')}</select>`;let h='';
  if(['qpanel','vancong'].includes(tool))h+=`<label>Dày <input id="o2T" type="number" value="${MT.t}"></label>`;if(tool==='vancong')h+=`<label>Cao <input id="o2H" type="number" value="${MT2.ch}"></label>`;
@@ -3532,10 +3734,10 @@ function routeFiles(fs){const L=[...fs];const pl=L.filter(f=>/\.(js|rb|rbz)$/i.t
 addEventListener('dragover',e=>{e.preventDefault()});addEventListener('drop',e=>{e.preventDefault();if(e.dataTransfer&&e.dataTransfer.files.length)routeFiles(e.dataTransfer.files)});
 document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&(e.key==='PageDown'||e.key==='PageUp')){e.preventDefault();switchDoc((DI+(e.key==='PageDown'?1:DOCS.length-1))%DOCS.length)}if(e.altKey&&/^[1-9]$/.test(e.key)){e.preventDefault();switchDoc(+e.key-1)}});
 addEventListener('beforeunload',()=>{stash();saveLocal()});
-window.MMN={LS,ledSimToggle,exportCNC,get world(){return world},hingeDel,hingePlan,ebPanel,openNest,runNest,gcSheet,prodParts,get NEST(){return NEST},nestDXF,zipStore,temHTML,CNC,BLO,ebTotals,applyHole,PN,MT2,MGROUPS,gopTam,catTheo,mongCai,ngamAmDuong,khuDao,boTatCa,nepOffset,taoMat,fixTam,lamMem,loBan,duoiTam,khoaTruc,stretchDo,makeCompUI,MT,gapAt,panelsIn,collectParts,faceToPanel,checkOverlap,PLUG,addPluginCode,SAMPLES,newDoc,switchDoc,closeDoc,get DOCS(){return DOCS},get DI(){return DI},openMenu,menuFor,pasteClip,copySel,flipSel,get M(){return M},get sel(){return sel},get TS(){return TS},get ctx(){return ctx},get cache(){return cache},runLienKet,runDanNep,ganTemUI,findJoints,lkScope,trimKnife,dimTongThe,magicDim,noiNetHo,timCanhHo,khauMenu,toggleSmart,spStart,hitLeaf,cutLeafLine,holeLeaf,rotAx,alignSel,mirCopy,smartThick:()=>smartThick(),cutLeaf,isoToggle,openRAI,raiPrompt,raiCapture,raiMats,mlPlan,LIBM,libDef,lopt,toggleMLib,serSel,placeMine,polysOfData,hwPlan,exportCNC,drillCsv,cutList,leavesOf,deepHit,setTool,rebuild,proj,walk,setView,fit,undo,intersectSel,openImport,makeGroup,C,placeCam};
+window.MMN={hingeRun,LKS,moiRay,moiRayDel,openLKS,openCNC,nestSmart,dogGeom,cncTools,LS,ledSimToggle,exportCNC,get world(){return world},hingeDel,hingePlan,ebPanel,openNest,runNest,gcSheet,prodParts,get NEST(){return NEST},nestDXF,zipStore,temHTML,CNC,BLO,ebTotals,applyHole,PN,MT2,MGROUPS,gopTam,catTheo,mongCai,ngamAmDuong,khuDao,boTatCa,nepOffset,taoMat,fixTam,lamMem,loBan,duoiTam,khoaTruc,stretchDo,makeCompUI,MT,gapAt,panelsIn,collectParts,faceToPanel,checkOverlap,PLUG,addPluginCode,SAMPLES,newDoc,switchDoc,closeDoc,get DOCS(){return DOCS},get DI(){return DI},openMenu,menuFor,pasteClip,copySel,flipSel,get M(){return M},get sel(){return sel},get TS(){return TS},get ctx(){return ctx},get cache(){return cache},runLienKet,runDanNep,ganTemUI,findJoints,lkScope,trimKnife,dimTongThe,magicDim,noiNetHo,timCanhHo,khauMenu,toggleSmart,spStart,hitLeaf,cutLeafLine,holeLeaf,rotAx,alignSel,mirCopy,smartThick:()=>smartThick(),cutLeaf,isoToggle,openRAI,raiPrompt,raiCapture,raiMats,mlPlan,LIBM,libDef,lopt,toggleMLib,serSel,placeMine,polysOfData,hwPlan,exportCNC,drillCsv,cutList,leavesOf,deepHit,setTool,rebuild,proj,walk,setView,fit,undo,intersectSel,openImport,makeGroup,C,placeCam};
 }
 
-setTimeout(()=>{try{const t=document.querySelector("#toast");t.textContent="MMN Vẽ 3D – bản 4.20";t.classList.add("show");setTimeout(()=>t.classList.remove("show"),3000)}catch(e){}},600);
+setTimeout(()=>{try{const t=document.querySelector("#toast");t.textContent="MMN Vẽ 3D – bản 4.21";t.classList.add("show");setTimeout(()=>t.classList.remove("show"),3000)}catch(e){}},600);
 </script>
 </body>
 </html>

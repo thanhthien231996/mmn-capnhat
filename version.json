@@ -1,1 +1,1 @@
-{"version": "4.20", "html": "MMN-Ve-3D-ban-4.20.html", "notes": "Rãnh LED có layer CNC riêng (viền + đường tâm), G-code phay 1 đường tâm khi rãnh bằng dao; bật/tắt mô phỏng đèn LED 4 màu ánh sáng"}
+{"version": "4.21", "html": "MMN-Ve-3D-ban-4.21.html", "notes": "Cài đặt liên kết (cam, chốt, vít, vít mồi), mồi ray theo lỗ/đường thẳng, Cài đặt CNC (mẫu máy, bảng dao, hồ sơ), xếp tấm theo hình dạng thật cho tấm cong/đặc biệt, chống văng siêu cấp, mộng dogbone"}

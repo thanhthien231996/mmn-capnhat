@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="google" content="notranslate">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>MMN Vẽ 3D – bản 4.33</title>
+<title>MMN Vẽ 3D – bản 4.34</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -395,7 +395,8 @@ body.rbon #updBtn .lb{display:none}body.rbon #updBtn{width:34px;justify-content:
 #csim{--simbg:#2b2f36}
 .csw{flex:1;display:flex;min-height:0}
 .csv{flex:1;position:relative;min-width:0;display:flex;flex-direction:column}
-#csimc,#csim3{flex:1;width:100%;min-height:0;background:#2b2f36;cursor:grab;touch-action:none}
+.csc{flex:1;position:relative;min-height:0;overflow:hidden}
+#csimc,#csim3{position:absolute;inset:0;width:100%;height:100%;background:#2b2f36;cursor:grab;touch-action:none}
 #csim3 canvas{width:100%!important;height:100%!important;display:block}
 .csbar{display:flex;align-items:center;gap:6px;padding:6px 10px;border-top:1px solid var(--line);background:var(--panel);flex-wrap:wrap}
 .csbar input[type=range]{flex:1;min-width:160px;accent-color:#e8590c}
@@ -407,12 +408,14 @@ body.rbon #updBtn .lb{display:none}body.rbon #updBtn{width:34px;justify-content:
 .cscode div{white-space:pre;padding:0 6px;cursor:pointer;overflow:hidden;text-overflow:ellipsis}.cscode div:hover{background:rgba(232,89,12,.08)}
 .cscode div.on{background:#e8590c;color:#fff}.cscode div.wv{border-left:3px solid #c92a2a}.cscode i{display:inline-block;width:42px;color:var(--mute);font-style:normal;text-align:right;margin-right:8px}.cscode div.on i{color:#ffe}
 @media(max-width:800px){.csw{flex-direction:column}.css{width:auto;max-height:40vh}}
+.csseg{display:inline-flex;gap:2px}.csseg .btn{padding:4px 10px}
+.csleg{display:flex;gap:4px;margin:6px 0;font-size:11px}.csleg span{flex:1;padding:3px 6px;border-radius:4px;border:1px solid var(--line);text-align:center;color:#222}
 </style>
 </head>
 <body>
 <div class="app">
  <div class="top">
-  <div class="logo"><b>MMN</b><span>Vẽ 3D</span><small>Bản 4.33</small></div>
+  <div class="logo"><b>MMN</b><span>Vẽ 3D</span><small>Bản 4.34</small></div>
   <input id="fname" aria-label="Tên bản vẽ">
   <button class="tb" data-a="new" title="Bản vẽ mới trong tab mới">＋<span class="lb">Mới</span></button>
   <button class="tb" data-a="open" title="Mở bản vẽ .json, hoặc nhập .dae/.obj xuất từ SketchUp">📂<span class="lb">Mở / Nhập</span></button>
@@ -759,7 +762,7 @@ root.MMNGeo={offsetPts,bool2d,polyArea,circle2,rect2,panelGeo,boxToPanel,regionT
 
 </script>
 <script>
-window.MMN_VER="4.33";
+window.MMN_VER="4.34";
 /* MMN Vẽ 3D – giao diện & bộ công cụ kiểu SketchUp */
 {
 'use strict';
@@ -3407,7 +3410,7 @@ HINT.ebpaint='Dán cạnh: bấm vào cạnh tấm để dán loại nẹp đang
 
 /* ====== XẾP TẤM (nesting) · G-code · DXF xếp sẵn · in tem ====== */
 const CNC={rapid:12000,sw:2440,sh:1220,m:10,gap:12,rot:true,dao:6,feed:9000,plg:2500,rpm:18000,step:9,over:.3,safe:15,z0:'top',tabs:true,tabA:.08,tabH:2,tabL:10,atc:true,drills:'5,8,15,35',feedD:3000,rpmD:6000,ramp:40,flip:true,tem:'70x50'};
-try{Object.assign(CNC,JSON.parse(localStorage.getItem('mmn.cnc')||'{}'))}catch(e){}
+try{Object.assign(CNC,JSON.parse(localStorage.getItem('mmn.cnc')||'{}'))}catch(e){}if(CNC.cmtv!==2){CNC.cmt='none';CNC.cmtv=2}
 const cncSave=()=>{try{localStorage.setItem('mmn.cnc',JSON.stringify(CNC))}catch(e){}};
 /* ---- hình học 2D ---- */
 const pArea=p=>{let a=0;for(let i=0;i<p.length;i++){const q=p[i],r=p[(i+1)%p.length];a+=q[0]*r[1]-r[0]*q[1]}return a/2};
@@ -3495,7 +3498,7 @@ function gcSheet0(S){const t=S.g.t,zt=CNC.z0==='top'?0:t,zb=zt-t-CNC.over,sf=zt+
   if(CNC.tabs&&small&&per>200){const k=per>1200?4:per>600?3:2;tabs=[...Array(k)].map((_,i)=>{const c=CNC.ramp+20+(per-CNC.ramp-40)*(i+.5)/k;return[c-CNC.tabL/2,c+CNC.tabL/2]})}
   loop(op,t+CNC.over,tabs)}
  const head=[`%`,`(MMN Ve 3D - ${ascii(M.name||'ban-ve')})`,`(To van ${S.no}: ${ascii(S.g.k)} - ${CNC.sw}x${CNC.sh} - ${S.pl.length} chi tiet)`,`(Z0 = ${CNC.z0==='top'?'MAT TREN VAN':'MAT BAN MAY'} - goc X0Y0 = goc trai duoi to van)`,'G21 G90 G17 G40 G49 G80',`G0 Z${F(sf)}`];
- const tail=[`G0 Z${F(sf)}`,'M5','G0 X0 Y0','M30','%'];return{txt:[...head,...o,...tail].join('\n'),miss}}
+ const tail=[`G0 Z${F(sf)}`,'M5','G0 X0 Y0','M30','%'];let AL=[...head,...o,...tail];if(CNC.cmt==='none')AL=AL.map(l=>String(l).replace(/\([^)]*\)/g,'').replace(/;.*$/,'').trim()).filter(Boolean);return{txt:AL.join('\n'),miss}}
 /* ---- DXF xếp sẵn ---- */
 function nestDXF(){const E=[],LY=new Map();const lay=(n,c)=>{if(!LY.has(n))LY.set(n,c);return n};const F=x=>x.toFixed(3);
  const poly=(pts,l)=>{E.push('0','POLYLINE','8',l,'66','1','70','1','10','0','20','0','30','0');for(const [x,y] of pts)E.push('0','VERTEX','8',l,'10',F(x),'20',F(y),'30','0');E.push('0','SEQEND','8',l)};
@@ -3742,7 +3745,7 @@ function gcSheet(S){const t=S.g.t,zt=CNC.z0==='top'?0:t,sf=zt+CNC.safe,MT=millT(
  if(useSkin&&outerPaths.length){o.push(cm('CAT LOP DA CUOI - tam nho truoc'));for(const q of outerPaths)loop(q.op,zSkin,zEnd,{tabs:q.tabs,f:q.f})}
  const subs=s=>String(s||'').replace(/\{safe\}/g,F(sf)).split('|').filter(x=>x.trim());
  const head=[...(CNC.pct?['%']:[]),cm(`MMN Ve 3D - ${ascii(M.name||'ban-ve')}`),cm(`To van ${S.no}: ${ascii(S.g.k)} - ${CNC.sw}x${CNC.sh} - ${S.pl.length} chi tiet`),cm(`Z0 = ${CNC.z0==='top'?'MAT TREN VAN':'MAT BAN MAY'} - X0Y0 = goc trai duoi to van`),cm('Chong vang: '+({off:'tat',tab:'cau giu',skin:'lop da',super:'sieu cap: lop da + cau + cham tam nho'}[af]||af)),...subs(CNC.head),`G0 Z${F(sf)}`];
- const tail=[`G0 Z${F(sf)}`,...subs(CNC.foot),...(CNC.pct?['%']:[])];return{txt:[...head,...o,...tail].join('\n'),miss}}
+ const tail=[`G0 Z${F(sf)}`,...subs(CNC.foot),...(CNC.pct?['%']:[])];let AL=[...head,...o,...tail];if(CNC.cmt==='none')AL=AL.map(l=>String(l).replace(/\([^)]*\)/g,'').replace(/;.*$/,'').trim()).filter(Boolean);return{txt:AL.join('\n'),miss}}
 /* ---- bảng Cài đặt CNC ---- */
 function openCNC(){let p=$('#cncp');if(!p){p=document.createElement('div');p.id='cncp';p.className='nest lksp';p.setAttribute('role','dialog');p.setAttribute('aria-label','Cài đặt CNC');document.body.appendChild(p)}cncTools();
  const f=(k,n,u,st)=>`<label class="nf"><span>${n}</span><input type="number" data-c="${k}" value="${CNC[k]}" ${st?`step="${st}"`:''}><em>${u==null?'mm':u}</em></label>`;
@@ -3752,7 +3755,7 @@ function openCNC(){let p=$('#cncp');if(!p){p=document.createElement('div');p.id=
  const tools=CNC.tools.map((T,i)=>`<tr data-ti="${i}"><td><input type="number" data-t="n" value="${T.n}" aria-label="Số dao"></td><td><select data-t="k" aria-label="Loại"><option value="mill" ${T.k==='mill'?'selected':''}>Dao phay</option><option value="drill" ${T.k==='drill'?'selected':''}>Mũi khoan</option><option value="vbit" ${T.k==='vbit'?'selected':''}>Mũi khắc V</option></select></td><td><input type="number" step=".1" data-t="d" value="${T.d}" aria-label="Đường kính"></td><td><input type="number" data-t="rpm" value="${T.rpm}" aria-label="Tốc độ trục"></td><td><input type="number" data-t="f" value="${T.f}" aria-label="Tốc độ ăn"></td><td><input type="number" data-t="p" value="${T.p}" aria-label="Tốc độ xuống"></td><td><input type="number" step=".5" data-t="s" value="${T.s||0}" aria-label="Mỗi lớp"></td><td><button class="sx" data-tdel aria-label="Xoá dao">🗑</button></td></tr>`).join('');
  p.style.display='flex';p.innerHTML=`<div class="nh"><b>⚙ Cài đặt CNC</b><span class="mute">máy, dao, xếp tấm, chống văng – lưu trên máy này</span><span class="sp"></span><button class="btn" data-exp>⇩ Lưu hồ sơ máy</button><label class="btn" style="cursor:pointer">⇧ Nạp hồ sơ<input type="file" accept=".json" data-imp hidden></label><button class="btn pri" data-nest>▦ Xếp tấm</button><button class="btn" data-x aria-label="Đóng">✕</button></div>
  <div class="lkg">
- ${card('🖥','Máy & bộ điều khiển',`${sl('dial','Mẫu máy',Object.entries(DIAL).map(([k,v])=>[k,v[0]]))}${sl('ext','Đuôi file',[['nc','.nc'],['tap','.tap'],['cnc','.cnc'],['ngc','.ngc'],['gcode','.gcode']])}${sl('cmt','Kiểu ghi chú',[['(','( ghi chú )'],[';','; ghi chú']])}${f('dec','Số lẻ','')}${sl('z0','Gốc Z0',[['top','Mặt trên ván'],['ban','Mặt bàn máy']])}${f('safe','Z an toàn')}${f('rapid','Tốc độ chạy không G0 (để tính giờ)','mm/ph')}${ck('atc','Thay dao tự động')}<label class="nf"><span>Lệnh thay dao</span><input data-c="tcf" value="${esc(CNC.tcf)}"><em></em></label>${ck('g43','Bù chiều dài dao G43 H#')}${ck('pct','Dấu % đầu/cuối file')}
+ ${card('🖥','Máy & bộ điều khiển',`${sl('dial','Mẫu máy',Object.entries(DIAL).map(([k,v])=>[k,v[0]]))}${sl('ext','Đuôi file',[['nc','.nc'],['tap','.tap'],['cnc','.cnc'],['ngc','.ngc'],['gcode','.gcode']])}${sl('cmt','Ghi chú trong file',[['none','Không ghi chú (chỉ lệnh cắt)'],['(','( ghi chú )'],[';','; ghi chú']])}${f('dec','Số lẻ','')}${sl('z0','Gốc Z0',[['top','Mặt trên ván'],['ban','Mặt bàn máy']])}${f('safe','Z an toàn')}${f('rapid','Tốc độ chạy không G0 (để tính giờ)','mm/ph')}${ck('atc','Thay dao tự động')}<label class="nf"><span>Lệnh thay dao</span><input data-c="tcf" value="${esc(CNC.tcf)}"><em></em></label>${ck('g43','Bù chiều dài dao G43 H#')}${ck('pct','Dấu % đầu/cuối file')}
   <label class="nf wide"><span>Đầu chương trình</span><input data-c="head" value="${esc(CNC.head)}"><em></em></label><label class="nf wide"><span>Cuối chương trình</span><input data-c="foot" value="${esc(CNC.foot)}"><em></em></label>`,'Dùng dấu | để xuống dòng; {n} = số dao; {safe} = Z an toàn. Chọn mẫu máy rồi so với 1 file .nc máy đang chạy tốt.')}
  ${card('🔧','Bảng dao',`<table class="tt"><thead><tr><th>T#</th><th>Loại</th><th>Ø</th><th>v/p</th><th>Ăn</th><th>Xuống</th><th>Lớp</th><th></th></tr></thead><tbody>${tools}</tbody></table><button class="btn" data-tadd style="margin-top:6px">＋ Thêm dao</button>`,'Dao phay đầu tiên dùng để cắt. Lỗ không có mũi khoan trùng Ø: lỗ to hơn dao phay thì phay tròn, nhỏ hơn thì ghi vào file hướng dẫn. Mũi khắc V dùng cho đường mồi ray.',true)}
  ${card('▦','Tờ ván & xếp tấm',`${f('sw','Dài tờ ván (X)')}${f('sh','Rộng tờ ván (Y)')}${f('m','Chừa biên')}${f('gap','Khoảng cách tấm')}${f('over','Ăn lố xuống bàn','mm',.1)}${f('ramp','Đoạn vào dao xiên')}
@@ -4026,7 +4029,7 @@ function simParse(txt,o){const L=String(txt).split(/\r?\n/),mv=[],warn=[],tch=[]
  const tools=[];for(const c of tch)if(c.tool&&!tools.some(t=>t.n===c.tool.n))tools.push(c.tool);
  return{L,mv,cum,warn:warn.sort((a,b)=>a.ln-b.ln),tch,tools,cutL,rapL,zmin,bx,T:cum[cum.length-1]}}
 
-const SIM={};
+const SIM={};try{SIM.pal=localStorage.getItem('mmn.simpal')||'ro'}catch(e){}
 const simFmtT=s=>{s=Math.max(0,Math.round(s));const h=s/3600|0,m=(s%3600)/60|0,ss=s%60;return(h?h+'g ':'')+(h||m?m+'p ':'')+ss+'s'};
 function simLoad(src){Object.assign(SIM,{src,name:src.name,W:src.W,H:src.H,t:src.t,zt:src.zt});const P=simParse(src.txt,src);Object.assign(SIM,P);
  const res=Math.max(1,Math.ceil(Math.sqrt(SIM.W*SIM.H/9e5)*2)/2);SIM.res=res;SIM.gw=Math.ceil(SIM.W/res);SIM.gh=Math.ceil(SIM.H/res);SIM.D=new Float32Array(SIM.gw*SIM.gh);
@@ -4043,27 +4046,52 @@ function simAdv(T){const S=SIM,M2=S.mv,C=S.cum;T=Math.max(0,Math.min(S.T,T));if(
  while(S.mi<M2.length){const m=M2[S.mi],e=C[S.mi+1];if(e<=T+1e-9){simCut(m,S.mf,1);S.trail.push(S.mi);S.mi++;S.mf=0}else{const fr=m.dur>0?(T-C[S.mi])/m.dur:1;if(fr>S.mf){simCut(m,S.mf,fr);S.mf=fr}break}}
  if(S.trail.length>600)S.trail.splice(0,S.trail.length-400);S.simT=T}
 function simPos(){const S=SIM,m=S.mv[Math.min(S.mi,S.mv.length-1)];if(!m)return{x:0,y:0,z:S.zt+15,m:null};const f=S.mi>=S.mv.length?1:S.mf;return{x:m.x0+(m.x1-m.x0)*f,y:m.y0+(m.y1-m.y0)*f,z:m.z0+(m.z1-m.z0)*f,m}}
+/* bảng màu mô phỏng: 'ro' = rõ theo độ sâu (mặc định), 'go' = màu gỗ */
+const SIMPAL={ro:{top:[240,226,196],edge:[201,170,120],bed:[52,58,66],sh:[[255,214,102],[255,146,43],[230,73,128],[132,94,247]]},go:{top:[226,198,154],edge:[176,140,96],bed:[58,62,70],sh:[[196,160,112],[150,115,75],[118,85,55],[96,68,44]]}};
+function simCol(d,t){const P=SIMPAL[SIM.pal||'ro'];if(d<=0)return P.top;if(d>=t-.02)return P.bed;const k=Math.min(.999,d/t)*(P.sh.length-1),i=k|0,f=k-i,a=P.sh[i],b=P.sh[i+1];return[a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f,a[2]+(b[2]-a[2])*f]}
 function simPaint(){const S=SIM,D=S.dirty;if(!D)return;S.dirty=null;const gw=S.gw,gh=S.gh,px=S.img.data,t=S.t,rs=S.res;const i0=Math.max(0,D[0]-1),i1=Math.min(gw-1,D[2]+1),j0=Math.max(0,D[1]-1),j1=Math.min(gh-1,D[3]+1);const A=S.D;
  const wc=SIM.wc||[226,198,154];
  for(let j=j0;j<=j1;j++)for(let i=i0;i<=i1;i++){const o=j*gw+i,d=A[o],q=((gh-1-j)*gw+i)*4;let R,G,B;
-  if(d<=0){const gr=((i*7+((j*3)>>2))%23)/23*10;R=wc[0]-gr;G=wc[1]-gr;B=wc[2]-gr}
-  else if(d>=t-.02){R=58;G=62;B=70}
-  else{const k=d/t,dl=i>0?A[o-1]:d,dr=i<gw-1?A[o+1]:d,dd=j>0?A[o-gw]:d,du=j<gh-1?A[o+gw]:d;const sh=Math.max(.55,Math.min(1.35,1+.22*((dr-dl)-(du-dd))/rs));R=(196-90*k)*sh;G=(160-80*k)*sh;B=(112-60*k)*sh}
+  const c=simCol(d,t);if(d<=0){const gr=SIM.pal==='go'?((i*7+((j*3)>>2))%23)/23*10:0;R=c[0]-gr;G=c[1]-gr;B=c[2]-gr}
+  else{const dl=i>0?A[o-1]:d,dr=i<gw-1?A[o+1]:d,dd=j>0?A[o-gw]:d,du=j<gh-1?A[o+gw]:d;const sh=Math.max(.55,Math.min(1.35,1+.22*((dr-dl)-(du-dd))/rs));R=c[0]*sh;G=c[1]*sh;B=c[2]*sh}
   px[q]=R;px[q+1]=G;px[q+2]=B;px[q+3]=255}
  S.oc.putImageData(S.img,0,0,i0,gh-1-j1,i1-i0+1,j1-j0+1)}
-function simFit(){const cv=$('#csimc');if(!cv||!SIM.W)return;const w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return;const m=30,s=Math.min((w-2*m)/SIM.W,(h-2*m-40)/SIM.H);SIM.vs=s;SIM.vx=(w-SIM.W*s)/2;SIM.vy=(h-40+SIM.H*s)/2;SIM.pathC=null}
+function simFit(){const cv=$('#csimc');if(!cv||!SIM.W)return;const w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return;const m=30,s=Math.min((w-2*m)/SIM.W,(h-2*m)/SIM.H);SIM.vs=s;SIM.vx=(w-SIM.W*s)/2;SIM.vy=(h+SIM.H*s)/2;SIM.pathC=null;if(SIM.vm==='tilt')simTFit()}
 function simPathLayer(cv){const S=SIM,c=document.createElement('canvas');c.width=cv.width;c.height=cv.height;const x=c.getContext('2d'),dp=devicePixelRatio||1;x.scale(dp,dp);const X=v=>S.vx+v*S.vs,Y=v=>S.vy-v*S.vs;
  if(S.src.pl&&$('#csO').checked){x.strokeStyle='rgba(30,30,30,.55)';x.lineWidth=1;for(const pl of S.src.pl){const p=pl.p;x.beginPath();for(const poly of[p.outer,...p.holes]){poly.forEach((q,k)=>{const r=plT(pl,q);k?x.lineTo(X(r[0]),Y(r[1])):x.moveTo(X(r[0]),Y(r[1]))});x.closePath()}x.stroke();const c=plT(pl,p.lp||[p.w/2,p.h/2]);x.fillStyle='rgba(0,0,0,.45)';x.font='11px sans-serif';x.fillText(p.pid||('#'+p.no),X(c[0])-10,Y(c[1]))}}
  if($('#csP').checked){x.lineWidth=1;x.strokeStyle='rgba(40,100,220,.35)';x.beginPath();for(const m of S.mv)if(m.g){x.moveTo(X(m.x0),Y(m.y0));x.lineTo(X(m.x1),Y(m.y1))}x.stroke()}
  if($('#csR').checked){x.setLineDash([5,4]);x.strokeStyle='rgba(220,40,40,.28)';x.beginPath();for(const m of S.mv)if(!m.g&&Math.hypot(m.x1-m.x0,m.y1-m.y0)>.5){x.moveTo(X(m.x0),Y(m.y0));x.lineTo(X(m.x1),Y(m.y1))}x.stroke();x.setLineDash([])}
  return c}
+/* ---- xem nghiêng (dựng khối phôi theo độ dày, vẽ phần mềm – không cần WebGL) ---- */
+function simTV(){const S=SIM;if(!S.tv)S.tv={yaw:-.42,el:.62,ez:3};return S.tv}
+function simTP(x,y,z){const v=simTV(),c=Math.cos(v.yaw),s=Math.sin(v.yaw),u=x*c+y*s,w=-x*s+y*c;return[v.ox+u*v.s,v.oy-(w*Math.sin(v.el)+z*(v.ez||1)*Math.cos(v.el))*v.s]}
+function simTFit(){const S=SIM,cv=$('#csimc');if(!cv||!S.W)return;const w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return;const v=simTV();v.s=1;v.ox=0;v.oy=0;const P=[];for(const x of[0,S.W])for(const y of[0,S.H])for(const z of[0,S.t+80])P.push(simTP(x,y,z));
+ const x0=Math.min(...P.map(p=>p[0])),x1=Math.max(...P.map(p=>p[0])),y0=Math.min(...P.map(p=>p[1])),y1=Math.max(...P.map(p=>p[1]));v.s=Math.min((w-60)/(x1-x0),(h-60)/(y1-y0));v.ox=(w-(x0+x1)*v.s)/2;v.oy=(h-(y0+y1)*v.s)/2;S.tdirty=1;S.pathC=null}
+function simTRender(cw,ch){const S=SIM,v=simTV(),c=Math.cos(v.yaw),sn=Math.sin(v.yaw),se=Math.sin(v.el),ce=Math.cos(v.el),gw=S.gw,gh=S.gh,rs=S.res,A=S.D,t=S.t,P=SIMPAL[S.pal||'ro'];
+ if(!S.tc||S.tc.width!==cw||S.tc.height!==ch){S.tc=document.createElement('canvas');S.tc.width=cw;S.tc.height=ch;S.tx=S.tc.getContext('2d');S.ti=S.tx.createImageData(cw,ch)}
+ const px=S.ti.data;px.fill(0);const step=Math.max(rs*.5,Math.min(rs*1.5,.7/(v.s*Math.max(.15,se))));
+ for(let X=0;X<cw;X++){const u=(X-v.ox)/v.s;let lo=-1e9,hi=1e9;const lim=(a,b,mn,mx)=>{/* a + b*w in [mn,mx] */if(Math.abs(b)<1e-9){if(a<mn||a>mx){lo=1;hi=0}return}let w1=(mn-a)/b,w2=(mx-a)/b;if(w1>w2)[w1,w2]=[w2,w1];lo=Math.max(lo,w1);hi=Math.min(hi,w2)};
+  lim(u*c,-sn,0,S.W-1e-6);lim(u*sn,c,0,S.H-1e-6);if(lo>hi)continue;let yb=v.oy-(lo*se)*v.s,first=1,pc=null;
+  for(let w=lo;w<=hi;w+=step){const x=u*c-w*sn,y=u*sn+w*c,i=Math.min(gw-1,x/rs|0),j=Math.min(gh-1,y/rs|0),d=A[j*gw+i],h=Math.max(0,t-d);const Yt=v.oy-(w*se+h*(v.ez||1)*ce)*v.s;
+   if(Yt<yb){const ys=Math.max(0,Math.ceil(Yt)),ye=Math.min(ch,Math.ceil(yb));if(ye>ys){const wall=first||(yb-Yt)>step*se*v.s+1.2;let col;if(first)col=P.edge;else col=wall?simCol(pc==null?d:Math.min(d,pc),t):simCol(d,t);
+     let k=wall?(first?.92:.62):1;if(!wall&&d>0&&d<t-.02){const dl=A[j*gw+Math.max(0,i-1)],dr=A[j*gw+Math.min(gw-1,i+1)];k*=Math.max(.6,Math.min(1.3,1+.2*(dr-dl)/rs))}
+     const r=col[0]*k,g=col[1]*k,b=col[2]*k;for(let Y=ys;Y<ye;Y++){const q=(Y*cw+X)*4;px[q]=r;px[q+1]=g;px[q+2]=b;px[q+3]=255}}yb=Yt}first=0;pc=d}}
+ S.tx.putImageData(S.ti,0,0);S.tdirty=0}
+function simTPath(cw,ch,dp){const S=SIM,c=document.createElement('canvas');c.width=cw*dp;c.height=ch*dp;const x=c.getContext('2d');x.scale(dp,dp);
+ if($('#csP').checked){x.lineWidth=1;x.strokeStyle='rgba(30,90,220,.45)';x.beginPath();for(const m of S.mv)if(m.g){const a=simTP(m.x0,m.y0,m.z0-S.zt+S.t),b=simTP(m.x1,m.y1,m.z1-S.zt+S.t);x.moveTo(a[0],a[1]);x.lineTo(b[0],b[1])}x.stroke()}
+ if($('#csR').checked){x.setLineDash([5,4]);x.strokeStyle='rgba(220,40,40,.35)';x.beginPath();for(const m of S.mv)if(!m.g&&m.len>.5){const a=simTP(m.x0,m.y0,m.z0-S.zt+S.t),b=simTP(m.x1,m.y1,m.z1-S.zt+S.t);x.moveTo(a[0],a[1]);x.lineTo(b[0],b[1])}x.stroke()}return c}
+function simDrawTilt(cv,x,dp){const S=SIM,w=cv.clientWidth,h=cv.clientHeight;if(S.tdirty||S.v3dirty||!S.tc||S.tc.width!==w||S.tc.height!==h){const now=performance.now();if(!S.play||now-(S.trt||0)>140||!S.tc){simTRender(w,h);S.trt=now;S.v3dirty=0}}
+ x.imageSmoothingEnabled=false;x.drawImage(S.tc,0,0,w,h);if(!S.pathC)S.pathC=simTPath(w,h,dp);x.drawImage(S.pathC,0,0,w,h);
+ const p=simPos(),T=p.m&&p.m.T,r=T?Math.max(.5,T.d/2):3,zb=p.z-S.zt+S.t,cut=S.zt-p.z>0,a=simTP(p.x,p.y,zb),b=simTP(p.x,p.y,zb+70),rw=Math.max(3,r*S.tv.s);
+ x.fillStyle=cut?'rgba(255,110,0,.9)':'rgba(47,191,113,.85)';x.fillRect(a[0]-rw,b[1],rw*2,a[1]-b[1]);x.beginPath();x.ellipse(a[0],a[1],rw,rw*Math.sin(S.tv.el),0,0,Math.PI*2);x.fill();x.fillStyle='rgba(120,120,130,.95)';x.fillRect(a[0]-rw*1.6,b[1]-30*S.tv.s,rw*3.2,30*S.tv.s);
+ x.strokeStyle='#fff';x.lineWidth=1;x.setLineDash([3,3]);const g=simTP(p.x,p.y,0);x.beginPath();x.moveTo(a[0],a[1]);x.lineTo(g[0],g[1]);x.stroke();x.setLineDash([])}
 function simDraw(){const S=SIM,cv=$('#csimc');if(!cv||!S.mv)return;const dp=devicePixelRatio||1,w=cv.clientWidth,h=cv.clientHeight;if(cv.width!==Math.round(w*dp)||cv.height!==Math.round(h*dp)){cv.width=Math.round(w*dp);cv.height=Math.round(h*dp);S.pathC=null}
  simPaint();const x=cv.getContext('2d');x.setTransform(1,0,0,1,0,0);x.fillStyle=getComputedStyle(cv).getPropertyValue('--simbg')||'#2b2f36';x.fillRect(0,0,cv.width,cv.height);x.setTransform(dp,0,0,dp,0,0);
- const X=v=>S.vx+v*S.vs,Y=v=>S.vy-v*S.vs;x.imageSmoothingEnabled=S.vs/(1/S.res)<1.5;x.drawImage(S.off,X(0),Y(S.H),S.W*S.vs,S.H*S.vs);x.strokeStyle='#111';x.lineWidth=1;x.strokeRect(X(0),Y(S.H),S.W*S.vs,S.H*S.vs);
+ const tilt=S.vm==='tilt';if(tilt)simDrawTilt(cv,x,dp);const p=simPos(),T=p.m&&p.m.T,dep=S.zt-p.z,cut=dep>0;const X=v=>S.vx+v*S.vs,Y=v=>S.vy-v*S.vs;if(!tilt){x.imageSmoothingEnabled=S.vs/(1/S.res)<1.5;x.drawImage(S.off,X(0),Y(S.H),S.W*S.vs,S.H*S.vs);x.strokeStyle='#111';x.lineWidth=1;x.strokeRect(X(0),Y(S.H),S.W*S.vs,S.H*S.vs);
  if(!S.pathC)S.pathC=simPathLayer(cv);x.setTransform(1,0,0,1,0,0);x.drawImage(S.pathC,0,0);x.setTransform(dp,0,0,dp,0,0);
  x.lineWidth=1.5;for(const k of S.trail.slice(-25)){const m=S.mv[k];x.strokeStyle=m.g?'rgba(255,140,0,.9)':'rgba(255,60,60,.8)';x.beginPath();x.moveTo(X(m.x0),Y(m.y0));x.lineTo(X(m.x1),Y(m.y1));x.stroke()}
- const p=simPos(),T=p.m&&p.m.T,dep=S.zt-p.z,r=Math.max(4,simRad(T,Math.max(dep,.5))*S.vs),cut=dep>0;x.beginPath();x.arc(X(p.x),Y(p.y),r,0,Math.PI*2);x.fillStyle=cut?'rgba(255,120,0,.55)':'rgba(60,200,120,.35)';x.fill();x.lineWidth=2;x.strokeStyle=cut?'#ff7a00':'#2fbf71';x.stroke();
- x.beginPath();x.moveTo(X(p.x)-r-6,Y(p.y));x.lineTo(X(p.x)+r+6,Y(p.y));x.moveTo(X(p.x),Y(p.y)-r-6);x.lineTo(X(p.x),Y(p.y)+r+6);x.lineWidth=1;x.stroke();
+ const r=Math.max(4,simRad(T,Math.max(dep,.5))*S.vs);x.beginPath();x.arc(X(p.x),Y(p.y),r,0,Math.PI*2);x.fillStyle=cut?'rgba(255,120,0,.55)':'rgba(60,200,120,.35)';x.fill();x.lineWidth=2;x.strokeStyle=cut?'#ff7a00':'#2fbf71';x.stroke();
+ x.beginPath();x.moveTo(X(p.x)-r-6,Y(p.y));x.lineTo(X(p.x)+r+6,Y(p.y));x.moveTo(X(p.x),Y(p.y)-r-6);x.lineTo(X(p.x),Y(p.y)+r+6);x.lineWidth=1;x.stroke()}
  const hud=[`X ${p.x.toFixed(2)}  Y ${p.y.toFixed(2)}  Z ${p.z.toFixed(2)}`,T?`Dao T${T.n} · ${T.k==='drill'?'mũi khoan':T.k==='vbit'?'mũi khắc V':'dao phay'} Ø${T.d}`:'Chưa có dao',p.m?(p.m.g?`G1 cắt · F${Math.round(S.mv[S.mi]&&S.mv[S.mi].dur?S.mv[S.mi].len/S.mv[S.mi].dur*60:0)}`:p.m.dw?'G4 dừng chờ':'G0 chạy nhanh')+(cut?` · ăn sâu ${dep.toFixed(2)} mm${dep>=S.t?' (cắt đứt)':''}`:''):'',`${simFmtT(S.simT)} / ${simFmtT(S.T)}`];
  x.font='12px ui-monospace,monospace';const hw=Math.max(...hud.map(s=>x.measureText(s).width))+16;x.fillStyle='rgba(0,0,0,.6)';x.fillRect(10,10,hw,hud.length*17+10);x.fillStyle='#fff';hud.forEach((s,i)=>x.fillText(s,18,28+i*17));
  const sl=$('#csSl');if(sl&&!SIM.drag)sl.value=S.T?Math.round(S.simT/S.T*1000):0;const tl=$('#csTm');if(tl)tl.textContent=`${simFmtT(S.simT)} / ${simFmtT(S.T)} · ${Math.min(S.mi,S.mv.length)}/${S.mv.length} bước`;simCode()}
@@ -4101,15 +4129,15 @@ function simFromSheet(S){const r=gcSheet(S),t=S.g.t;return{name:`To${String(S.no
 function openSim(sheetNo){let el=$('#csim');if(!el){el=document.createElement('div');el.id='csim';el.className='nest';el.setAttribute('role','dialog');el.setAttribute('aria-label','Mô phỏng CNC');document.body.appendChild(el)}
  const srcs=simSources();el.style.display='flex';
  el.innerHTML=`<div class="nh"><b>▶ Mô phỏng file CNC</b><select id="csSrc">${srcs.map(s=>`<option value="${s.id}">${esc(s.lab)}</option>`).join('')}<option value="file">📂 File .nc / .tap / .gcode từ máy…</option></select><input type="file" id="csFile" accept=".nc,.tap,.gcode,.ngc,.cnc,.txt,.mpf,.iso" hidden><span class="mute" id="csNm"></span><span class="sp"></span>
-  <label class="cschk"><input type="checkbox" id="cs3"> Xem 3D</label><button class="btn" id="csX" aria-label="Đóng">✕</button></div>
- <div class="csw"><div class="csv"><canvas id="csimc"></canvas><div id="csim3" style="display:none"></div>
+  <span class="csseg">${[["top","⬒ Nhìn trên"],["tilt","◩ Nghiêng 3D"],["front","▭ Nhìn trước"]].map(([v,t])=>`<button class="btn" data-vm="${v}">${t}</button>`).join("")}</span><select id="csEz" title="Phóng to độ dày phôi để dễ nhìn rãnh, lỗ (chỉ khi xem nghiêng)">${[1,2,3,5,8].map(k=>`<option value="${k}" ${k===simTV().ez?"selected":""}>Độ dày ×${k}</option>`).join("")}</select><select id="csPal" title="Màu mô phỏng"><option value="ro">🎨 Màu rõ theo độ sâu</option><option value="go">🪵 Màu gỗ</option></select><button class="btn" id="csX" aria-label="Đóng">✕</button></div>
+ <div class="csw"><div class="csv"><div class="csc"><canvas id="csimc"></canvas><div id="csim3" style="display:none"></div></div>
   <div class="csbar"><button class="btn" id="csB0" title="Về đầu (Home)">⏮</button><button class="btn" id="csBk" title="Lùi 1 dòng (←)">◀︎</button><button class="btn pri" id="csPl" title="Chạy / dừng (Space)">▶ Chạy</button><button class="btn" id="csFw" title="Tới 1 dòng (→)">▶︎</button><button class="btn" id="csB1" title="Tới cuối (End)">⏭</button>
   <select id="csSp" title="Tốc độ mô phỏng so với máy thật">${[[1,'1×'],[5,'5×'],[20,'20×'],[60,'60×'],[200,'200×'],[1000,'1000×'],['max','Nhanh nhất']].map(([v,t])=>`<option value="${v}" ${v===60?'selected':''}>${t}</option>`).join('')}</select>
   <input type="range" id="csSl" min="0" max="1000" value="0"><span id="csTm" class="mute"></span></div></div>
  <aside class="css"><div class="ng">Thông số</div><div id="csSt"></div><div class="ng">Hiển thị</div><label class="cschk"><input type="checkbox" id="csP" checked> Đường cắt (xanh)</label><label class="cschk"><input type="checkbox" id="csR" checked> Chạy không G0 (đỏ)</label><label class="cschk"><input type="checkbox" id="csO" checked> Viền chi tiết</label>
   <div id="csExt"></div><div class="ng">Cảnh báo</div><div id="csWn"></div><div class="ng">G-code <small class="mute">(bấm dòng để nhảy tới)</small></div><div id="csCode" class="cscode"></div></aside></div>`;
  const close=()=>{el.style.display='none';SIM.play=false};$('#csX').onclick=close;
- const load=src=>{simLoad(src);$('#csNm').textContent=src.name;simInfo();SIM.play=false;simBtn();if($('#cs3').checked){sim3Init()}simDraw()};
+ const load=src=>{simLoad(src);$('#csNm').textContent=src.name;simInfo();SIM.play=false;simBtn();simSetVM(SIM.vmk||'tilt');simDraw()};
  $('#csSrc').onchange=e=>{const v=e.target.value;if(v==='file'){$('#csFile').click();return}const s=srcs.find(q=>q.id===v);if(s)load(simFromSheet(s.S))};
  $('#csFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;const txt=await f.text();e.target.value='';simLoadFile(f.name,txt)};
  window.simLoadFile=(name,txt)=>{const t=+(SIM.extT||18);load({name,txt,W:+(SIM.extW||CNC.sw),H:+(SIM.extH||CNC.sh),t,zt:(SIM.extZ||CNC.z0)==='top'?0:t,ext:1});const o=[...$('#csSrc').options].find(o=>o.value==='ext')||new Option('',"ext");o.textContent='📄 '+name;if(!o.parentNode)$('#csSrc').insertBefore(o,$('#csSrc').lastChild);$('#csSrc').value='ext'};
@@ -4118,16 +4146,17 @@ function openSim(sheetNo){let el=$('#csim');if(!el){el=document.createElement('d
  $('#csFw').onclick=()=>stepLn(1);$('#csBk').onclick=()=>stepLn(-1);
  const sl=$('#csSl');sl.oninput=()=>{SIM.drag=1;SIM.play=false;simBtn();simAdv(SIM.T*sl.value/1000)};sl.onchange=()=>{SIM.drag=0};
  ['csP','csR','csO'].forEach(id=>$('#'+id).onchange=()=>{SIM.pathC=null});
- $('#cs3').onchange=e=>{const on=e.target.checked;$('#csim3').style.display=on?'block':'none';$('#csimc').style.display=on?'none':'block';SIM.v3=on;if(on&&!sim3Init()){toast('Máy không hỗ trợ xem 3D');e.target.checked=false;SIM.v3=false;$('#csim3').style.display='none';$('#csimc').style.display='block'}};
- const cv=$('#csimc');let pan=null;cv.onpointerdown=e=>{pan={x:e.clientX,y:e.clientY};cv.setPointerCapture(e.pointerId)};cv.onpointerup=()=>pan=null;cv.onpointermove=e=>{if(!pan)return;SIM.vx+=e.clientX-pan.x;SIM.vy+=e.clientY-pan.y;pan={x:e.clientX,y:e.clientY};SIM.pathC=null};cv.ondblclick=()=>simFit();
- cv.onwheel=e=>{e.preventDefault();const r=cv.getBoundingClientRect(),mx=e.clientX-r.left,my=e.clientY-r.top,k=e.deltaY>0?1/1.15:1.15;SIM.vx=mx-(mx-SIM.vx)*k;SIM.vy=my-(my-SIM.vy)*k;SIM.vs*=k;SIM.pathC=null};sim3Bind();
+ el.querySelectorAll('[data-vm]').forEach(b=>b.onclick=()=>simSetVM(b.dataset.vm));$('#csEz').onchange=e=>{simTV().ez=+e.target.value;simTFit()};const pal=$('#csPal');pal.value=SIM.pal||'ro';pal.onchange=()=>{SIM.pal=pal.value;try{localStorage.setItem('mmn.simpal',SIM.pal)}catch(e){}SIM.dirty=[0,0,SIM.gw-1,SIM.gh-1];SIM.tdirty=1;simInfo()};
+ const cv=$('#csimc');let pan=null;cv.oncontextmenu=e=>e.preventDefault();cv.onpointerdown=e=>{pan={x:e.clientX,y:e.clientY,b:e.button,sh:e.shiftKey};cv.setPointerCapture(e.pointerId)};cv.onpointerup=()=>pan=null;cv.onpointermove=e=>{if(!pan)return;const dx=e.clientX-pan.x,dy=e.clientY-pan.y;pan.x=e.clientX;pan.y=e.clientY;if(SIM.vm==='tilt'){const v=simTV();if(pan.b===0&&!pan.sh){v.yaw-=dx*.006;v.el=Math.max(.12,Math.min(1.5,v.el-dy*.006));simTFit()}else{v.ox+=dx;v.oy+=dy;SIM.tdirty=1;SIM.pathC=null}return}SIM.vx+=dx;SIM.vy+=dy;SIM.pathC=null};cv.ondblclick=()=>{if(SIM.vm==='tilt')simTFit();else simFit()};
+ cv.onwheel=e=>{e.preventDefault();const r=cv.getBoundingClientRect(),mx=e.clientX-r.left,my=e.clientY-r.top,k=e.deltaY>0?1/1.15:1.15;if(SIM.vm==='tilt'){const v=simTV();v.ox=mx-(mx-v.ox)*k;v.oy=my-(my-v.oy)*k;v.s*=k;SIM.tdirty=1;SIM.pathC=null;return}SIM.vx=mx-(mx-SIM.vx)*k;SIM.vy=my-(my-SIM.vy)*k;SIM.vs*=k;SIM.pathC=null};sim3Bind();
  el.onkeydown=e=>{if(e.target.matches('input[type=number],input[type=text]'))return;if(e.key===' '){e.preventDefault();$('#csPl').click()}else if(e.key==='ArrowRight'){e.preventDefault();stepLn(1)}else if(e.key==='ArrowLeft'){e.preventDefault();stepLn(-1)}else if(e.key==='Home')$('#csB0').click();else if(e.key==='End')$('#csB1').click();else if(e.key==='Escape')close();e.stopPropagation()};el.tabIndex=-1;
  let s0=srcs.find(s=>s.id==='s'+sheetNo)||srcs[0];if(s0){$('#csSrc').value=s0.id;load(simFromSheet(s0.S))}else{$('#csSrc').value='file';$('#csSt').innerHTML='<p class="mute">Bản vẽ chưa có tấm để xếp – chọn “📂 File .nc” để mô phỏng file G-code bất kỳ.</p>';simInfo(true)}
  requestAnimationFrame(()=>{simFit();el.focus()});if(!SIM.raf)SIM.raf=requestAnimationFrame(simLoop)}
+function simSetVM(m){SIM.vmk=m;if(m==='top'){SIM.vm='top';simFit()}else{SIM.vm='tilt';const v=simTV();if(m==='front'){v.yaw=0;v.el=.3}else{v.yaw=-.42;v.el=.62}simTFit()}SIM.pathC=null;document.querySelectorAll('#csim [data-vm]').forEach(b=>b.classList.toggle('pri',b.dataset.vm===m))}
 function simInfo(noFile){const S=SIM,ex=$('#csExt');if(ex){const isE=noFile||(S.src&&S.src.ext);ex.innerHTML=isE?`<div class="ng">Phôi cho file ngoài</div><label class="nf"><span>Dày ván</span><input type="number" data-e="extT" value="${S.extT||18}"><em>mm</em></label><label class="nf"><span>Tờ dài X</span><input type="number" data-e="extW" value="${S.extW||CNC.sw}"><em>mm</em></label><label class="nf"><span>Tờ rộng Y</span><input type="number" data-e="extH" value="${S.extH||CNC.sh}"><em>mm</em></label><label class="nf"><span>Gốc Z0</span><select data-e="extZ"><option value="top" ${(S.extZ||CNC.z0)==='top'?'selected':''}>Mặt trên ván</option><option value="bed" ${(S.extZ||CNC.z0)!=='top'?'selected':''}>Mặt bàn máy</option></select><em></em></label>`:'';
   ex.querySelectorAll('[data-e]').forEach(i=>i.onchange=()=>{SIM[i.dataset.e]=i.value;if(S.src&&S.src.ext)window.simLoadFile(S.src.name,S.src.txt)})}
  if(noFile||!S.mv)return;const tl=S.tools.map(t=>`T${t.n} ${t.k==='drill'?'khoan':t.k==='vbit'?'khắc V':'phay'} Ø${t.d}`).join(' · ')||'—';const nCh=S.tch.filter(c=>c.tool).length,nPa=S.tch.filter(c=>c.pause).length;
- $('#csSt').innerHTML=`<table class="cst"><tr><td>Thời gian dự kiến</td><td><b>${simFmtT(S.T)}</b></td></tr><tr><td>Đường cắt</td><td>${(S.cutL/1000).toFixed(1)} m</td></tr><tr><td>Chạy không</td><td>${(S.rapL/1000).toFixed(1)} m</td></tr><tr><td>Dao dùng</td><td>${esc(tl)}</td></tr><tr><td>Đổi dao / dừng</td><td>${nCh} / ${nPa}</td></tr><tr><td>Z thấp nhất</td><td>${S.zmin<1e8?S.zmin.toFixed(2):'—'} (đáy ván ${(S.zt-S.t).toFixed(2)})</td></tr><tr><td>Phôi</td><td>${S.W}×${S.H}×${S.t} mm</td></tr><tr><td>Số dòng</td><td>${S.L.length}</td></tr></table><p class="mute" style="font-size:11px;margin:4px 0">Tốc độ chạy không tính ${+CNC.rapid||12000} mm/phút – sửa trong Cài đặt CNC (“rapid”) nếu máy khác.</p>`;
+ $('#csSt').innerHTML=`<table class="cst"><tr><td>Thời gian dự kiến</td><td><b>${simFmtT(S.T)}</b></td></tr><tr><td>Đường cắt</td><td>${(S.cutL/1000).toFixed(1)} m</td></tr><tr><td>Chạy không</td><td>${(S.rapL/1000).toFixed(1)} m</td></tr><tr><td>Dao dùng</td><td>${esc(tl)}</td></tr><tr><td>Đổi dao / dừng</td><td>${nCh} / ${nPa}</td></tr><tr><td>Z thấp nhất</td><td>${S.zmin<1e8?S.zmin.toFixed(2):'—'} (đáy ván ${(S.zt-S.t).toFixed(2)})</td></tr><tr><td>Phôi</td><td>${S.W}×${S.H}×${S.t} mm</td></tr><tr><td>Số dòng</td><td>${S.L.length}</td></tr></table>${(()=>{const P=SIMPAL[S.pal||'ro'],c=a=>`rgb(${a.map(v=>v|0).join(',')})`;return`<div class="csleg"><span style="background:${c(P.top)}">Mặt ván</span><span style="background:linear-gradient(90deg,${P.sh.map(c).join(',')})">nông → sâu</span><span style="background:${c(P.bed)};color:#fff">Cắt đứt</span></div>`})()}<p class="mute" style="font-size:11px;margin:4px 0">Tốc độ chạy không tính ${+CNC.rapid||12000} mm/phút – sửa trong Cài đặt CNC (“rapid”) nếu máy khác.</p>`;
  $('#csWn').innerHTML=S.warn.length?S.warn.map(w=>`<div class="cswn" data-wl="${w.ln}">⚠ Dòng ${w.ln+1}: ${esc(w.m)}</div>`).join(''):'<div class="csok">✓ Không phát hiện lỗi</div>';$('#csWn').querySelectorAll('[data-wl]').forEach(d=>d.onclick=()=>simSeekLn(+d.dataset.wl))}
 
 function miniOpts(){const sel2=(id,cur,opts)=>`<select id="${id}">${opts.map(([v,t])=>`<option value="${v}" ${String(cur)===String(v)?'selected':''}>${t}</option>`).join('')}</select>`;let h='';
@@ -4184,7 +4213,7 @@ addEventListener('beforeunload',()=>{stash();saveLocal()});
 window.MMN={roundCorners,corners2,ebInfo,ebArcFill,openEBS,ebTypes:()=>ebTypes(),temHTML,runLK,lkStats,get LKL(){return LKL},LKG,hingeRun,LKS,moiRay,moiRayDel,openLKS,openCNC,openSim,simParse,SIM,nestSmart,dogGeom,cncTools,LS,ledSimToggle,exportCNC,get world(){return world},hingeDel,hingePlan,ebPanel,openNest,runNest,gcSheet,prodParts,get NEST(){return NEST},nestDXF,zipStore,temHTML,CNC,BLO,ebTotals,applyHole,PN,MT2,MGROUPS,gopTam,catTheo,mongCai,ngamAmDuong,khuDao,boTatCa,nepOffset,taoMat,fixTam,lamMem,loBan,duoiTam,khoaTruc,stretchDo,makeCompUI,MT,gapAt,panelsIn,collectParts,faceToPanel,checkOverlap,PLUG,addPluginCode,SAMPLES,newDoc,switchDoc,closeDoc,get DOCS(){return DOCS},get DI(){return DI},openMenu,menuFor,pasteClip,copySel,flipSel,get M(){return M},get sel(){return sel},get TS(){return TS},get ctx(){return ctx},get cache(){return cache},runLienKet,runDanNep,ganTemUI,findJoints,lkScope,trimKnife,dimTongThe,magicDim,noiNetHo,timCanhHo,khauMenu,toggleSmart,spStart,hitLeaf,cutLeafLine,holeLeaf,rotAx,alignSel,mirCopy,smartThick:()=>smartThick(),cutLeaf,isoToggle,openRAI,raiPrompt,raiCapture,raiMats,mlPlan,LIBM,libDef,lopt,toggleMLib,serSel,placeMine,polysOfData,hwPlan,exportCNC,drillCsv,cutList,leavesOf,deepHit,setTool,rebuild,proj,walk,setView,fit,undo,intersectSel,openImport,makeGroup,C,placeCam};
 }
 
-setTimeout(()=>{try{const t=document.querySelector("#toast");t.textContent="MMN Vẽ 3D – bản 4.33";t.classList.add("show");setTimeout(()=>t.classList.remove("show"),3000)}catch(e){}},600);
+setTimeout(()=>{try{const t=document.querySelector("#toast");t.textContent="MMN Vẽ 3D – bản 4.34";t.classList.add("show");setTimeout(()=>t.classList.remove("show"),3000)}catch(e){}},600);
 </script>
 </body>
 </html>

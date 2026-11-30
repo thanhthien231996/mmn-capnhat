@@ -1,1 +1,1 @@
-{"version": "4.33", "html": "MMN-Ve-3D-ban-4.33.html", "notes": "Mô phỏng file CNC: xem dao chạy, ăn phôi 2D/3D, thời gian dự kiến, cảnh báo ăn xuống bàn / G0 va dao, mở được file .nc bất kỳ"}
+{"version": "4.34", "html": "MMN-Ve-3D-ban-4.34.html", "notes": "Mô phỏng CNC: xem nghiêng 3D / nhìn trước có độ dày phôi (phóng ×1–×8), màu rõ theo độ sâu; G-code bỏ hết ghi chú, chỉ còn lệnh cắt"}

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="google" content="notranslate">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>MMN Vẽ 3D – bản 4.26</title>
+<title>MMN Vẽ 3D – bản 4.27</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -377,12 +377,26 @@ body.rbon #updBtn .lb{display:none}body.rbon #updBtn{width:34px;justify-content:
 .ebt input[type=color]{width:34px;padding:0;height:26px}.ebt input[type=radio]{width:auto;height:auto;accent-color:var(--acc)}.ebt tr.on td{background:var(--accs)}.ebt td.num{text-align:right;font-variant-numeric:tabular-nums;padding-right:8px}.ebt tfoot td{border-top:1px solid var(--line);padding-top:6px}
 .ebdemo{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:8px}.ebdm{width:200px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:6px}.ebdm svg{width:100%;height:auto;display:block}
 .ebleg{display:flex;flex-direction:column;gap:5px;font-size:12.5px}.ebleg span{display:flex;align-items:center;gap:6px}.ebleg .ebsi{width:44px;height:11px;margin:0}
+/* ===== liên kết v2 ===== */
+.lkhd{display:flex!important;gap:14px;align-items:flex-start}.lkhf{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:4px 18px}.lkhf .lkpr{grid-column:1/-1}
+.lkimg{width:96px;height:96px;flex:none;border:1px dashed var(--line);border-radius:10px;display:grid;place-items:center;color:var(--mute);font-size:12px;cursor:pointer;overflow:hidden;background:var(--bg)}.lkimg img{max-width:100%;max-height:100%}
+.lki img{width:20px;height:20px;object-fit:contain;border-radius:3px;flex:none}
+.lkpc{display:flex;gap:14px;align-items:flex-start}.lksec{width:190px;flex:none;background:#fff;border:1px solid var(--line);border-radius:10px}
+.lksec .pa{fill:#f6e7c8;stroke:#7a5c2e;stroke-width:.5}.lksec .pb{fill:#efe2c6;stroke:#7a5c2e;stroke-width:.5}.lksec .hl{fill:#1971c2;opacity:.75}.lksec .hc{fill:#e8590c;opacity:.8}.lksec .tx{font:700 7px system-ui;fill:#3b2f25}
+.lkt select,.lkt input:not([type=checkbox]){min-width:0}.lkpc .lkt td:first-child{width:150px;min-width:150px}.lkpc .lkt td:first-child select{width:100%}.pe.dim{opacity:.4;pointer-events:none}.lkt input[disabled]{opacity:.35}
+.lkpe2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.pe{border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:6px;margin:6px 0}.pe-t{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:4px}.pe-t .btn{width:auto;padding:3px 8px;font-size:11.5px}.pe-t select{height:26px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--ink);font:inherit;font-size:12px}
+.pesv{width:100%;height:220px;display:block;background:#fff;border-radius:6px;touch-action:none;cursor:crosshair}
+.pesv .gr{stroke:#e9ecef;stroke-width:.12}.pesv .g2{stroke:#ced4da;stroke-width:.2}.pesv .axx{stroke:#e03131;stroke-width:.3}.pesv .axy{stroke:#2f9e44;stroke-width:.3}.pesv .ref{fill:#f6e7c8;opacity:.45}.pesv .tx{font:600 2.2px system-ui;fill:#7a5c2e}
+.pesv .pp{fill:#74c0fc55;stroke:#1864ab;stroke-width:.4;stroke-linejoin:round}.pesv .vx{fill:#fff;stroke:#1864ab;stroke-width:.4;cursor:move}.pesv .vx:hover{fill:#ffd43b}.pesv .mid{fill:#1864ab;opacity:.35;cursor:copy}.pesv .mid:hover{opacity:1}
+.pe-i{font-size:11.5px}
+@media(max-width:900px){.lkpe2{grid-template-columns:1fr}.lkpc{flex-direction:column}.lkhf{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 <div class="app">
  <div class="top">
-  <div class="logo"><b>MMN</b><span>Vẽ 3D</span><small>Bản 4.26</small></div>
+  <div class="logo"><b>MMN</b><span>Vẽ 3D</span><small>Bản 4.27</small></div>
   <input id="fname" aria-label="Tên bản vẽ">
   <button class="tb" data-a="new" title="Bản vẽ mới trong tab mới">＋<span class="lb">Mới</span></button>
   <button class="tb" data-a="open" title="Mở bản vẽ .json, hoặc nhập .dae/.obj xuất từ SketchUp">📂<span class="lb">Mở / Nhập</span></button>
@@ -454,7 +468,7 @@ body.rbon #updBtn .lb{display:none}body.rbon #updBtn{width:34px;justify-content:
   <li><b>Tỉ lệ (S):</b> chọn đối tượng → hộp bao hiện các ô vuông: ô <i>góc</i> co giãn đều, ô <i>cạnh</i> co 2 chiều, ô <i>mặt</i> (tròn) co 1 chiều. Kéo ô và bắt vào góc/cạnh của vật khác để khớp kích thước, hoặc gõ: <b>1.5</b> = tỉ lệ, <b>1200</b> = kích thước mới (mm), <b>800,600</b> = theo 2 trục, <b>*2</b> = gấp đôi. Ctrl: co quanh tâm · Shift: co đều · Esc: huỷ. Kiểu <i>Thông minh</i> (mặc định) giữ nguyên độ dày ván, bản nẹp và kích thước ≤ 60 mm, lỗ khoan giữ khoảng cách tới mép.</li>
   <li><b>Linh kiện (nút ▦ Linh kiện):</b> kéo thẻ thả vào tủ. <i>Hệ ngăn kéo</i> tạo hộc kèm ray và đánh dấu lỗ ray trên 2 hông + thành hộc; <i>Ray</i> thả ở độ cao muốn lắp; <i>Bản lề</i> thả vào cánh gần cạnh bắt; <i>Tay nắm</i> thả lên mặt cánh/ngăn kéo; <i>Chân</i> và <i>Chốt đợt</i> tự tìm tấm đáy/hông. Bấm (không kéo) vào thẻ để đặt bằng chuột.</li>
   <li><b>Dấu khoan CNC:</b> vòng xanh = lỗ khoan không xuyên, vòng hồng = lỗ xuyên. Xoá linh kiện thì dấu khoan đi kèm tự mất. Xuất <b>DXF CNC</b> (bảng Linh kiện hoặc Bóc tấm): lớp CAT_NGOAI, CAT_LO, KHOAN_D{Ø}_S{sâu}_{A|B}, KHOAN_D{Ø}_XUYEN, POCKET_S{sâu}_{A|B}; mặt B vẽ theo hướng nhìn từ mặt A.</li>
-  <li><b>Cài đặt liên kết</b> (tab Sản xuất): thư viện các loại liên kết chia theo nhóm, gồm Cam chốt, Chốt gỗ, <b>Mộng xương chó [D4/D5/D6]</b>, Ngàm gỗ, Vít Confirmat, Vít mồi. Mỗi loại có tên, nhóm, giá xuất kho/bán ra, thông số, <b>bảng chia theo độ dài cạnh tiếp giáp</b> (số lượng, cách mép, có lỗ phụ hay không) và <b>lỗ phụ kiểu A/B/C/D</b>. Trên cùng chỉnh “Nhận diện ván theo độ dày”. Mộng xương chó làm mộng thật trên cạnh tấm và lỗ mộng trên mặt tấm kia, góc được khoét lẹm theo dao khi xuất G-code/DXF. Có nhân bản, xuất/nhập JSON, thống kê số bộ và tiền theo bản vẽ, và mục Mồi ray ngăn kéo. <b>Cài đặt CNC</b>: mẫu máy, bảng dao, hồ sơ máy; xếp tấm theo hình dạng thật; chống văng siêu cấp.</li>
+  <li><b>Cài đặt liên kết</b> (tab Sản xuất): thư viện 30 loại liên kết theo nhóm: Cam chốt D12/D15/D25, Chốt cam đợt, Chốt đợt, Chốt gỗ, Liên kết âm (bản lề chữ thập, chốt cài thép, chốt đóng, định vị chốt gỗ, chốt lò xo, chốt U), Mộng xương chó D4/D5/D6, Ngàm gỗ, Mộng đuôi én, Liên kết nhựa rỗng, các loại vít. Mỗi loại gồm: <b>thành phần lỗ khoan</b> (lỗ mặt tấm B, lỗ cạnh tấm A, lỗ mặt tấm A như cam; Ø, sâu, lệch dọc, lệch ngang, mặt ngoài, đảo ở đầu cuối) kèm hình mặt cắt; <b>biên dạng A/B vẽ tự do</b> (bấm thêm điểm, kéo sửa, đối xứng, nhập toạ độ, lấy từ mặt đang chọn trên bản vẽ, mẫu có sẵn); dogbone theo Ø dao; bảng chia theo độ dài cạnh; lỗ phụ kiểu A/B/C/D; ảnh, ghi chú, giá. Có nhân bản, xuất/nhập JSON, thống kê theo bản vẽ, và mục Mồi ray ngăn kéo.</li>
   <li><b>Cài đặt nẹp dán cạnh</b> (Sản xuất › Dán cạnh): thêm bao nhiêu loại chỉ cũng được, mỗi loại có ký hiệu chữ (A, B, C…), tên, dày, rộng, chất liệu, màu hiển thị trên mô hình, <b>ký hiệu trên tem</b> (nét liền, đậm, đứt, chấm, đôi, răng cưa), giá/m và hao hụt; bảng tự tính mét dùng, mét cần mua và tiền. Tem in vẽ đúng hình tấm, cạnh nào dán loại nào có ký hiệu và chữ riêng, kèm chú thích. Có thể lưu bộ chỉ làm mặc định và xuất/nhập JSON.</li>
   <li><b>Rãnh LED:</b> khi xuất DXF CNC, rãnh LED nằm ở layer riêng <code>RANH_LED_R(rộng)_S(sâu)_A/B</code>, kèm layer <code>…_TAM</code> là đường tâm rãnh để chạy 1 đường dao. Trong G-code, rãnh rộng bằng dao được phay 1 đường tâm. <b>💡 Mô phỏng LED</b> (Hiển thị hoặc Sản xuất › Rãnh LED, hay ô “Mô phỏng đèn” khi đang vẽ rãnh) làm rãnh phát sáng để trình bày khách, có 4 màu: trắng 6500K, trung tính 4000K, vàng ấm 3000K, xanh dương. Bật/tắt mô phỏng không ảnh hưởng file CNC.</li>
   <li><b>Tab Sản xuất:</b> <b>Bản lề tự động</b> lắp bản lề cho mọi cánh (hoặc cánh đang chọn), tự tìm hông tủ, cánh đôi lắp 2 bên ngoài, khoét Ø35 và lỗ đế trên hông; <b>Xoá bản lề</b>. <b>Dán cạnh theo loại nẹp</b>: mỗi loại một màu, bấm cạnh để dán (Shift bỏ, Ctrl cả tấm, Alt hút), bảng có tổng mét nẹp từng loại. <b>Xếp tấm & G-code</b>: xếp chi tiết theo vật liệu và độ dày lên tờ ván, xem hiệu suất, xuất G-code từng tờ (.zip có bảng dao), DXF xếp sẵn, danh sách CSV và in tem có sơ đồ nẹp. Luôn chạy thử Z cao trước khi cắt thật.</li>
@@ -729,7 +743,7 @@ root.MMNGeo={offsetPts,bool2d,polyArea,circle2,rect2,panelGeo,boxToPanel,regionT
 
 </script>
 <script>
-window.MMN_VER="4.26";
+window.MMN_VER="4.27";
 /* MMN Vẽ 3D – giao diện & bộ công cụ kiểu SketchUp */
 {
 'use strict';
@@ -3713,113 +3727,168 @@ function openCNC(){let p=$('#cncp');if(!p){p=document.createElement('div');p.id=
  p.querySelector('[data-imp]').onchange=async e=>{const fl=e.target.files[0];if(!fl)return;try{const j=JSON.parse(await fl.text());Object.assign(CNC,j);cncSave();openCNC();toast('Đã nạp hồ sơ máy')}catch(er){toast('File hồ sơ không hợp lệ')}};
  p.querySelector('[data-nest]').onclick=()=>{p.style.display='none';openNest()}}
 
-/* ====== THƯ VIỆN LIÊN KẾT (học isHUM): cam chốt · chốt · mộng xương chó · ngàm · vít · vít mồi ====== */
-const LKKIND={camchot:'Cam + chốt gỗ',cam:'Cam Minifix',chot:'Chốt gỗ',mong:'Mộng xương chó (dogbone)',ngam:'Ngàm gỗ (mộng vuông)',vit:'Vít Confirmat',vitmoi:'Vít mồi'};
-const LKP0={camchot:{camD:15,camS:12.5,camE:34,bolD:8,bolX:8,bolFD:5,bolFS:12,dowD:8,dowE:25,dowF:12,dowO:32},cam:{camD:15,camS:12.5,camE:34,bolD:8,bolX:8,bolFD:5,bolFS:12},chot:{dowD:8,dowE:25,dowF:12},
- mong:{L:50,d:13,h:12.5,cl:.1,D:5,auto:true,w:18,xuyen:false},ngam:{L:50,d:13,h:12.5,cl:.1,D:5,auto:true,w:18,xuyen:false},vit:{vitED:5,vitES:45,vitFD:7},vitmoi:{vmED:3,vmES:30,vmFD:4,vmFS:0}};
-const LKF={camD:['Ø khoét cam'],camS:['Sâu cam'],camE:['Tâm cam cách mép'],bolD:['Ø lỗ bulông cạnh'],bolX:['Bulông sâu thêm'],bolFD:['Ø chân bulông mặt'],bolFS:['Sâu chân bulông'],dowD:['Ø chốt'],dowE:['Sâu lỗ chốt cạnh'],dowF:['Sâu lỗ chốt mặt'],dowO:['Chốt cách tâm cam'],
- L:['Dài mộng'],d:['Sâu lỗ mộng (B)'],h:['Cao mộng (A)'],cl:['Giãn rộng thêm','mm',.05],D:['Ø dao làm dogbone'],w:['Rộng mộng (khi không tự giãn)'],vitED:['Ø lỗ cạnh'],vitES:['Sâu lỗ cạnh'],vitFD:['Ø lỗ mặt (xuyên)'],vmED:['Ø lỗ mồi cạnh'],vmES:['Sâu lỗ mồi cạnh'],vmFD:['Ø lỗ mồi mặt'],vmFS:['Sâu mặt (0 = xuyên)']};
+/* ====== THƯ VIỆN LIÊN KẾT v2: thành phần lỗ khoan + biên dạng A/B vẽ tự do ====== */
+const LKCK={fd:'Lỗ mặt tấm B',ed:'Lỗ cạnh tấm A',cam:'Lỗ mặt tấm A (cam…)'};
 const TBL0=()=>[[45,260,1,0,1],[260,350,2,50,1],[350,450,2,80,1],[450,650,2,100,1],[650,1200,3,100,1],[1200,1800,4,100,1],[1800,2400,5,100,0],[2400,3200,6,100,0]].map(([a,b,n,off,aux])=>({a,b,n,off,aux:!!aux}));
-function lkDefaults(){const T=(id,n,grp,kind,p,o)=>Object.assign({id,n,grp,kind,on:true,kho:0,ban:0,p:Object.assign({},LKP0[kind],p||{}),tbl:TBL0(),aux:{d:3,dep:0,ed:0,gap:40,pat:'C'},auxOn:kind==='mong'||kind==='ngam'},o||{});
- return[T('cc15','Cam Chốt D15','CAM CHỐT','camchot'),T('cam15','Cam D15 không chốt','CAM CHỐT','cam'),T('chot8','Chốt gỗ Ø8','CHỐT GỖ','chot'),
-  T('mxc4','Mộng Xương Chó [D4]','MỘNG - NGÀM','mong',{D:4}),T('mxc5','Mộng Xương Chó [D5]','MỘNG - NGÀM','mong',{D:5}),T('mxc6','Mộng Xương Chó [D6]','MỘNG - NGÀM','mong',{D:6}),T('ng5','Ngàm Gỗ D5','MỘNG - NGÀM','ngam',{D:5}),
-  T('conf','Vít Confirmat 7×50','VÍT','vit'),T('vm','Vít mồi','VÍT','vitmoi')]}
-const LKG={tmin:15,tmax:20,cur:'cc15',ray:false};try{Object.assign(LKG,JSON.parse(localStorage.getItem('mmn.lkg')||'{}'))}catch(e){}
-let LKL=null;try{LKL=JSON.parse(localStorage.getItem('mmn.lklib')||'null')}catch(e){}if(!Array.isArray(LKL)||!LKL.length)LKL=lkDefaults();
+const PR=(x0,y0,x1,y1)=>[[x0,y0],[x1,y0],[x1,y1],[x0,y1]];
+function profTpl(k,side){/* A: x dọc cạnh, y ăn vào tấm B; B: x dọc cạnh, y ngang chiều dày tấm A (chuẩn 18) */
+ if(side==='A')return({rect:PR(-25,0,25,12.5),duoien:[[-20,0],[20,0],[25,12.5],[-25,12.5]],chuT:[[-6,0],[6,0],[6,8],[16,8],[16,12.5],[-16,12.5],[-16,8],[-6,8]],rangluoc:[[-30,0],[30,0],[30,12.5],[12,12.5],[12,4],[-12,4],[-12,12.5],[-30,12.5]],nho:PR(-20,0,20,10)})[k]||PR(-25,0,25,12.5);
+ const r=2.5;return({rect:PR(-25.05,-9,25.05,9),xuongcho:dogGeom(PR(-25.05,-9,25.05,9),r,true,PR(-25.05,-9,25.05,9)),tron:[...Array(24)].map((_,i)=>[7.5*Math.cos(i/24*2*Math.PI),7.5*Math.sin(i/24*2*Math.PI)]),rangluoc:PR(-30,-9,30,9),nho:PR(-20.05,-9,20.05,9)})[k]||PR(-25,-9,25,9)}
+const LC=(k,d,dep,o)=>Object.assign({k,d,dep,dg:0,de:0,dist:0,opp:false,alt:false},o||{});
+function lkT(id,n,grp,o){return Object.assign({id,n,grp,kind:'tp',on:true,kho:0,ban:0,parts:[],A:{on:false,poly:[],op:'union',aOff:0},B:{on:false,poly:[],dep:13,thru:false,opp:false,pos:'giua',auto:true,cl:.1},dogD:0,minEdge:0,tbl:TBL0(),aux:{d:3,dep:0,ed:0,gap:40,pat:'C'},auxOn:false,note:''},o)}
+function lkDefaults(){const L=[];const M_=(id,n,D,tpA,tpB,o)=>lkT(id,n,'MỘNG - NGÀM',Object.assign({A:{on:true,poly:profTpl(tpA,'A'),op:'union',aOff:0},B:{on:true,poly:profTpl(tpB,'B'),dep:13,thru:false,opp:false,pos:'giua',auto:true,cl:.1},dogD:D,auxOn:true},o||{}));
+ L.push(lkT('cc12','Cam Chốt D12','CAM CHỐT',{parts:[LC('cam',12,10.5,{dist:24}),LC('ed',6,30,{}),LC('fd',5,11),LC('ed',8,25,{dg:32,alt:true}),LC('fd',8,11,{dg:32,alt:true})],note:'Minifix 12 – cho ván 12–16 mm'}));
+ L.push(lkT('cc15','Cam Chốt D15','CAM CHỐT',{parts:[LC('cam',15,12.5,{dist:34}),LC('ed',8,42),LC('fd',5,12),LC('ed',8,25,{dg:32,alt:true}),LC('fd',8,12,{dg:32,alt:true})],note:'Minifix 15 – ván 16–19 mm'}));
+ L.push(lkT('cc25','Cam Chốt D25','CAM CHỐT',{parts:[LC('cam',25,13,{dist:9.5}),LC('ed',8,25),LC('fd',5,12)],note:'Cam 25 (Rafix/cam 3 trong 1) – tham khảo'}));
+ L.push(lkT('cam15','Cam D15 không chốt','CAM CHỐT',{parts:[LC('cam',15,12.5,{dist:34}),LC('ed',8,42),LC('fd',5,12)]}));
+ L.push(lkT('cdot','Chốt Cam Đợt','CAM CHỐT',{parts:[LC('cam',15,12.5,{dist:24}),LC('fd',5,12)],note:'Cam giữ đợt cố định'}));
+ L.push(lkT('chotdb','Chốt Đợt Bấm','CHỐT ĐỢT',{parts:[LC('fd',5,10,{de:-13})],note:'Lỗ chốt đợt trên hông, tâm dưới mặt đợt'}));
+ L.push(lkT('chotd5','Chốt Đợt D5','CHỐT ĐỢT',{parts:[LC('fd',5,10,{de:-12})]}));
+ L.push(lkT('chot8','Chốt gỗ Ø8','CHỐT GỖ',{parts:[LC('ed',8,25),LC('fd',8,12)]}));
+ L.push(lkT('chuthap','Bản Lề Chữ Thập','LIÊN KẾT ÂM',{parts:[LC('ed',10,22),LC('fd',10,12)],note:'Phụ kiện âm – kích thước tham khảo'}));
+ L.push(lkT('caithep','Chốt Cài Thép','LIÊN KẾT ÂM',{parts:[LC('ed',8,34),LC('fd',10,12),LC('cam',20,12,{dist:22})],note:'Tham khảo'}));
+ L.push(lkT('chotdong','Chốt Đóng','LIÊN KẾT ÂM',{parts:[LC('ed',8,30),LC('fd',8,12)]}));
+ L.push(lkT('dvchot','Định Vị Chốt Gỗ','LIÊN KẾT ÂM',{parts:[LC('ed',6,20),LC('fd',6,10)]}));
+ L.push(lkT('lxo','Chốt Lò Xo','LIÊN KẾT ÂM',{parts:[LC('ed',10,25),LC('fd',10,10)]}));
+ L.push(lkT('chotu','Chốt U','LIÊN KẾT ÂM',{parts:[LC('cam',8,12,{dist:12}),LC('fd',8,12)]}));
+ L.push(M_('mxc4','Mộng Xương Chó [D4]',4,'rect','xuongcho'),M_('mxc5','Mộng Xương Chó [D5]',5,'rect','xuongcho'),M_('mxc6','Mộng Xương Chó [D6]',6,'rect','xuongcho'));
+ L.push(M_('ng4','Ngàm Gỗ D4',0,'rect','rect'),M_('ng5','Ngàm Gỗ D5',0,'rect','rect'),M_('ng6','Ngàm Gỗ D6',0,'rect','rect'),M_('duoien','Mộng Đuôi Én',0,'duoien','rect',{B:{on:true,poly:[[-20.05,-9],[20.05,-9],[25.05,9],[-25.05,9]],dep:13,thru:false,opp:false,pos:'giua',auto:true,cl:.1}}));
+ for(const [id,n,a,b,th] of[['mnhua','Mộng Nhựa','nho','nho',false],['ngnhua','Ngàm Nhựa','rect','rect',true],['ngnhuan','Ngàm Nhựa Ngắn','nho','nho',true],['ngnhuat','Ngàm Nhựa Thẳng','rangluoc','rangluoc',true]]){const T=M_(id,n,0,a,b);T.grp='LIÊN KẾT NHỰA RỖNG';T.B.thru=th;T.note='Ván nhựa rỗng – mộng xuyên/ngàm';L.push(T)}
+ L.push(lkT('vlg','Vít Lục Giác','VÍT',{parts:[LC('ed',8,40),LC('fd',6.5,0),LC('fd',12,3,{opp:true})],note:'Lỗ côn đầu vít ở mặt ngoài tấm B'}));
+ L.push(lkT('vlgc','Vít Lục Giác Cấy','VÍT',{parts:[LC('ed',10,13),LC('fd',6.5,0),LC('fd',12,3,{opp:true})],note:'Ốc cấy trên cạnh tấm A'}));
+ L.push(lkT('vthuong','Vít Thường','VÍT',{parts:[LC('ed',3,25),LC('fd',4,0)]}));
+ L.push(lkT('conf','Vít Confirmat 7×50','VÍT',{parts:[LC('ed',5,45),LC('fd',7,0)]}));
+ L.push(lkT('vm','Vít mồi','VÍT',{parts:[LC('ed',3,30),LC('fd',4,0)],note:'CNC khoan mồi, thợ bắt vít đúng chỗ'}));
+ return L}
+/* chuyển thư viện bản cũ (kind + p) sang dạng thành phần */
+function lkMigrate(T){if(T.parts)return T;const p=T.p||{},n=lkT(T.id,T.n,T.grp,{kho:T.kho||0,ban:T.ban||0,tbl:T.tbl||TBL0(),aux:T.aux||{d:3,dep:0,ed:0,gap:40,pat:'C'},auxOn:!!T.auxOn});const k=T.kind;
+ if(k==='cam'||k==='camchot'){n.parts.push(LC('cam',+p.camD||15,+p.camS||12.5,{dist:+p.camE||34}),LC('ed',+p.bolD||8,(+p.camE||34)+(+p.bolX||8)),LC('fd',+p.bolFD||5,+p.bolFS||12));if(k==='camchot')n.parts.push(LC('ed',+p.dowD||8,+p.dowE||25,{dg:+p.dowO||32,alt:true}),LC('fd',+p.dowD||8,+p.dowF||12,{dg:+p.dowO||32,alt:true}))}
+ else if(k==='chot')n.parts.push(LC('ed',+p.dowD||8,+p.dowE||25),LC('fd',+p.dowD||8,+p.dowF||12));else if(k==='vit')n.parts.push(LC('ed',+p.vitED||5,+p.vitES||45),LC('fd',+p.vitFD||7,0));else if(k==='vitmoi')n.parts.push(LC('ed',+p.vmED||3,+p.vmES||30),LC('fd',+p.vmFD||4,+p.vmFS||0));
+ else if(k==='mong'||k==='ngam'){const L=+p.L||50,h=+p.h||12.5,cl=+p.cl||.1;n.A={on:true,poly:PR(-L/2,0,L/2,h),op:'union',aOff:0};n.B={on:true,poly:PR(-L/2-cl/2,-9,L/2+cl/2,9),dep:+p.d||13,thru:!!p.xuyen,opp:false,pos:'giua',auto:p.auto!==false,cl};n.dogD=k==='mong'?(+p.D||5):0}return n}
+const LKG={tmin:15,tmax:20,cur:'cc15'};try{Object.assign(LKG,JSON.parse(localStorage.getItem('mmn.lkg')||'{}'))}catch(e){}
+let LKL=null;try{LKL=JSON.parse(localStorage.getItem('mmn.lklib')||'null')}catch(e){}if(!Array.isArray(LKL)||!LKL.length)LKL=lkDefaults();LKL=LKL.map(lkMigrate);
 const lklSave=()=>{try{localStorage.setItem('mmn.lklib',JSON.stringify(LKL));localStorage.setItem('mmn.lkg',JSON.stringify(LKG))}catch(e){}};
 const lkCur=()=>LKL.find(x=>x.id===LKG.cur)||LKL[0];
 function lkRow(T,L){const R=T.tbl.slice().sort((p,q)=>p.a-q.a);let r=R.find(x=>L>=x.a&&L<x.b);if(!r&&R.length&&L>=R[R.length-1].b)r=R[R.length-1];return r||null}
 function lkPos(r,g0,g1){const L=g1-g0,n=Math.max(1,r.n|0);if(!(+r.off>0))return[...Array(n)].map((_,i)=>g0+L*(i+.5)/n);if(n===1)return[(g0+g1)/2];const a=g0+(+r.off),b=g1-(+r.off);if(b<=a)return[(g0+g1)/2];return[...Array(n)].map((_,i)=>a+(b-a)*i/(n-1))}
 function auxSides(pat,i,n){if(n===1)return[-1,1];const first=i===0,last=i===n-1,mid=!first&&!last;const inner=first?[1]:last?[-1]:[],outer=first?[-1]:last?[1]:[];if(pat==='A')return mid?[-1,1]:inner;if(pat==='B')return mid?[]:inner;if(pat==='C')return mid?[]:outer;return[-1,1]}
-/* giữ dán cạnh khi biên dạng thay đổi */
 function ebRemap(oldO,EB,EBK,newO){const on=(p,a,b)=>{const dx=b[0]-a[0],dy=b[1]-a[1],l2=dx*dx+dy*dy||1,t=((p[0]-a[0])*dx+(p[1]-a[1])*dy)/l2;if(t<-1e-3||t>1+1e-3)return false;return Math.hypot(p[0]-a[0]-t*dx,p[1]-a[1]-t*dy)<.05};const nE={},nK={};
  newO.forEach((a,i)=>{const b=newO[(i+1)%newO.length];oldO.forEach((p,j)=>{const q=oldO[(j+1)%oldO.length];if(EB&&EB[j]&&on(a,p,q)&&on(b,p,q)){nE[i]=EB[j];if(EBK&&EBK[j])nK[i]=EBK[j]}})});return{EB:nE,EBK:nK}}
-function pnBool(d,rect,op){const pn=d.pn;if(!pn.lkBak){pn.lkBak=JSON.parse(JSON.stringify(pn.P));pn.lkEB={EB:JSON.parse(JSON.stringify(pn.EB||{})),EBK:JSON.parse(JSON.stringify(pn.EBK||{}))}}
- const old=pn.P[0].o;const R=G.bool2d(pn.P,[{o:rect,h:[]}],op);if(!R||!R.length)return false;R.sort((a,b)=>Math.abs(pArea(b.o))-Math.abs(pArea(a.o)));pn.P=R;void old;return true}
+function pnBool(d,poly,op){const pn=d.pn;if(!pn.lkBak){pn.lkBak=JSON.parse(JSON.stringify(pn.P));pn.lkEB={EB:JSON.parse(JSON.stringify(pn.EB||{})),EBK:JSON.parse(JSON.stringify(pn.EBK||{}))}}
+ const R=G.bool2d(pn.P,[{o:poly,h:[]}],op);if(!R||!R.length)return false;R.sort((a,b)=>Math.abs(pArea(b.o))-Math.abs(pArea(a.o)));pn.P=R;return true}
 {const lc0=lkClear;lkClear=function(L){let n=lc0(L);for(const lf of L){const d=M.defs[lf.ins.def];if(!d||!d.pn)continue;const pn=d.pn;let ch=false;
  if(pn.K&&pn.K.some(k=>k.lk)){pn.K=pn.K.filter(k=>!k.lk);ch=true;n++}if(pn.lkBak){pn.P=pn.lkBak;delete pn.lkBak;if(pn.lkEB){pn.EB=pn.lkEB.EB;pn.EBK=pn.lkEB.EBK;delete pn.lkEB}pn._ebo=pn.P[0].o.map(q=>q.slice());ch=true;n++}if(pn.DOG){delete pn.DOG;ch=true}if(pn.LKJ){delete pn.LKJ;ch=true}if(ch)PN.regen(d)}return n}}
-/* chạy liên kết theo loại */
-function runLK(T){T=T||lkCur();if(!T)return;const L=lkScope().filter(l=>l.pn.t>=LKG.tmin-.01&&l.pn.t<=LKG.tmax+.01);if(!L.length)return toast(`Không có tấm dày ${LKG.tmin}–${LKG.tmax} mm trong vùng (chỉnh “Nhận diện ván theo độ dày”)`);
- const J=findJoints(L);if(!J.length)return toast('Không tìm thấy mối ghép chữ T / L giữa các tấm');snap();lkClear(L);const p=T.p;let nj=0,na=0,sk=0;
- const mk=(lf)=>{const pn=M.defs[lf.ins.def].pn;if(pn&&pn.D&&pn.D.length)pn.D[pn.D.length-1].j=T.id};
- for(const j of J){const V=(gv,ev,fv)=>{const q=new T3V();q.setComponent(j.g,gv);q.setComponent(j.e,ev);q.setComponent(j.f,fv);return q};const into=new T3V();into.setComponent(j.f,j.sgn);
-  const row=lkRow(T,j.g1-j.g0);if(!row||!(row.n>0)){sk++;continue}const isM=T.kind==='mong'||T.kind==='ngam',half=isM?(+p.L||50)/2:0;
-  let P=lkPos(row,j.g0,j.g1).map(g=>Math.max(j.g0+half+2,Math.min(j.g1-half-2,g)));if(isM&&j.g1-j.g0<2*half+4){sk++;continue}
-  const camFaceE=j.ec+j.inside*j.tE/2,cd=+p.camE||34;
-  const cam=gv=>{if(addDrillK(j.E,V(gv,camFaceE,j.cf+j.sgn*cd),+p.camD||15,+p.camS||12.5,'LK cam','cam'))mk(j.E);addEdgeDrill(j.E,V(gv,j.ec,j.endE),into,+p.bolD||8,cd+(+p.bolX||8),'LK bulông','bolt');addDrillK(j.F,V(gv,j.ec,j.cf),+p.bolFD||5,Math.min(+p.bolFS||12,j.F.pn.t-3),'LK bulông','boltF')};
-  const dow=(gv,m)=>{addEdgeDrill(j.E,V(gv,j.ec,j.endE),into,+p.dowD||8,+p.dowE||25,'LK chốt','dowel');if(m)mk(j.E);addDrillK(j.F,V(gv,j.ec,j.cf),+p.dowD||8,Math.min(+p.dowF||12,j.F.pn.t-5),'LK chốt','dowelF')};
-  const vit=gv=>{addEdgeDrill(j.E,V(gv,j.ec,j.endE),into,+p.vitED||5,+p.vitES||45,'LK vít','vit');mk(j.E);addDrillK(j.F,V(gv,j.ec,j.cf),+p.vitFD||7,j.F.pn.t,'LK vít','vitF')};
-  const vm=gv=>{addEdgeDrill(j.E,V(gv,j.ec,j.endE),into,+p.vmED||3,+p.vmES||30,'LK vít mồi','vm');mk(j.E);addDrillK(j.F,V(gv,j.ec,j.cf),+p.vmFD||4,+p.vmFS>0?Math.min(+p.vmFS,j.F.pn.t):j.F.pn.t,'LK vít mồi','vmF')};
-  const mong=gv=>{const Lm=+p.L||50,cl=+p.cl||0,Fd0=PN.uniq(j.F.ins),tF=Fd0.pn.t,d=Math.min(+p.d||13,tF),thru=!!p.xuyen||d>=tF-.01,h=thru?tF:Math.min(+p.h||d-.5,d),W=(p.auto!==false?j.tE:(+p.w||j.tE))+cl,dog=T.kind==='mong';
-   const Fd=Fd0,Fpn=Fd.pn;const cF=[[gv-Lm/2-cl/2,j.ec-W/2],[gv+Lm/2+cl/2,j.ec-W/2],[gv+Lm/2+cl/2,j.ec+W/2],[gv-Lm/2-cl/2,j.ec+W/2]].map(([g,e])=>lfUV(j.F,V(g,e,j.cf)));const rF=cF.map(q=>[q[0],q[1]]);
-   if(thru){if(pnBool(Fd,rF,'diff')){if(dog)Fpn.DOG=(Fpn.DOG||[]).concat(rF);Fpn.LKJ=(Fpn.LKJ||[]).concat([T.id])}}
-   else{const side=cF[0][2]<Fpn.o+Fpn.t/2?'bot':'top';Fpn.K=(Fpn.K||[]).concat([{s:side,d,sh:rF,lk:1,j:T.id,dog:dog?1:0}])}PN.regen(Fd);
-   const Ed=PN.uniq(j.E.ins),Epn=Ed.pn;const fa=j.endE-j.sgn*.5,fb=j.endE+j.sgn*h;const rE=[[gv-Lm/2,fa],[gv+Lm/2,fa],[gv+Lm/2,fb],[gv-Lm/2,fb]].map(([g,f])=>lfUV(j.E,V(g,j.ec,f)).slice(0,2));
-   if(pnBool(Ed,rE,'union')&&dog)Epn.DOG=(Epn.DOG||[]).concat([lfUV(j.E,V(gv-Lm/2,j.ec,j.endE)).slice(0,2),lfUV(j.E,V(gv+Lm/2,j.ec,j.endE)).slice(0,2)]);PN.regen(Ed)};
-  P.forEach((gv,i)=>{if(T.kind==='cam')cam(gv);else if(T.kind==='camchot'){cam(gv);const s=(i===P.length-1&&P.length>1)?-1:1,gd=gv+s*(+p.dowO||32);if(gd>j.g0+20&&gd<j.g1-20)dow(gd,false)}
-   else if(T.kind==='chot')dow(gv,true);else if(T.kind==='vit')vit(gv);else if(T.kind==='vitmoi')vm(gv);else if(isM)mong(gv);nj++;
-   if(T.auxOn&&row.aux)for(const s of auxSides(T.aux.pat,i,P.length)){const ga=gv+s*(half+(+T.aux.gap||40));if(ga<j.g0+8||ga>j.g1-8)continue;const tF=M.defs[j.F.ins.def].pn.t;
-    if(addDrillK(j.F,V(ga,j.ec,j.cf),+T.aux.d||3,+T.aux.dep>0?Math.min(+T.aux.dep,tF):tF,'LK phụ','aux'))na++;if(+T.aux.ed>0)addEdgeDrill(j.E,V(ga,j.ec,j.endE),into,+T.aux.d||3,+T.aux.ed,'LK phụ','auxE')}})}
- LKG.cur=T.id;lklSave();endOp(`${T.n}: ${nj} bộ trên ${J.length} mối ghép${na?' · '+na+' lỗ phụ':''}${sk?' · bỏ qua '+sk+' mối (cạnh quá ngắn / ngoài bảng)':''}`)}
 const T3V=T.Vector3;
-/* thống kê bộ liên kết trong bản vẽ */
+function runLK(T){T=T||lkCur();if(!T)return;{const L0=lkScope();if(L0.some(l=>l.pn.lkBak||l.pn.LKJ||(l.pn.K||[]).some(k=>k.lk))){snap();lkClear(L0);try{boxMemo.clear()}catch(e){}}}const L=lkScope().filter(l=>l.pn.t>=LKG.tmin-.01&&l.pn.t<=LKG.tmax+.01);if(!L.length)return toast(`Không có tấm dày ${LKG.tmin}–${LKG.tmax} mm trong vùng (chỉnh “Nhận diện ván theo độ dày”)`);
+ const J=findJoints(L);if(!J.length)return toast('Không tìm thấy mối ghép chữ T / L giữa các tấm');snap();lkClear(L);let nj=0,na=0,sk=0;const tag='LK '+T.n;
+ for(const j of J){const V=(gv,ev,fv)=>{const q=new T3V();q.setComponent(j.g,gv);q.setComponent(j.e,ev);q.setComponent(j.f,fv);return q};const into=new T3V();into.setComponent(j.f,j.sgn);
+  const Lg=j.g1-j.g0;if(+T.minEdge>0&&Lg<+T.minEdge){sk++;continue}const row=lkRow(T,Lg);if(!row||!(row.n>0)){sk++;continue}
+  const bbx=p=>{if(!p||!p.length)return 0;const xs=p.map(q=>q[0]);return(Math.max(...xs)-Math.min(...xs))/2};const half=Math.max(T.A&&T.A.on?bbx(T.A.poly):0,T.B&&T.B.on?bbx(T.B.poly):0);
+  if(half&&Lg<2*half+4){sk++;continue}const P=lkPos(row,j.g0,j.g1).map(g=>Math.max(j.g0+half+2,Math.min(j.g1-half-2,g)));
+  const tF=()=>M.defs[j.F.ins.def].pn.t;const sgnE=v=>j.e===2?v:j.inside*v;
+  P.forEach((gv,i)=>{let marked=false;const mk=lf=>{if(marked)return;const pn=M.defs[lf.ins.def].pn;if(pn&&pn.D&&pn.D.length){pn.D[pn.D.length-1].j=T.id;marked=true}};
+   for(const c of T.parts||[]){const g=gv+(c.alt&&i===P.length-1&&P.length>1?-1:1)*(+c.dg||0);if(g<j.g0+3||g>j.g1-3)continue;const ev=j.ec+sgnE(+c.de||0);
+    if(c.k==='ed'){if(addEdgeDrill(j.E,V(g,ev,j.endE),into,+c.d||8,+c.dep||25,tag,'ed'))mk(j.E)}
+    else if(c.k==='fd'){const t=tF(),dep=+c.dep>0?Math.min(+c.dep,t):t,face=c.opp?j.cf-j.sgn*t:j.cf;if(addDrillK(j.F,V(g,ev,face),+c.d||5,dep,tag,'fd'))mk(j.F)}
+    else if(c.k==='cam'){const face=j.ec+j.inside*(j.tE/2)*(c.opp?-1:1);if(addDrillK(j.E,V(g,face,j.cf+j.sgn*(+c.dist||34)),+c.d||15,+c.dep||12.5,tag,'cam'))mk(j.E)}}
+   /* biên dạng B trên mặt tấm B */
+   if(T.B&&T.B.on&&T.B.poly.length>2){const B=T.B,Fd=PN.uniq(j.F.ins),Fpn=Fd.pn,t=Fpn.t,ys=B.poly.map(q=>q[1]),y0=Math.min(...ys),y1=Math.max(...ys),hw=(y1-y0)||1;
+    const sc=B.auto!==false?(j.tE+(+B.cl||0))/18:1,yc=(y0+y1)/2,off=B.pos==='trong'?j.inside*(j.tE/2-hw*sc/2):B.pos==='ngoai'?-j.inside*(j.tE/2-hw*sc/2):0;
+    const face=B.opp?j.cf-j.sgn*t:j.cf;const pts=B.poly.map(([x,y])=>lfUV(j.F,V(gv+x,j.ec+off+(y-yc)*sc,face)));const r2=pts.map(q=>[q[0],q[1]]);const thru=!!B.thru||(+B.dep||13)>=t-.01;
+    if(thru){if(pnBool(Fd,r2,'diff')){if(+T.dogD>0)Fpn.DOG=(Fpn.DOG||[]).concat(r2);Fpn.LKJ=(Fpn.LKJ||[]).concat([T.id]);marked=true}}
+    else{const side=pts[0][2]<Fpn.o+Fpn.t/2?'bot':'top';Fpn.K=(Fpn.K||[]).concat([{s:side,d:Math.min(+B.dep||13,t),sh:r2,lk:1,j:marked?undefined:T.id,dog:+T.dogD>0?1:0}]);marked=true}PN.regen(Fd)}
+   /* biên dạng A trên cạnh tấm A: y>0 ăn sang tấm B */
+   if(T.A&&T.A.on&&T.A.poly.length>2){const A=T.A,Ed=PN.uniq(j.E.ins),Epn=Ed.pn,t=(M.defs[j.F.ins.def].pn||{}).t||18,thru=T.B&&T.B.on&&(!!T.B.thru||(+T.B.dep||13)>=t-.01);
+    const ys=A.poly.map(q=>q[1]),ymax=Math.max(...ys),k=thru&&ymax>0?t/ymax:1;
+    const r2=A.poly.map(([x,y])=>lfUV(j.E,V(gv+x,j.ec,j.endE-j.sgn*((y>0?y*k:y)+(+A.aOff||0)-(Math.abs(y)<1e-6&&A.op!=='diff'?.5:0)))).slice(0,2));
+    if(pnBool(Ed,r2,A.op==='diff'?'diff':'union')&&+T.dogD>0)Epn.DOG=(Epn.DOG||[]).concat(A.poly.filter(q=>Math.abs(q[1])<.6).map(([x])=>lfUV(j.E,V(gv+x,j.ec,j.endE)).slice(0,2)));if(!marked){Epn.LKJ=(Epn.LKJ||[]).concat([T.id]);marked=true}PN.regen(Ed)}
+   nj++;
+   if(T.auxOn&&row.aux)for(const s of auxSides(T.aux.pat,i,P.length)){const ga=gv+s*(half+(+T.aux.gap||40));if(ga<j.g0+8||ga>j.g1-8)continue;const t=tF();
+    if(addDrillK(j.F,V(ga,j.ec,j.cf),+T.aux.d||3,+T.aux.dep>0?Math.min(+T.aux.dep,t):t,'LK phụ','aux'))na++;if(+T.aux.ed>0)addEdgeDrill(j.E,V(ga,j.ec,j.endE),into,+T.aux.d||3,+T.aux.ed,'LK phụ','auxE')}})}
+ LKG.cur=T.id;lklSave();endOp(`${T.n}: ${nj} bộ trên ${J.length} mối ghép${na?' · '+na+' lỗ phụ':''}${sk?' · bỏ qua '+sk+' mối (cạnh quá ngắn / ngoài bảng)':''}`)}
 function lkStats(){const c={};const w=g=>{for(const ins of g.i){if(ins.h)continue;const d=M.defs[ins.def];if(!d||d.hw)continue;const pn=d.pn;if(pn){for(const D of pn.D||[])if(D.j)c[D.j]=(c[D.j]||0)+1;for(const K of pn.K||[])if(K.j)c[K.j]=(c[K.j]||0)+1;for(const k of pn.LKJ||[])c[k]=(c[k]||0)+1}w(d.g)}};w(M.root);return c}
-/* hình minh hoạ biên dạng */
-function lkSVG(T){const p=T.p;if(T.kind==='mong'||T.kind==='ngam'){const L=+p.L||50,W=18+(+p.cl||0),r=T.kind==='mong'?(+p.D||5)/2:0,h=+p.h||12.5,s=2.6;
-  const B=(()=>{const x0=-L/2,x1=L/2,y0=-W/2,y1=W/2;if(!r)return`M${x0},${y0}H${x1}V${y1}H${x0}Z`;const k=r*Math.SQRT2;return`M${x0+k},${y0}H${x1-k}A${r},${r} 0 1 0 ${x1},${y0+k}V${y1-k}A${r},${r} 0 1 0 ${x1-k},${y1}H${x0+k}A${r},${r} 0 1 0 ${x0},${y1-k}V${y0+k}A${r},${r} 0 1 0 ${x0+k},${y0}Z`})();
-  return`<div class="lkpv"><figure><svg viewBox="-60 -40 120 80"><line x1="-58" y1="0" x2="58" y2="0" class="ax"/><line x1="0" y1="38" x2="0" y2="-38" class="ay"/><path d="M-50,10H-${L/2}V${10-h}H${L/2}V10H50V30H-50Z" transform="scale(${s/2.6})" class="pa"/></svg><figcaption>A – mộng trên cạnh tấm (dài ${L}, cao ${h})</figcaption></figure>
-  <figure><svg viewBox="-60 -40 120 80"><line x1="-58" y1="0" x2="58" y2="0" class="ax"/><line x1="0" y1="38" x2="0" y2="-38" class="ay"/><path d="${B}" class="pb"/></svg><figcaption>B – lỗ mộng trên mặt tấm (${L+(+p.cl||0)} × dày tấm+${p.cl}${r?`, dogbone R${r}`:''}${p.xuyen?', xuyên':', sâu '+p.d})</figcaption></figure></div>`}
- return''}
 function auxDots(pat){const n=3,seq=[];for(let i=0;i<n;i++){const S=auxSides(pat,i,n);if(S.includes(-1))seq.push('o');seq.push('J');if(S.includes(1))seq.push('o');seq.push(' ')}return'<span class="lkd">'+seq.map(c=>c==='J'?'<i class="j"></i>':c==='o'?'<i class="a"></i>':'<b></b>').join('')+'</span>'}
-/* ---- giao diện thư viện liên kết ---- */
+/* mặt cắt minh hoạ mối ghép (ngang chiều dày): tấm A đứng, tấm B nằm */
+function lkSection(T){const tE=18,tF=18,W=150,H=110,ox=40,oy=70;let s=`<svg viewBox="0 0 ${W} ${H}" class="lksec"><rect x="${ox-tE/2}" y="${oy-62}" width="${tE}" height="62" class="pa"/><rect x="${ox-30}" y="${oy}" width="${W-ox+20}" height="${tF}" class="pb"/>`;
+ for(const c of T.parts||[]){const e=+c.de||0,cx=ox+e;if(c.k==='ed'){const d=+c.d||8,L=+c.dep||25;s+=`<rect x="${cx-d/2}" y="${oy-L}" width="${d}" height="${L}" class="hl"/>`}
+  else if(c.k==='fd'){const d=+c.d||5,L=+c.dep>0?Math.min(+c.dep,tF):tF;s+=c.opp?`<rect x="${cx-d/2}" y="${oy+tF-L}" width="${d}" height="${L}" class="hl"/>`:`<rect x="${cx-d/2}" y="${oy}" width="${d}" height="${L}" class="hl"/>`}
+  else if(c.k==='cam'){const d=+c.d||15,L=+c.dep||12.5,y=oy-(+c.dist||34);const x=c.opp?ox-tE/2:ox+tE/2-L;s+=`<rect x="${x}" y="${y-d/2}" width="${L}" height="${d}" class="hc"/>`}}
+ if(T.A&&T.A.on&&T.A.poly.length){const ys=T.A.poly.map(q=>q[1]),h=Math.max(...ys);s+=`<rect x="${ox-tE/2}" y="${oy}" width="${tE}" height="${Math.max(0,h)}" class="pa" opacity=".85"/>`}
+ if(T.B&&T.B.on&&T.B.poly.length){const d=T.B.thru?tF:Math.min(+T.B.dep||13,tF);s+=`<rect x="${ox-tE/2-.05}" y="${oy}" width="${tE+.1}" height="${d}" fill="none" stroke="#1971c2" stroke-dasharray="1.5 1" stroke-width=".5"/>`}
+ return s+`<text x="${ox-tE/2-2}" y="${oy-50}" text-anchor="end" class="tx">A</text><text x="${W-6}" y="${oy+tF+9}" text-anchor="end" class="tx">B</text></svg>`}
+/* ---- trình vẽ biên dạng tự do ---- */
+function profEditor(host,P,side,onChange){const st={step:.5,drag:-1};const VW=side==='A'?[-45,-10,90,40]:[-45,-25,90,50];
+ const draw=()=>{const poly=P.poly;const g=[];for(let x=Math.ceil(VW[0]/5)*5;x<=VW[0]+VW[2];x+=5)g.push(`<line x1="${x}" y1="${-VW[1]-VW[3]}" x2="${x}" y2="${-VW[1]}" class="gr${x%25?'':' g2'}"/>`);for(let y=Math.ceil(VW[1]/5)*5;y<=VW[1]+VW[3];y+=5)g.push(`<line x1="${VW[0]}" y1="${-y}" x2="${VW[0]+VW[2]}" y2="${-y}" class="gr${y%25?'':' g2'}"/>`);
+  const bb=poly.length?pBB(poly):null;const ref=side==='A'?`<rect x="${VW[0]}" y="0" width="${VW[2]}" height="${-VW[1]}" class="ref"/><text x="${VW[0]+2}" y="${-VW[1]-2}" class="tx">tấm A</text><text x="${VW[0]+2}" y="-${VW[3]+VW[1]-5}" class="tx">ăn sang tấm B ↑</text>`:`<rect x="${VW[0]}" y="-9" width="${VW[2]}" height="18" class="ref"/><text x="${VW[0]+2}" y="-10" class="tx">dày tấm A (18)</text>`;
+  host.querySelector('.pe-c').innerHTML=`<svg viewBox="${VW[0]} ${-VW[1]-VW[3]} ${VW[2]} ${VW[3]}" class="pesv">${g.join('')}${ref}<line x1="${VW[0]}" y1="0" x2="${VW[0]+VW[2]}" y2="0" class="axx"/><line x1="0" y1="${-VW[1]-VW[3]}" x2="0" y2="${-VW[1]}" class="axy"/>
+   ${poly.length>1?`<path d="M${poly.map(q=>q[0]+','+(-q[1])).join('L')}${poly.length>2?'Z':''}" class="pp"/>`:''}${poly.map((q,i)=>{const n=poly[(i+1)%poly.length];return poly.length>2?`<circle cx="${(q[0]+n[0])/2}" cy="${-(q[1]+n[1])/2}" r=".8" class="mid" data-m="${i}"/>`:''}).join('')}${poly.map((q,i)=>`<circle cx="${q[0]}" cy="${-q[1]}" r="${poly.length>24?.55:1.1}" class="vx" data-v="${i}"><title>${f1(q[0])}, ${f1(q[1])} – kéo để di chuyển, bấm đúp để xoá</title></circle>`).join('')}</svg>`;
+  host.querySelector('.pe-i').textContent=bb?`${poly.length} điểm · rộng ${f1(bb[2]-bb[0])} × cao ${f1(bb[3]-bb[1])} mm`:'Chưa có điểm – bấm vào lưới để vẽ, hoặc chọn mẫu';
+  const sv=host.querySelector('.pesv');const pt=e=>{const m=sv.getScreenCTM();if(!m)return[0,0];const p=sv.createSVGPoint();p.x=e.clientX;p.y=e.clientY;const q=p.matrixTransform(m.inverse());const s=st.step;return[Math.round(q.x/s)*s,Math.round(-q.y/s)*s]};
+  sv.onpointerdown=e=>{e.stopPropagation();const v=e.target.dataset.v,m=e.target.dataset.m;if(v!=null){st.drag=+v}else if(m!=null){P.poly.splice(+m+1,0,pt(e));st.drag=+m+1}else{P.poly.push(pt(e));st.drag=P.poly.length-1}try{sv.setPointerCapture(e.pointerId)}catch(er){}draw()};
+  sv.onpointermove=e=>{if(st.drag<0)return;P.poly[st.drag]=pt(e);const c=sv.querySelector(`[data-v="${st.drag}"]`);if(c){c.setAttribute('cx',P.poly[st.drag][0]);c.setAttribute('cy',-P.poly[st.drag][1])}const pa=sv.querySelector('.pp');if(pa)pa.setAttribute('d','M'+P.poly.map(q=>q[0]+','+(-q[1])).join('L')+(P.poly.length>2?'Z':''))};
+  sv.onpointerup=()=>{if(st.drag>=0){st.drag=-1;onChange();draw()}};sv.ondblclick=e=>{const v=e.target.dataset.v;if(v!=null){P.poly.splice(+v,1);onChange();draw()}}};
+ host.innerHTML=`<div class="pe-t"><select class="pe-tp" aria-label="Mẫu"><option value="">Mẫu…</option>${(side==='A'?[['rect','Mộng chữ nhật'],['duoien','Đuôi én'],['chuT','Chữ T'],['rangluoc','Răng lược (2 mộng)'],['nho','Mộng nhỏ']]:[['rect','Lỗ chữ nhật'],['xuongcho','Xương chó (lẹm góc)'],['tron','Lỗ tròn Ø15'],['rangluoc','Lỗ dài'],['nho','Lỗ nhỏ']]).map(([k,v])=>`<option value="${k}">${v}</option>`).join('')}</select>
+  <button class="btn pe-sym" title="Lấy nửa phải đối xứng sang trái">⇋ Đối xứng</button><button class="btn pe-sel" title="Lấy hình từ mặt đang chọn trên bản vẽ">👆 Lấy từ mặt chọn</button><button class="btn pe-xy">✎ Toạ độ</button><button class="btn pe-clr">Xoá</button><select class="pe-st" aria-label="Bước lưới"><option value="1">Lưới 1</option><option value=".5" selected>Lưới 0.5</option><option value=".1">Lưới 0.1</option></select></div><div class="pe-c"></div><div class="pe-i mute"></div>`;
+ host.querySelector('.pe-tp').onchange=e=>{if(!e.target.value)return;P.poly=profTpl(e.target.value,side).map(q=>q.slice());onChange();draw()};
+ host.querySelector('.pe-st').onchange=e=>{st.step=+e.target.value};host.querySelector('.pe-clr').onclick=()=>{P.poly=[];onChange();draw()};
+ host.querySelector('.pe-sym').onclick=()=>{if(P.poly.filter(q=>q[0]>=-1e-6).length<2)return toast('Vẽ nửa bên phải trục dọc trước');const right=P.poly.filter(q=>q[0]>=-1e-6),left=right.slice().reverse().filter(q=>q[0]>1e-6).map(q=>[-q[0],q[1]]);P.poly=right.concat(left);onChange();draw()};
+ host.querySelector('.pe-xy').onclick=async()=>{const v=await UIAPI.inputbox(['Toạ độ x,y (mm) – mỗi điểm cách nhau dấu ;'],[P.poly.map(q=>f1(q[0])+','+f1(q[1])).join('; ')],'Nhập toạ độ biên dạng '+side);if(!v)return;const pts=String(v[0]).split(';').map(t=>t.split(',').map(Number)).filter(q=>q.length===2&&q.every(Number.isFinite));P.poly=pts;onChange();draw()};
+ host.querySelector('.pe-sel').onclick=()=>{const W=walk();const fid=[...sel.f][0];const f=fid!=null&&W.g.f[fid];if(!f){toast('Chọn 1 mặt (đã vẽ hình mộng) trên bản vẽ trước');return}const pts3=f.L[0].map(i=>W.g.v[i]);const nrm=[0,1,2].map(a=>{let s=0;for(let i=0;i<pts3.length;i++){const p=pts3[i],q=pts3[(i+1)%pts3.length],b=(a+1)%3,c=(a+2)%3;s+=(p[b]-q[b])*(p[c]+q[c])}return Math.abs(s)});const ax=nrm.indexOf(Math.max(...nrm)),[u,v]=[0,1,2].filter(x=>x!==ax);
+  let p2=pts3.map(q=>[q[u],q[v]]);const bb=pBB(p2),cx=(bb[0]+bb[2])/2,cy=side==='A'?bb[1]:(bb[1]+bb[3])/2;p2=p2.map(q=>[Math.round((q[0]-cx)*100)/100,Math.round((q[1]-cy)*100)/100]);if(pArea(p2)<0)p2.reverse();P.poly=p2;onChange();draw();toast('Đã lấy biên dạng '+p2.length+' điểm')};
+ draw()}
+/* ---- giao diện thư viện ---- */
 let LKSEL=null;
 function openLKS(){let p=$('#lksp');if(!p){p=document.createElement('div');p.id='lksp';p.className='nest lksp';p.setAttribute('role','dialog');p.setAttribute('aria-label','Cài đặt liên kết');document.body.appendChild(p)}p.style.display='flex';
- if(LKSEL!=='ray'&&!LKL.find(x=>x.id===LKSEL))LKSEL=lkCur().id;const st=lkStats();const T=LKL.find(x=>x.id===LKSEL);
- const grps=[...new Set(LKL.map(x=>x.grp||'Chưa phân nhóm'))];
- const list=grps.map(g=>`<div class="lkgr"><div class="lkgh">${esc(g)} <span>[${LKL.filter(x=>(x.grp||'Chưa phân nhóm')===g).length}]</span></div>${LKL.filter(x=>(x.grp||'Chưa phân nhóm')===g).map(x=>`<button class="lki ${x.id===LKSEL?'on':''}" data-id="${esc(x.id)}"><span class="kd">${esc({camchot:'CC',cam:'CA',chot:'CH',mong:'MX',ngam:'NG',vit:'VI',vitmoi:'VM'}[x.kind]||'?')}</span>${esc(x.n)}${st[x.id]?`<em>${st[x.id]}</em>`:''}${x.id===LKG.cur?'<b title="Kiểu đang dùng">★</b>':''}</button>`).join('')}</div>`).join('')+`<div class="lkgr"><div class="lkgh">NGĂN KÉO</div><button class="lki ${LKSEL==='ray'?'on':''}" data-id="ray"><span class="kd">RA</span>Mồi ray ngăn kéo</button></div>`;
- const tot=LKL.reduce((s,x)=>{const n=st[x.id]||0;return{n:s.n+n,kho:s.kho+n*(+x.kho||0),ban:s.ban+n*(+x.ban||0)}},{n:0,kho:0,ban:0});
- let ed='';
+ if(LKSEL!=='ray'&&!LKL.find(x=>x.id===LKSEL))LKSEL=lkCur().id;const st=lkStats();const T=LKL.find(x=>x.id===LKSEL);const grps=[...new Set(LKL.map(x=>x.grp||'Chưa phân nhóm'))];
+ const badge=x=>x.A&&x.A.on?(x.dogD>0?'MX':'MG'):x.B&&x.B.on?'NG':(x.parts||[]).some(c=>c.k==='cam')?'CA':(x.parts||[]).length===1?'1L':'LK';
+ const list=grps.map(g=>`<div class="lkgr"><div class="lkgh">${esc(g)} <span>[${LKL.filter(x=>(x.grp||'Chưa phân nhóm')===g).length}]</span></div>${LKL.filter(x=>(x.grp||'Chưa phân nhóm')===g).map(x=>`<button class="lki ${x.id===LKSEL?'on':''}" data-id="${esc(x.id)}"><span class="kd">${badge(x)}</span>${x.img?`<img src="${esc(x.img)}" alt="">`:''}${esc(x.n)}${st[x.id]?`<em>${st[x.id]}</em>`:''}${x.id===LKG.cur?'<b title="Kiểu đang dùng">★</b>':''}</button>`).join('')}</div>`).join('')+`<div class="lkgr"><div class="lkgh">NGĂN KÉO</div><button class="lki ${LKSEL==='ray'?'on':''}" data-id="ray"><span class="kd">RA</span>Mồi ray ngăn kéo</button></div>`;
+ const tot=LKL.reduce((s,x)=>{const n=st[x.id]||0;return{n:s.n+n,kho:s.kho+n*(+x.kho||0),ban:s.ban+n*(+x.ban||0)}},{n:0,kho:0,ban:0});let ed='';
  if(LKSEL==='ray'){const f=(k,n,u,s)=>`<label class="nf"><span>${n}</span><input type="number" data-l="${k}" value="${LKS[k]}" ${s?`step="${s}"`:''}><em>${u||'mm'}</em></label>`;
-  ed=`<div class="lke"><h3>═ Mồi ray ngăn kéo</h3><p class="mute">Tự tìm ray trong ngăn kéo (tạo bằng công cụ Ngăn kéo) và khoan mồi / khắc đường mồi lên hông tủ và thành hộc đúng tâm ray.</p>
-  <div class="lkc"><label class="nf"><span>Kiểu mồi</span><select data-l="rayM"><option value="lo" ${LKS.rayM==='lo'?'selected':''}>Theo lỗ</option><option value="line" ${LKS.rayM==='line'?'selected':''}>Đường thẳng</option></select><em></em></label>
-  <div class="${LKS.rayM==='lo'?'':'dim'}">${f('rayD','Ø lỗ mồi')}${f('raySd','Sâu lỗ')}<label class="nf wide"><span>Vị trí lỗ từ đầu ray</span><input data-l="rayPos" value="${esc(LKS.rayPos)}"><em></em></label></div>
-  <div class="${LKS.rayM==='line'?'':'dim'}">${f('rayW','Rộng đường')}${f('rayLd','Sâu đường','mm',.1)}${f('rayS','Chừa 2 đầu')}</div><label class="nc"><input type="checkbox" data-l="rayH" ${LKS.rayH?'checked':''}> Mồi cả thành hộc</label>
-  <div class="lkb"><button class="btn pri" data-ray>═ Mồi ray</button><button class="btn" data-raydel>Xoá mồi ray</button></div></div></div>`}
- else if(T){const fld=(k)=>{const m=LKF[k]||[k];return`<label class="nf"><span>${m[0]}</span><input type="number" data-p="${k}" value="${T.p[k]}" step="${m[2]||.5}"><em>${m[1]||'mm'}</em></label>`};const isM=T.kind==='mong'||T.kind==='ngam';
-  const rows=T.tbl.map((r,i)=>`<tr data-ri="${i}"><td>${i+1}</td><td><input type="number" data-r="a" value="${r.a}" ${i>0?'readonly class="ro"':''}></td><td><input type="number" data-r="b" value="${r.b}"></td><td><input type="number" data-r="n" value="${r.n}"></td><td><input type="number" data-r="off" value="${r.off}"></td><td><input type="checkbox" data-r="aux" ${r.aux?'checked':''} aria-label="Lỗ phụ"></td><td><button class="sx" data-radd title="Chèn dòng" aria-label="Chèn dòng">⊕</button><button class="sx" data-rdel title="Xoá dòng" aria-label="Xoá dòng">✕</button></td></tr>`).join('');
-  ed=`<div class="lke"><div class="lkhd"><label class="nf wide"><span>Tên</span><input data-k="n" value="${esc(T.n)}"><em></em></label><label class="nf wide"><span>Nhóm</span><input data-k="grp" value="${esc(T.grp||'')}" list="lkgl"><em></em></label><datalist id="lkgl">${grps.map(g=>`<option value="${esc(g)}">`).join('')}</datalist>
-   <label class="nf wide"><span>Loại</span><select data-k="kind">${Object.entries(LKKIND).map(([k,v])=>`<option value="${k}" ${T.kind===k?'selected':''}>${esc(v)}</option>`).join('')}</select><em></em></label>
-   <div class="lkpr"><span>🏷 Giá (đơn vị: bộ)</span><label>Xuất kho <input type="number" data-k="kho" value="${T.kho||0}"></label><label>Bán ra <input type="number" data-k="ban" value="${T.ban||0}"></label><span class="mute">Đang dùng: <b>${st[T.id]||0}</b> bộ</span></div></div>
-  <div class="lkc"><h4>${isM?'Biên dạng mộng':'Thông số'}</h4>${lkSVG(T)}<div class="lkfg">${Object.keys(LKP0[T.kind]).filter(k=>!['auto','xuyen'].includes(k)).map(fld).join('')}</div>${isM?`<label class="nc"><input type="checkbox" data-p="auto" ${T.p.auto!==false?'checked':''}> Tự động giãn theo chiều dày tấm</label><label class="nc"><input type="checkbox" data-p="xuyen" ${T.p.xuyen?'checked':''}> Lỗ mộng xuyên tấm (mộng ló mặt)</label>`:''}
-   <p class="mute">${isM?(T.kind==='mong'?'Mộng xương chó: tấm cạnh (A) mọc mộng ăn vào lỗ mộng trên mặt tấm kia (B); góc lỗ mộng và chân mộng được khoét lẹm (dogbone) theo dao để mộng vuông lắp khít. Xuất G-code / DXF tự có dogbone.':'Ngàm gỗ: mộng vuông, không khoét lẹm góc.'):'Kích thước lỗ khoan cho kiểu liên kết này.'}</p></div>
-  <div class="lkc"><h4>Bảng đối xứng – chia theo độ dài cạnh tiếp giáp</h4><table class="tt lkt"><thead><tr><th>#</th><th>Từ (mm)</th><th>Đến</th><th>Số lượng</th><th>Cách mép (0 = căn giữa)</th><th>Lỗ phụ</th><th></th></tr></thead><tbody>${rows}</tbody></table><button class="btn" data-radd2 style="margin-top:6px">＋ Thêm dòng</button><p class="mute">Độ dài “từ” của dòng dưới tự khoá bằng “đến” của dòng trên.</p></div>
+  ed=`<div class="lke"><h3>═ Mồi ray ngăn kéo</h3><p class="mute">Tự tìm ray trong ngăn kéo và khoan mồi / khắc đường mồi lên hông tủ và thành hộc đúng tâm ray.</p><div class="lkc"><label class="nf"><span>Kiểu mồi</span><select data-l="rayM"><option value="lo" ${LKS.rayM==='lo'?'selected':''}>Theo lỗ</option><option value="line" ${LKS.rayM==='line'?'selected':''}>Đường thẳng</option></select><em></em></label>
+  <div class="${LKS.rayM==='lo'?'':'dim'}">${f('rayD','Ø lỗ mồi')}${f('raySd','Sâu lỗ')}<label class="nf wide"><span>Vị trí lỗ từ đầu ray</span><input data-l="rayPos" value="${esc(LKS.rayPos)}"><em></em></label></div><div class="${LKS.rayM==='line'?'':'dim'}">${f('rayW','Rộng đường')}${f('rayLd','Sâu đường','mm',.1)}${f('rayS','Chừa 2 đầu')}</div><label class="nc"><input type="checkbox" data-l="rayH" ${LKS.rayH?'checked':''}> Mồi cả thành hộc</label><div class="lkb"><button class="btn pri" data-ray>═ Mồi ray</button><button class="btn" data-raydel>Xoá mồi ray</button></div></div></div>`}
+ else if(T){const parts=(T.parts||[]).map((c,i)=>`<tr data-ci="${i}"><td><select data-c="k">${Object.entries(LKCK).map(([k,v])=>`<option value="${k}" ${c.k===k?'selected':''}>${v}</option>`).join('')}</select></td><td><input type="number" step=".5" data-c="d" value="${c.d}"></td><td><input type="number" step=".5" data-c="dep" value="${c.dep}"></td><td><input type="number" data-c="dg" value="${c.dg||0}"></td><td><input type="number" data-c="de" value="${c.de||0}"></td><td><input type="number" data-c="dist" value="${c.dist||0}" ${c.k==='cam'?'':'disabled'}></td><td><input type="checkbox" data-c="opp" ${c.opp?'checked':''} title="${c.k==='fd'?'Khoan từ mặt ngoài tấm B':'Mặt ngoài tấm A'}"></td><td><input type="checkbox" data-c="alt" ${c.alt?'checked':''} title="Đảo phía ở liên kết cuối cạnh"></td><td><button class="sx" data-cdel aria-label="Xoá">✕</button></td></tr>`).join('');
+  const rows=T.tbl.map((r,i)=>`<tr data-ri="${i}"><td>${i+1}</td><td><input type="number" data-r="a" value="${r.a}" ${i>0?'readonly class="ro"':''}></td><td><input type="number" data-r="b" value="${r.b}"></td><td><input type="number" data-r="n" value="${r.n}"></td><td><input type="number" data-r="off" value="${r.off}"></td><td><input type="checkbox" data-r="aux" ${r.aux?'checked':''} aria-label="Lỗ phụ"></td><td><button class="sx" data-radd aria-label="Chèn dòng">⊕</button><button class="sx" data-rdel aria-label="Xoá dòng">✕</button></td></tr>`).join('');
+  ed=`<div class="lke"><div class="lkhd"><div class="lkimg" title="Ảnh minh hoạ – bấm để chọn">${T.img?`<img src="${esc(T.img)}" alt="">`:'Chọn ảnh…'}<input type="file" accept="image/*" data-img hidden></div><div class="lkhf"><label class="nf wide"><span>Tên</span><input data-k="n" value="${esc(T.n)}"><em></em></label><label class="nf wide"><span>Nhóm</span><input data-k="grp" value="${esc(T.grp||'')}" list="lkgl"><em></em></label><datalist id="lkgl">${grps.map(g=>`<option value="${esc(g)}">`).join('')}</datalist>
+   <label class="nf wide"><span>Ghi chú</span><input data-k="note" value="${esc(T.note||'')}"><em></em></label><div class="lkpr"><span>🏷 Giá (đơn vị: bộ)</span><label>Xuất kho <input type="number" data-k="kho" value="${T.kho||0}"></label><label>Bán ra <input type="number" data-k="ban" value="${T.ban||0}"></label><span class="mute">Đang dùng: <b>${st[T.id]||0}</b> bộ</span></div></div></div>
+  <div class="lkc"><h4>Thành phần lỗ khoan</h4><div class="lkpc">${lkSection(T)}<div style="flex:1;min-width:0"><table class="tt lkt"><thead><tr><th>Loại</th><th>Ø</th><th>Sâu (0=xuyên)</th><th>Lệch dọc cạnh</th><th>Lệch ngang</th><th>Tâm cách mặt B</th><th>Mặt ngoài</th><th>Đảo cuối</th><th></th></tr></thead><tbody>${parts}</tbody></table><button class="btn" data-cadd style="margin-top:6px">＋ Thêm lỗ</button>
+   <p class="mute">Tấm A = tấm đâm cạnh vào; tấm B = tấm nhận mặt. Lệch dọc: dời theo chiều cạnh so với tâm liên kết. Lệch ngang: dời theo chiều dày (đợt nằm ngang: âm = xuống dưới). “Đảo cuối” lật lệch dọc ở liên kết cuối cạnh (chốt luôn nằm phía trong).</p></div></div></div>
+  <div class="lkc"><h4>Biên dạng (vẽ tự do)</h4><div class="lkpe2"><div><label class="nc"><input type="checkbox" data-ab="A.on" ${T.A.on?'checked':''}> <b>A – trên cạnh tấm A</b> (mộng)</label><div class="pe ${T.A.on?'':'dim'}" data-pe="A"></div>
+    <div class="lkfg ${T.A.on?'':'dim'}"><label class="nf"><span>Kiểu</span><select data-ab="A.op"><option value="union" ${T.A.op!=='diff'?'selected':''}>Mộng dương (đắp thêm)</option><option value="diff" ${T.A.op==='diff'?'selected':''}>Khoét âm vào cạnh</option></select><em></em></label><label class="nf"><span>Cách mép ván</span><input type="number" data-ab="A.aOff" value="${T.A.aOff||0}"><em>mm</em></label></div></div>
+   <div><label class="nc"><input type="checkbox" data-ab="B.on" ${T.B.on?'checked':''}> <b>B – trên mặt tấm B</b> (lỗ mộng)</label><div class="pe ${T.B.on?'':'dim'}" data-pe="B"></div>
+    <div class="lkfg ${T.B.on?'':'dim'}"><label class="nf"><span>Sâu</span><input type="number" data-ab="B.dep" value="${T.B.dep}"><em>mm</em></label><label class="nc"><input type="checkbox" data-ab="B.thru" ${T.B.thru?'checked':''}> Xuyên tấm (mộng ló mặt)</label><label class="nc"><input type="checkbox" data-ab="B.opp" ${T.B.opp?'checked':''}> Đặt phía mặt đối diện</label><label class="nf"><span>Vị trí</span><select data-ab="B.pos"><option value="giua" ${T.B.pos==='giua'?'selected':''}>Căn giữa cạnh tấm</option><option value="trong" ${T.B.pos==='trong'?'selected':''}>Sát mặt trong</option><option value="ngoai" ${T.B.pos==='ngoai'?'selected':''}>Sát mặt ngoài</option></select><em></em></label><label class="nc"><input type="checkbox" data-ab="B.auto" ${T.B.auto!==false?'checked':''}> Tự giãn theo chiều dày tấm A</label><label class="nf"><span>Giãn rộng thêm</span><input type="number" step=".05" data-ab="B.cl" value="${T.B.cl}"><em>mm</em></label></div></div></div>
+   <div class="lkfg" style="margin-top:6px"><label class="nf"><span>Khoét lẹm góc (dogbone) Ø dao</span><input type="number" data-k="dogD" value="${T.dogD||0}"><em>0 = tắt</em></label><label class="nf"><span>Không tạo ở cạnh ngắn hơn</span><input type="number" data-k="minEdge" value="${T.minEdge||0}"><em>mm</em></label></div>
+   <p class="mute">Bấm vào lưới để thêm điểm, kéo điểm để sửa, bấm chấm giữa cạnh để chèn điểm, bấm đúp điểm để xoá. Trục ngang = dọc theo cạnh, gốc = tâm liên kết. A: phần trên trục đỏ ăn sang tấm B. B vẽ theo tấm A dày 18 mm, tự co giãn theo độ dày thật.</p></div>
+  <div class="lkc"><h4>Bảng đối xứng – chia theo độ dài cạnh tiếp giáp</h4><table class="tt lkt"><thead><tr><th>#</th><th>Từ (mm)</th><th>Đến</th><th>Số lượng</th><th>Cách mép (0 = căn giữa)</th><th>Lỗ phụ</th><th></th></tr></thead><tbody>${rows}</tbody></table><button class="btn" data-radd2 style="margin-top:6px">＋ Thêm dòng</button></div>
   <div class="lkc"><h4>Lỗ phụ <label class="nc" style="display:inline-flex;margin-left:8px"><input type="checkbox" data-k="auxOn" ${T.auxOn?'checked':''}> bật</label></h4><div class="${T.auxOn?'':'dim'}"><div class="lkfg"><label class="nf"><span>Ø</span><input type="number" data-a="d" value="${T.aux.d}" step=".5"><em>mm</em></label><label class="nf"><span>Sâu mặt (0 = xuyên)</span><input type="number" data-a="dep" value="${T.aux.dep}"><em>mm</em></label><label class="nf"><span>Lỗ cạnh tấm A sâu (0 = không)</span><input type="number" data-a="ed" value="${T.aux.ed}"><em>mm</em></label><label class="nf"><span>Khoảng cách tới liên kết</span><input type="number" data-a="gap" value="${T.aux.gap}"><em>mm</em></label></div>
    <div class="lkpat">${['A','B','C','D'].map(k=>`<label class="lkpo ${T.aux.pat===k?'on':''}"><input type="radio" name="lkpat" data-a="pat" value="${k}" ${T.aux.pat===k?'checked':''}> Kiểu ${k} ${auxDots(k)}</label>`).join('')}<div class="mute lklg"><i class="j"></i> Liên kết <i class="a"></i> Lỗ phụ</div></div></div></div></div>`}
  p.innerHTML=`<div class="nh"><b>⊷ Cài đặt liên kết</b><span class="lkth">Nhận diện ván theo độ dày <input type="number" data-g="tmin" value="${LKG.tmin}"> – <input type="number" data-g="tmax" value="${LKG.tmax}"> mm</span><span class="sp"></span>${T&&LKSEL!=='ray'?`<button class="btn pri" data-run>⊷ Áp dụng “${esc(T.n)}”</button>`:''}<button class="btn" data-del>Xoá liên kết</button><button class="btn" data-x aria-label="Đóng">✕</button></div>
  <div class="lkw"><aside class="lkl"><div class="lktb"><button class="btn" data-new>＋ Thêm</button><button class="btn" data-dup ${T?'':'disabled'}>⧉ Nhân bản</button><button class="btn" data-rm ${T&&LKL.length>1?'':'disabled'}>🗑</button><button class="btn" data-exp>⇩ JSON</button><label class="btn">⇧ JSON<input type="file" accept=".json" data-imp hidden></label></div>${list}
  <div class="lkst"><b>Thống kê bản vẽ</b><br>${tot.n} bộ liên kết${tot.kho||tot.ban?`<br>Xuất kho: ${tot.kho.toLocaleString('vi-VN')} đ<br>Bán ra: ${tot.ban.toLocaleString('vi-VN')} đ`:''}</div><button class="btn" data-reset style="margin:6px 8px 12px">↺ Khôi phục thư viện gốc</button></aside><main class="lkm">${ed}</main></div>`;
- const re=()=>{lklSave();openLKS()};
+ const re=()=>{lklSave();openLKS()};const sv=()=>lklSave();
  p.onkeydown=e=>{e.stopPropagation();if(e.key==='Escape')p.style.display='none'};p.querySelector('[data-x]').onclick=()=>p.style.display='none';
- p.querySelectorAll('[data-id]').forEach(b=>b.onclick=()=>{LKSEL=b.dataset.id;openLKS()});
- p.querySelectorAll('[data-g]').forEach(i=>i.onchange=()=>{LKG[i.dataset.g]=+i.value;lklSave()});
+ p.querySelectorAll('[data-id]').forEach(b=>b.onclick=()=>{LKSEL=b.dataset.id;openLKS()});p.querySelectorAll('[data-g]').forEach(i=>i.onchange=()=>{LKG[i.dataset.g]=+i.value;sv()});
  const rb=p.querySelector('[data-run]');if(rb)rb.onclick=()=>{p.style.display='none';runLK(T)};p.querySelector('[data-del]').onclick=()=>{p.style.display='none';xoaLienKet()};
- p.querySelector('[data-new]').onclick=()=>{const id='u'+nid();LKL.push({id,n:'Liên kết mới',grp:'Chưa phân nhóm',kind:'camchot',on:true,kho:0,ban:0,p:Object.assign({},LKP0.camchot),tbl:TBL0(),aux:{d:3,dep:0,ed:0,gap:40,pat:'C'},auxOn:false});LKSEL=id;re()};
+ p.querySelector('[data-new]').onclick=()=>{const id='u'+nid();LKL.push(lkT(id,'Liên kết mới','Chưa phân nhóm',{parts:[LC('ed',8,25),LC('fd',8,12)]}));LKSEL=id;re()};
  const dp=p.querySelector('[data-dup]');if(dp)dp.onclick=()=>{if(!T)return;const c=JSON.parse(JSON.stringify(T));c.id='u'+nid();c.n=T.n+' (bản sao)';LKL.splice(LKL.indexOf(T)+1,0,c);LKSEL=c.id;re()};
  const rm=p.querySelector('[data-rm]');if(rm)rm.onclick=()=>{if(!T||LKL.length<2)return;LKL=LKL.filter(x=>x!==T);LKSEL=LKL[0].id;if(LKG.cur===T.id)LKG.cur=LKSEL;re()};
  p.querySelector('[data-exp]').onclick=()=>download('thu-vien-lien-ket.json',JSON.stringify({lkg:LKG,lib:LKL},null,1));
- p.querySelector('[data-imp]').onchange=async e=>{const fl=e.target.files[0];if(!fl)return;try{const j=JSON.parse(await fl.text());const lib=Array.isArray(j)?j:j.lib;if(!Array.isArray(lib))throw 0;LKL=lib;if(j.lkg)Object.assign(LKG,j.lkg);LKSEL=LKL[0].id;re();toast('Đã nạp thư viện liên kết')}catch(er){toast('File không hợp lệ')}};
+ p.querySelector('[data-imp]').onchange=async e=>{const fl=e.target.files[0];if(!fl)return;try{const j=JSON.parse(await fl.text());const lib=Array.isArray(j)?j:j.lib;if(!Array.isArray(lib))throw 0;LKL=lib.map(lkMigrate);if(j.lkg)Object.assign(LKG,j.lkg);LKSEL=LKL[0].id;re();toast('Đã nạp thư viện liên kết')}catch(er){toast('File không hợp lệ')}};
  p.querySelector('[data-reset]').onclick=()=>{LKL=lkDefaults();LKSEL=LKL[0].id;re();toast('Đã khôi phục thư viện gốc')};
- if(LKSEL==='ray'){p.querySelectorAll('[data-l]').forEach(i=>i.onchange=()=>{const k=i.dataset.l;LKS[k]=i.type==='checkbox'?i.checked:i.type==='number'?+i.value:i.value;lksSave();if(k==='rayM')openLKS()});
-  p.querySelector('[data-ray]').onclick=()=>{p.style.display='none';moiRay()};p.querySelector('[data-raydel]').onclick=()=>{p.style.display='none';moiRayDel()};return}
+ if(LKSEL==='ray'){p.querySelectorAll('[data-l]').forEach(i=>i.onchange=()=>{const k=i.dataset.l;LKS[k]=i.type==='checkbox'?i.checked:i.type==='number'?+i.value:i.value;lksSave();if(k==='rayM')openLKS()});p.querySelector('[data-ray]').onclick=()=>{p.style.display='none';moiRay()};p.querySelector('[data-raydel]').onclick=()=>{p.style.display='none';moiRayDel()};return}
  if(!T)return;
- p.querySelectorAll('[data-k]').forEach(i=>i.onchange=()=>{const k=i.dataset.k;if(k==='kind'){T.kind=i.value;T.p=Object.assign({},LKP0[i.value]);re();return}T[k]=i.type==='checkbox'?i.checked:i.type==='number'?+i.value:i.value;if(k==='auxOn'||k==='grp')re();else lklSave()});
- p.querySelectorAll('[data-p]').forEach(i=>i.onchange=()=>{const k=i.dataset.p;T.p[k]=i.type==='checkbox'?i.checked:+i.value;re()});
- p.querySelectorAll('[data-a]').forEach(i=>i.onchange=()=>{const k=i.dataset.a;T.aux[k]=k==='pat'?i.value:+i.value;if(k==='pat')re();else lklSave()});
+ const im=p.querySelector('.lkimg');im.onclick=e=>{if(e.target.tagName!=='INPUT')im.querySelector('input').click()};im.querySelector('input').onchange=e=>{const fl=e.target.files[0];if(!fl)return;const rd=new FileReader();rd.onload=()=>{const img=new Image();img.onload=()=>{const c=document.createElement('canvas'),s=96/Math.max(img.width,img.height);c.width=img.width*s;c.height=img.height*s;c.getContext('2d').drawImage(img,0,0,c.width,c.height);T.img=c.toDataURL('image/jpeg',.8);re()};img.src=rd.result};rd.readAsDataURL(fl)};
+ p.querySelectorAll('[data-k]').forEach(i=>i.onchange=()=>{const k=i.dataset.k;T[k]=i.type==='checkbox'?i.checked:i.type==='number'?+i.value:i.value;if(['auxOn','grp','n'].includes(k))re();else sv()});
+ p.querySelectorAll('[data-c]').forEach(i=>i.onchange=()=>{const c=T.parts[+i.closest('tr').dataset.ci],k=i.dataset.c;c[k]=i.type==='checkbox'?i.checked:k==='k'?i.value:+i.value;re()});
+ p.querySelectorAll('[data-cdel]').forEach(b=>b.onclick=()=>{T.parts.splice(+b.closest('tr').dataset.ci,1);re()});p.querySelector('[data-cadd]').onclick=()=>{T.parts.push(LC('fd',5,10));re()};
+ p.querySelectorAll('[data-ab]').forEach(i=>i.onchange=()=>{const [o,k]=i.dataset.ab.split('.');T[o][k]=i.type==='checkbox'?i.checked:i.type==='number'?+i.value:i.value;if(k==='on')re();else{sv();const s=p.querySelector('.lksec');if(s)s.outerHTML=lkSection(T)}});
+ p.querySelectorAll('[data-pe]').forEach(h=>{const sd=h.dataset.pe;profEditor(h,T[sd],sd,()=>{sv();const s=p.querySelector('.lksec');if(s)s.outerHTML=lkSection(T)})});
+ p.querySelectorAll('[data-a]').forEach(i=>i.onchange=()=>{const k=i.dataset.a;T.aux[k]=k==='pat'?i.value:+i.value;if(k==='pat')re();else sv()});
  p.querySelectorAll('[data-r]').forEach(i=>i.onchange=()=>{const r=T.tbl[+i.closest('tr').dataset.ri],k=i.dataset.r;r[k]=i.type==='checkbox'?i.checked:+i.value;if(k==='b'){const nx=T.tbl[+i.closest('tr').dataset.ri+1];if(nx)nx.a=r.b}re()});
  p.querySelectorAll('[data-radd]').forEach(b=>b.onclick=()=>{const i=+b.closest('tr').dataset.ri,r=T.tbl[i];const mid=Math.round((r.a+r.b)/2);T.tbl.splice(i+1,0,{a:mid,b:r.b,n:r.n,off:r.off,aux:r.aux});r.b=mid;re()});
  p.querySelectorAll('[data-rdel]').forEach(b=>b.onclick=()=>{const i=+b.closest('tr').dataset.ri;if(T.tbl.length<2)return;const r=T.tbl.splice(i,1)[0];if(T.tbl[i])T.tbl[i].a=i>0?T.tbl[i-1].b:r.a;re()});
  p.querySelector('[data-radd2]').onclick=()=>{const l=T.tbl[T.tbl.length-1];T.tbl.push({a:l?l.b:0,b:(l?l.b:0)+600,n:(l?l.n:1)+1,off:100,aux:false});re()}}
 {const rl0=runLienKet;runLienKet=function(){runLK(lkCur())}}
+
 
 /* ====== CÀI ĐẶT NẸP DÁN CẠNH: nhiều loại chỉ, màu, ký hiệu tem ====== */
 const EBSYM={lien:'Nét liền',dam:'Nét đậm',dut:'Nét đứt',cham:'Chấm',doi:'Nét đôi',zz:'Răng cưa'};
@@ -3939,7 +4008,7 @@ addEventListener('beforeunload',()=>{stash();saveLocal()});
 window.MMN={roundCorners,corners2,ebInfo,ebArcFill,openEBS,ebTypes:()=>ebTypes(),temHTML,runLK,lkStats,get LKL(){return LKL},LKG,hingeRun,LKS,moiRay,moiRayDel,openLKS,openCNC,nestSmart,dogGeom,cncTools,LS,ledSimToggle,exportCNC,get world(){return world},hingeDel,hingePlan,ebPanel,openNest,runNest,gcSheet,prodParts,get NEST(){return NEST},nestDXF,zipStore,temHTML,CNC,BLO,ebTotals,applyHole,PN,MT2,MGROUPS,gopTam,catTheo,mongCai,ngamAmDuong,khuDao,boTatCa,nepOffset,taoMat,fixTam,lamMem,loBan,duoiTam,khoaTruc,stretchDo,makeCompUI,MT,gapAt,panelsIn,collectParts,faceToPanel,checkOverlap,PLUG,addPluginCode,SAMPLES,newDoc,switchDoc,closeDoc,get DOCS(){return DOCS},get DI(){return DI},openMenu,menuFor,pasteClip,copySel,flipSel,get M(){return M},get sel(){return sel},get TS(){return TS},get ctx(){return ctx},get cache(){return cache},runLienKet,runDanNep,ganTemUI,findJoints,lkScope,trimKnife,dimTongThe,magicDim,noiNetHo,timCanhHo,khauMenu,toggleSmart,spStart,hitLeaf,cutLeafLine,holeLeaf,rotAx,alignSel,mirCopy,smartThick:()=>smartThick(),cutLeaf,isoToggle,openRAI,raiPrompt,raiCapture,raiMats,mlPlan,LIBM,libDef,lopt,toggleMLib,serSel,placeMine,polysOfData,hwPlan,exportCNC,drillCsv,cutList,leavesOf,deepHit,setTool,rebuild,proj,walk,setView,fit,undo,intersectSel,openImport,makeGroup,C,placeCam};
 }
 
-setTimeout(()=>{try{const t=document.querySelector("#toast");t.textContent="MMN Vẽ 3D – bản 4.26";t.classList.add("show");setTimeout(()=>t.classList.remove("show"),3000)}catch(e){}},600);
+setTimeout(()=>{try{const t=document.querySelector("#toast");t.textContent="MMN Vẽ 3D – bản 4.27";t.classList.add("show");setTimeout(()=>t.classList.remove("show"),3000)}catch(e){}},600);
 </script>
 </body>
 </html>

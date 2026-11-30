@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="google" content="notranslate">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>MMN Vẽ 3D – bản 4.34</title>
+<title>MMN Vẽ 3D – bản 4.35</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -396,7 +396,7 @@ body.rbon #updBtn .lb{display:none}body.rbon #updBtn{width:34px;justify-content:
 .csw{flex:1;display:flex;min-height:0}
 .csv{flex:1;position:relative;min-width:0;display:flex;flex-direction:column}
 .csc{flex:1;position:relative;min-height:0;overflow:hidden}
-#csimc,#csim3{position:absolute;inset:0;width:100%;height:100%;background:#2b2f36;cursor:grab;touch-action:none}
+#csimc,#csim3,#csgl{position:absolute;inset:0;width:100%;height:100%;background:#2b2f36;cursor:grab;touch-action:none}
 #csim3 canvas{width:100%!important;height:100%!important;display:block}
 .csbar{display:flex;align-items:center;gap:6px;padding:6px 10px;border-top:1px solid var(--line);background:var(--panel);flex-wrap:wrap}
 .csbar input[type=range]{flex:1;min-width:160px;accent-color:#e8590c}
@@ -415,7 +415,7 @@ body.rbon #updBtn .lb{display:none}body.rbon #updBtn{width:34px;justify-content:
 <body>
 <div class="app">
  <div class="top">
-  <div class="logo"><b>MMN</b><span>Vẽ 3D</span><small>Bản 4.34</small></div>
+  <div class="logo"><b>MMN</b><span>Vẽ 3D</span><small>Bản 4.35</small></div>
   <input id="fname" aria-label="Tên bản vẽ">
   <button class="tb" data-a="new" title="Bản vẽ mới trong tab mới">＋<span class="lb">Mới</span></button>
   <button class="tb" data-a="open" title="Mở bản vẽ .json, hoặc nhập .dae/.obj xuất từ SketchUp">📂<span class="lb">Mở / Nhập</span></button>
@@ -762,7 +762,7 @@ root.MMNGeo={offsetPts,bool2d,polyArea,circle2,rect2,panelGeo,boxToPanel,regionT
 
 </script>
 <script>
-window.MMN_VER="4.34";
+window.MMN_VER="4.35";
 /* MMN Vẽ 3D – giao diện & bộ công cụ kiểu SketchUp */
 {
 'use strict';
@@ -4034,7 +4034,7 @@ const simFmtT=s=>{s=Math.max(0,Math.round(s));const h=s/3600|0,m=(s%3600)/60|0,s
 function simLoad(src){Object.assign(SIM,{src,name:src.name,W:src.W,H:src.H,t:src.t,zt:src.zt});const P=simParse(src.txt,src);Object.assign(SIM,P);
  const res=Math.max(1,Math.ceil(Math.sqrt(SIM.W*SIM.H/9e5)*2)/2);SIM.res=res;SIM.gw=Math.ceil(SIM.W/res);SIM.gh=Math.ceil(SIM.H/res);SIM.D=new Float32Array(SIM.gw*SIM.gh);
  SIM.off=document.createElement('canvas');SIM.off.width=SIM.gw;SIM.off.height=SIM.gh;SIM.oc=SIM.off.getContext('2d');SIM.img=SIM.oc.createImageData(SIM.gw,SIM.gh);
- SIM.simT=0;SIM.mi=0;SIM.mf=0;SIM.trail=[];SIM.dirty=[0,0,SIM.gw-1,SIM.gh-1];simPaint();SIM.pathC=null;SIM.v3dirty=1;simFit()}
+ SIM.simT=0;SIM.mi=0;SIM.mf=0;SIM.trail=[];SIM.dirty=[0,0,SIM.gw-1,SIM.gh-1];simPaint();SIM.pathC=null;SIM.glMesh=null;SIM.v3dirty=1;simFit()}
 function simReset(){SIM.D.fill(0);SIM.mi=0;SIM.mf=0;SIM.simT=0;SIM.trail=[];SIM.dirty=[0,0,SIM.gw-1,SIM.gh-1];SIM.v3dirty=1}
 function simRad(T,dep){if(!T)return 3;if(T.k==='vbit')return Math.max(.1,Math.min(T.d/2,dep*Math.tan((T.a||90)/2*Math.PI/180)));return T.d/2}
 function simStamp(x,y,r,dep){const S=SIM,rs=S.res,cx=x/rs,cy=y/rs,rr=Math.max(r/rs,.5),r2=rr*rr,gw=S.gw,gh=S.gh,d=Math.min(dep,S.t+1);const i0=Math.max(0,Math.floor(cx-rr)),i1=Math.min(gw-1,Math.ceil(cx+rr)),j0=Math.max(0,Math.floor(cy-rr)),j1=Math.min(gh-1,Math.ceil(cy+rr));if(i0>i1||j0>j1)return;
@@ -4085,9 +4085,64 @@ function simDrawTilt(cv,x,dp){const S=SIM,w=cv.clientWidth,h=cv.clientHeight;if(
  const p=simPos(),T=p.m&&p.m.T,r=T?Math.max(.5,T.d/2):3,zb=p.z-S.zt+S.t,cut=S.zt-p.z>0,a=simTP(p.x,p.y,zb),b=simTP(p.x,p.y,zb+70),rw=Math.max(3,r*S.tv.s);
  x.fillStyle=cut?'rgba(255,110,0,.9)':'rgba(47,191,113,.85)';x.fillRect(a[0]-rw,b[1],rw*2,a[1]-b[1]);x.beginPath();x.ellipse(a[0],a[1],rw,rw*Math.sin(S.tv.el),0,0,Math.PI*2);x.fill();x.fillStyle='rgba(120,120,130,.95)';x.fillRect(a[0]-rw*1.6,b[1]-30*S.tv.s,rw*3.2,30*S.tv.s);
  x.strokeStyle='#fff';x.lineWidth=1;x.setLineDash([3,3]);const g=simTP(p.x,p.y,0);x.beginPath();x.moveTo(a[0],a[1]);x.lineTo(g[0],g[1]);x.stroke();x.setLineDash([])}
+/* ---- xem nghiêng 3D thật bằng WebGL2 (phối cảnh, không méo) ---- */
+const SM4={per(f,a,n,fa){const t=1/Math.tan(f/2),r=1/(n-fa);return[t/a,0,0,0,0,t,0,0,0,0,(n+fa)*r,-1,0,0,2*n*fa*r,0]},
+ look(e,c,u){const z=SM4.nz([e[0]-c[0],e[1]-c[1],e[2]-c[2]]),x=SM4.nz(SM4.cr(u,z)),y=SM4.cr(z,x);return[x[0],y[0],z[0],0,x[1],y[1],z[1],0,x[2],y[2],z[2],0,-SM4.dt(x,e),-SM4.dt(y,e),-SM4.dt(z,e),1]},
+ mul(a,b){const o=new Array(16);for(let i=0;i<4;i++)for(let j=0;j<4;j++){let s=0;for(let k=0;k<4;k++)s+=a[k*4+j]*b[i*4+k];o[i*4+j]=s}return o},
+ cr:(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],dt:(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],nz:a=>{const l=Math.hypot(...a)||1;return a.map(v=>v/l)}};
+function simGLInit(){const S=SIM,cv=$('#csgl');if(!cv)return false;if(S.gl&&S.glCv===cv)return true;let gl=null;try{gl=cv.getContext('webgl2',{antialias:true})}catch(e){}if(!gl)return false;
+ const sh=(t,src)=>{const s=gl.createShader(t);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(s));return s};
+ const pr=(v,f)=>{const p=gl.createProgram();gl.attachShader(p,sh(gl.VERTEX_SHADER,v));gl.attachShader(p,sh(gl.FRAGMENT_SHADER,f));gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw new Error(gl.getProgramInfoLog(p));return p};
+ try{
+ S.pT=pr(`#version 300 es
+in vec2 uv;uniform sampler2D D;uniform mat4 mvp;uniform vec4 sz;out vec2 vUv;
+void main(){vUv=uv;float d=texture(D,uv).r*(sz.z+1.0);float h=d>=sz.z-0.02?0.0:max(0.0,sz.z-d);gl_Position=mvp*vec4(uv.x*sz.x,uv.y*sz.y,h*sz.w,1.0);}`,
+ `#version 300 es
+precision highp float;in vec2 vUv;uniform sampler2D D;uniform vec4 sz;uniform vec2 tx;uniform vec3 cT,cB,c0,c1,c2,c3;out vec4 o;
+float H(vec2 u){float d=texture(D,u).r*(sz.z+1.0);return d>=sz.z-0.02?0.0:max(0.0,sz.z-d);}
+void main(){float d=texture(D,vUv).r*(sz.z+1.0);vec3 c;if(d<=0.001)c=cT;else if(d>=sz.z-0.02)c=cB;else{float k=clamp(d/sz.z,0.0,0.999)*3.0;c=k<1.0?mix(c0,c1,k):k<2.0?mix(c1,c2,k-1.0):mix(c2,c3,k-2.0);}
+ float hx=(H(vUv+vec2(tx.x,0))-H(vUv-vec2(tx.x,0)))*sz.w/(2.0*tx.x*sz.x),hy=(H(vUv+vec2(0,tx.y))-H(vUv-vec2(0,tx.y)))*sz.w/(2.0*tx.y*sz.y);vec3 n=normalize(vec3(-hx,-hy,1.0));
+ float l=0.42+0.62*max(0.0,dot(n,normalize(vec3(-0.45,-0.6,0.85))));o=vec4(c*l,1.0);}`);
+ S.pS=pr(`#version 300 es
+in vec3 p;in vec3 n;uniform mat4 mvp;out vec3 vn;void main(){vn=n;gl_Position=mvp*vec4(p,1.0);}`,
+ `#version 300 es
+precision mediump float;in vec3 vn;uniform vec4 col;out vec4 o;void main(){float l=dot(vn,vn)>0.5?0.5+0.55*max(0.0,dot(normalize(vn),normalize(vec3(-0.45,-0.6,0.85)))):1.0;o=vec4(col.rgb*l,col.a);}`);
+ }catch(e){console.warn(e);return false}
+ S.gl=gl;S.glCv=cv;S.glTex=gl.createTexture();S.glMesh=null;return true}
+function simGLBuild(){const S=SIM,gl=S.gl;if(!gl)return;const st=S.gw*S.gh>520000?2:1,nx=Math.floor((S.gw-1)/st)+1,ny=Math.floor((S.gh-1)/st)+1;const uv=new Float32Array(nx*ny*2);
+ for(let j=0;j<ny;j++)for(let i=0;i<nx;i++){const k=(j*nx+i)*2;uv[k]=(Math.min(S.gw-1,i*st)+.5)/S.gw;uv[k+1]=(Math.min(S.gh-1,j*st)+.5)/S.gh}
+ const idx=new Uint32Array((nx-1)*(ny-1)*6);let q=0;for(let j=0;j<ny-1;j++)for(let i=0;i<nx-1;i++){const a=j*nx+i,b=a+1,c=a+nx,d=c+1;idx[q++]=a;idx[q++]=b;idx[q++]=d;idx[q++]=a;idx[q++]=d;idx[q++]=c}
+ const vao=gl.createVertexArray();gl.bindVertexArray(vao);const vb=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,vb);gl.bufferData(gl.ARRAY_BUFFER,uv,gl.STATIC_DRAW);const lu=gl.getAttribLocation(S.pT,'uv');gl.enableVertexAttribArray(lu);gl.vertexAttribPointer(lu,2,gl.FLOAT,false,0,0);
+ const ib=gl.createBuffer();gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,ib);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,idx,gl.STATIC_DRAW);gl.bindVertexArray(null);S.glMesh={vao,n:idx.length};
+ gl.bindTexture(gl.TEXTURE_2D,S.glTex);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.NEAREST);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.NEAREST);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+ S.glU8=new Uint8Array(S.gw*S.gh);S.glTexDirty=1;simGLStatic()}
+function simGLBuf(arr){const S=SIM,gl=S.gl,vao=gl.createVertexArray();gl.bindVertexArray(vao);const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(arr),gl.STATIC_DRAW);const lp=gl.getAttribLocation(S.pS,'p'),ln=gl.getAttribLocation(S.pS,'n');
+ gl.enableVertexAttribArray(lp);gl.vertexAttribPointer(lp,3,gl.FLOAT,false,24,0);if(ln>=0){gl.enableVertexAttribArray(ln);gl.vertexAttribPointer(ln,3,gl.FLOAT,false,24,12)}gl.bindVertexArray(null);return{vao,n:arr.length/6}}
+function simGLStatic(){const S=SIM,gl=S.gl;if(!gl)return;const ez=simTV().ez||1,T=S.t*ez,W=S.W,H=S.H,a=[];const quad=(p,n)=>{for(const i of[0,1,2,0,2,3])a.push(...p[i],...n)};
+ quad([[0,0,0],[W,0,0],[W,0,T],[0,0,T]],[0,-1,0]);quad([[W,0,0],[W,H,0],[W,H,T],[W,0,T]],[1,0,0]);quad([[W,H,0],[0,H,0],[0,H,T],[W,H,T]],[0,1,0]);quad([[0,H,0],[0,0,0],[0,0,T],[0,H,T]],[-1,0,0]);
+ S.glSide=simGLBuf(a);const bd=[],m=Math.max(W,H)*.06;for(const i of[0,1,2,0,2,3])bd.push(...[[-m,-m,-.6],[W+m,-m,-.6],[W+m,H+m,-.6],[-m,H+m,-.6]][i],0,0,1);S.glBed=simGLBuf(bd);
+ const zz=z=>(z-S.zt+S.t)*ez+.4,cl=[],rl=[];for(const m2 of S.mv){if(m2.len<.01)continue;(m2.g?cl:rl).push(m2.x0,m2.y0,zz(m2.z0),0,0,0,m2.x1,m2.y1,zz(m2.z1),0,0,0)}S.glCut=simGLBuf(cl);S.glRap=simGLBuf(rl);
+ const cy=[],N=20;for(let i=0;i<N;i++){const a0=i/N*2*Math.PI,a1=(i+1)/N*2*Math.PI,p=(a,z)=>[Math.cos(a),Math.sin(a),z],n0=[Math.cos(a0),Math.sin(a0),0],n1=[Math.cos(a1),Math.sin(a1),0];
+  cy.push(...p(a0,0),...n0,...p(a1,0),...n1,...p(a1,1),...n1,...p(a0,0),...n0,...p(a1,1),...n1,...p(a0,1),...n0,0,0,0,0,0,-1,...p(a1,0),0,0,-1,...p(a0,0),0,0,-1)}S.glCyl=simGLBuf(cy)}
+function simCam(){const S=SIM;if(!S.cam)S.cam={yaw:-.6,el:.6,dist:1,tx:0,ty:0};return S.cam}
+function simCamFit(){const S=SIM,c=simCam();c.tx=S.W/2;c.ty=S.H/2;c.dist=Math.max(S.W,S.H)*1.65}
+function simGLDraw(){const S=SIM,gl=S.gl,cv=$('#csgl');if(!gl||!S.glMesh)return;const dp=devicePixelRatio||1,w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return;if(cv.width!==Math.round(w*dp)||cv.height!==Math.round(h*dp)){cv.width=Math.round(w*dp);cv.height=Math.round(h*dp)}
+ const now=performance.now();if((S.glTexDirty||S.v3dirty)&&(!S.play||now-(S.glT||0)>120)){S.glT=now;S.v3dirty=0;S.glTexDirty=0;const U=S.glU8,D=S.D,k=255/(S.t+1);for(let i=0;i<D.length;i++){const v=D[i]*k;U[i]=v>255?255:v}
+  gl.bindTexture(gl.TEXTURE_2D,S.glTex);gl.pixelStorei(gl.UNPACK_ALIGNMENT,1);gl.texImage2D(gl.TEXTURE_2D,0,gl.R8,S.gw,S.gh,0,gl.RED,gl.UNSIGNED_BYTE,U)}
+ const P=SIMPAL[S.pal||'ro'],cc=a=>a.map(v=>v/255),ez=simTV().ez||1,c=simCam(),T=S.t*ez;
+ const eye=[c.tx+c.dist*Math.cos(c.el)*Math.sin(c.yaw),c.ty-c.dist*Math.cos(c.el)*Math.cos(c.yaw),c.dist*Math.sin(c.el)];const V=SM4.look(eye,[c.tx,c.ty,0],[0,0,1]),Pm=SM4.per(32*Math.PI/180,w/h,Math.max(5,c.dist/200),c.dist*6),MVP=SM4.mul(Pm,V);
+ gl.viewport(0,0,cv.width,cv.height);gl.clearColor(.17,.18,.21,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);
+ gl.useProgram(S.pS);const uS=n=>gl.getUniformLocation(S.pS,n);const draw=(o,mvp,col,mode)=>{gl.uniformMatrix4fv(uS('mvp'),false,mvp);gl.uniform4fv(uS('col'),col);gl.bindVertexArray(o.vao);gl.drawArrays(mode,0,o.n)};
+ draw(S.glBed,MVP,[.24,.26,.3,1],gl.TRIANGLES);draw(S.glSide,MVP,[...cc(P.edge),1],gl.TRIANGLES);
+ gl.useProgram(S.pT);const uT=n=>gl.getUniformLocation(S.pT,n);gl.uniformMatrix4fv(uT('mvp'),false,MVP);gl.uniform4f(uT('sz'),S.W,S.H,S.t,ez);gl.uniform2f(uT('tx'),1/S.gw,1/S.gh);gl.uniform3fv(uT('cT'),cc(P.top));gl.uniform3fv(uT('cB'),cc(P.bed));P.sh.forEach((s,i)=>gl.uniform3fv(uT('c'+i),cc(s)));
+ gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,S.glTex);gl.uniform1i(uT('D'),0);gl.enable(gl.POLYGON_OFFSET_FILL);gl.polygonOffset(1,1);gl.bindVertexArray(S.glMesh.vao);gl.drawElements(gl.TRIANGLES,S.glMesh.n,gl.UNSIGNED_INT,0);gl.disable(gl.POLYGON_OFFSET_FILL);
+ gl.useProgram(S.pS);gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);if($('#csP').checked)draw(S.glCut,MVP,[.15,.4,.95,.55],gl.LINES);if($('#csR').checked)draw(S.glRap,MVP,[.95,.25,.25,.22],gl.LINES);
+ const p=simPos(),Tl=p.m&&p.m.T,r=Tl?Math.max(.6,Tl.d/2):3,zb=(p.z-S.zt+S.t)*ez,cut=S.zt-p.z>0,L=Math.max(80,T*4);const Mo=(sx,sy,sz,x,y,z)=>[sx,0,0,0,0,sy,0,0,0,0,sz,0,x,y,z,1];
+ draw(S.glCyl,SM4.mul(MVP,Mo(r,r,L,p.x,p.y,zb)),cut?[1,.48,0,1]:[.18,.75,.44,1],gl.TRIANGLES);draw(S.glCyl,SM4.mul(MVP,Mo(r*2.6,r*2.6,L*.5,p.x,p.y,zb+L)),[.55,.57,.62,1],gl.TRIANGLES);gl.disable(gl.BLEND);gl.bindVertexArray(null)}
+
 function simDraw(){const S=SIM,cv=$('#csimc');if(!cv||!S.mv)return;const dp=devicePixelRatio||1,w=cv.clientWidth,h=cv.clientHeight;if(cv.width!==Math.round(w*dp)||cv.height!==Math.round(h*dp)){cv.width=Math.round(w*dp);cv.height=Math.round(h*dp);S.pathC=null}
- simPaint();const x=cv.getContext('2d');x.setTransform(1,0,0,1,0,0);x.fillStyle=getComputedStyle(cv).getPropertyValue('--simbg')||'#2b2f36';x.fillRect(0,0,cv.width,cv.height);x.setTransform(dp,0,0,dp,0,0);
- const tilt=S.vm==='tilt';if(tilt)simDrawTilt(cv,x,dp);const p=simPos(),T=p.m&&p.m.T,dep=S.zt-p.z,cut=dep>0;const X=v=>S.vx+v*S.vs,Y=v=>S.vy-v*S.vs;if(!tilt){x.imageSmoothingEnabled=S.vs/(1/S.res)<1.5;x.drawImage(S.off,X(0),Y(S.H),S.W*S.vs,S.H*S.vs);x.strokeStyle='#111';x.lineWidth=1;x.strokeRect(X(0),Y(S.H),S.W*S.vs,S.H*S.vs);
+ simPaint();const tilt=S.vm==='tilt',gl3=tilt&&S.glOK;const x=cv.getContext('2d');x.setTransform(1,0,0,1,0,0);if(gl3)x.clearRect(0,0,cv.width,cv.height);else{x.fillStyle='#2b2f36';x.fillRect(0,0,cv.width,cv.height)}x.setTransform(dp,0,0,dp,0,0);
+ if(tilt){if(gl3)simGLDraw();else simDrawTilt(cv,x,dp)}const p=simPos(),T=p.m&&p.m.T,dep=S.zt-p.z,cut=dep>0;const X=v=>S.vx+v*S.vs,Y=v=>S.vy-v*S.vs;if(!tilt){x.imageSmoothingEnabled=S.vs/(1/S.res)<1.5;x.drawImage(S.off,X(0),Y(S.H),S.W*S.vs,S.H*S.vs);x.strokeStyle='#111';x.lineWidth=1;x.strokeRect(X(0),Y(S.H),S.W*S.vs,S.H*S.vs);
  if(!S.pathC)S.pathC=simPathLayer(cv);x.setTransform(1,0,0,1,0,0);x.drawImage(S.pathC,0,0);x.setTransform(dp,0,0,dp,0,0);
  x.lineWidth=1.5;for(const k of S.trail.slice(-25)){const m=S.mv[k];x.strokeStyle=m.g?'rgba(255,140,0,.9)':'rgba(255,60,60,.8)';x.beginPath();x.moveTo(X(m.x0),Y(m.y0));x.lineTo(X(m.x1),Y(m.y1));x.stroke()}
  const r=Math.max(4,simRad(T,Math.max(dep,.5))*S.vs);x.beginPath();x.arc(X(p.x),Y(p.y),r,0,Math.PI*2);x.fillStyle=cut?'rgba(255,120,0,.55)':'rgba(60,200,120,.35)';x.fill();x.lineWidth=2;x.strokeStyle=cut?'#ff7a00':'#2fbf71';x.stroke();
@@ -4127,10 +4182,10 @@ function sim3Bind(){const host=$('#csim3');let dn=null;host.onpointerdown=e=>{dn
 function simSources(){const N=NEST||runNest(),out=[];if(N)for(const g of N.G)for(const S of g.sheets)out.push({id:'s'+S.no,lab:`Tờ ${S.no} · ${g.mat||''} ${f1(g.t)}mm · ${S.pl.length} chi tiết`,S});return out}
 function simFromSheet(S){const r=gcSheet(S),t=S.g.t;return{name:`To${String(S.no).padStart(2,'0')}.${CNC.ext||'nc'}`,txt:r.txt,W:CNC.sw,H:CNC.sh,t,zt:CNC.z0==='top'?0:t,pl:S.pl,id:'s'+S.no}}
 function openSim(sheetNo){let el=$('#csim');if(!el){el=document.createElement('div');el.id='csim';el.className='nest';el.setAttribute('role','dialog');el.setAttribute('aria-label','Mô phỏng CNC');document.body.appendChild(el)}
- const srcs=simSources();el.style.display='flex';
+ const srcs=simSources();el.style.display='flex';SIM.glOK=null;SIM.gl=null;SIM.glMesh=null;
  el.innerHTML=`<div class="nh"><b>▶ Mô phỏng file CNC</b><select id="csSrc">${srcs.map(s=>`<option value="${s.id}">${esc(s.lab)}</option>`).join('')}<option value="file">📂 File .nc / .tap / .gcode từ máy…</option></select><input type="file" id="csFile" accept=".nc,.tap,.gcode,.ngc,.cnc,.txt,.mpf,.iso" hidden><span class="mute" id="csNm"></span><span class="sp"></span>
   <span class="csseg">${[["top","⬒ Nhìn trên"],["tilt","◩ Nghiêng 3D"],["front","▭ Nhìn trước"]].map(([v,t])=>`<button class="btn" data-vm="${v}">${t}</button>`).join("")}</span><select id="csEz" title="Phóng to độ dày phôi để dễ nhìn rãnh, lỗ (chỉ khi xem nghiêng)">${[1,2,3,5,8].map(k=>`<option value="${k}" ${k===simTV().ez?"selected":""}>Độ dày ×${k}</option>`).join("")}</select><select id="csPal" title="Màu mô phỏng"><option value="ro">🎨 Màu rõ theo độ sâu</option><option value="go">🪵 Màu gỗ</option></select><button class="btn" id="csX" aria-label="Đóng">✕</button></div>
- <div class="csw"><div class="csv"><div class="csc"><canvas id="csimc"></canvas><div id="csim3" style="display:none"></div></div>
+ <div class="csw"><div class="csv"><div class="csc"><canvas id="csgl"></canvas><canvas id="csimc"></canvas><div id="csim3" style="display:none"></div></div>
   <div class="csbar"><button class="btn" id="csB0" title="Về đầu (Home)">⏮</button><button class="btn" id="csBk" title="Lùi 1 dòng (←)">◀︎</button><button class="btn pri" id="csPl" title="Chạy / dừng (Space)">▶ Chạy</button><button class="btn" id="csFw" title="Tới 1 dòng (→)">▶︎</button><button class="btn" id="csB1" title="Tới cuối (End)">⏭</button>
   <select id="csSp" title="Tốc độ mô phỏng so với máy thật">${[[1,'1×'],[5,'5×'],[20,'20×'],[60,'60×'],[200,'200×'],[1000,'1000×'],['max','Nhanh nhất']].map(([v,t])=>`<option value="${v}" ${v===60?'selected':''}>${t}</option>`).join('')}</select>
   <input type="range" id="csSl" min="0" max="1000" value="0"><span id="csTm" class="mute"></span></div></div>
@@ -4146,13 +4201,13 @@ function openSim(sheetNo){let el=$('#csim');if(!el){el=document.createElement('d
  $('#csFw').onclick=()=>stepLn(1);$('#csBk').onclick=()=>stepLn(-1);
  const sl=$('#csSl');sl.oninput=()=>{SIM.drag=1;SIM.play=false;simBtn();simAdv(SIM.T*sl.value/1000)};sl.onchange=()=>{SIM.drag=0};
  ['csP','csR','csO'].forEach(id=>$('#'+id).onchange=()=>{SIM.pathC=null});
- el.querySelectorAll('[data-vm]').forEach(b=>b.onclick=()=>simSetVM(b.dataset.vm));$('#csEz').onchange=e=>{simTV().ez=+e.target.value;simTFit()};const pal=$('#csPal');pal.value=SIM.pal||'ro';pal.onchange=()=>{SIM.pal=pal.value;try{localStorage.setItem('mmn.simpal',SIM.pal)}catch(e){}SIM.dirty=[0,0,SIM.gw-1,SIM.gh-1];SIM.tdirty=1;simInfo()};
- const cv=$('#csimc');let pan=null;cv.oncontextmenu=e=>e.preventDefault();cv.onpointerdown=e=>{pan={x:e.clientX,y:e.clientY,b:e.button,sh:e.shiftKey};cv.setPointerCapture(e.pointerId)};cv.onpointerup=()=>pan=null;cv.onpointermove=e=>{if(!pan)return;const dx=e.clientX-pan.x,dy=e.clientY-pan.y;pan.x=e.clientX;pan.y=e.clientY;if(SIM.vm==='tilt'){const v=simTV();if(pan.b===0&&!pan.sh){v.yaw-=dx*.006;v.el=Math.max(.12,Math.min(1.5,v.el-dy*.006));simTFit()}else{v.ox+=dx;v.oy+=dy;SIM.tdirty=1;SIM.pathC=null}return}SIM.vx+=dx;SIM.vy+=dy;SIM.pathC=null};cv.ondblclick=()=>{if(SIM.vm==='tilt')simTFit();else simFit()};
- cv.onwheel=e=>{e.preventDefault();const r=cv.getBoundingClientRect(),mx=e.clientX-r.left,my=e.clientY-r.top,k=e.deltaY>0?1/1.15:1.15;if(SIM.vm==='tilt'){const v=simTV();v.ox=mx-(mx-v.ox)*k;v.oy=my-(my-v.oy)*k;v.s*=k;SIM.tdirty=1;SIM.pathC=null;return}SIM.vx=mx-(mx-SIM.vx)*k;SIM.vy=my-(my-SIM.vy)*k;SIM.vs*=k;SIM.pathC=null};sim3Bind();
+ el.querySelectorAll('[data-vm]').forEach(b=>b.onclick=()=>simSetVM(b.dataset.vm));$('#csEz').onchange=e=>{simTV().ez=+e.target.value;simTFit();if(SIM.glMesh)simGLStatic()};const pal=$('#csPal');pal.value=SIM.pal||'ro';pal.onchange=()=>{SIM.pal=pal.value;try{localStorage.setItem('mmn.simpal',SIM.pal)}catch(e){}SIM.dirty=[0,0,SIM.gw-1,SIM.gh-1];SIM.tdirty=1;simInfo()};
+ const cv=$('#csimc');let pan=null;cv.oncontextmenu=e=>e.preventDefault();cv.onpointerdown=e=>{pan={x:e.clientX,y:e.clientY,b:e.button,sh:e.shiftKey};cv.setPointerCapture(e.pointerId)};cv.onpointerup=()=>pan=null;cv.onpointermove=e=>{if(!pan)return;const dx=e.clientX-pan.x,dy=e.clientY-pan.y;pan.x=e.clientX;pan.y=e.clientY;if(SIM.vm==='tilt'&&SIM.glOK){const c=simCam();if(pan.b===0&&!pan.sh){c.yaw-=dx*.006;c.el=Math.max(.05,Math.min(1.55,c.el+dy*.006))}else{const k=c.dist/700;c.tx-=(dx*Math.cos(c.yaw)-dy*Math.sin(c.yaw)*-1)*k;c.ty-=(dx*Math.sin(c.yaw)+dy*Math.cos(c.yaw)*-1)*k}return}if(SIM.vm==='tilt'){const v=simTV();if(pan.b===0&&!pan.sh){v.yaw-=dx*.006;v.el=Math.max(.12,Math.min(1.5,v.el-dy*.006));simTFit()}else{v.ox+=dx;v.oy+=dy;SIM.tdirty=1;SIM.pathC=null}return}SIM.vx+=dx;SIM.vy+=dy;SIM.pathC=null};cv.ondblclick=()=>{if(SIM.vm==='tilt'){simTFit();if(SIM.glOK)simCamFit()}else simFit()};
+ cv.onwheel=e=>{e.preventDefault();const r=cv.getBoundingClientRect(),mx=e.clientX-r.left,my=e.clientY-r.top,k=e.deltaY>0?1/1.15:1.15;if(SIM.vm==='tilt'&&SIM.glOK){const c=simCam();c.dist=Math.max(60,Math.min(40000,c.dist/k));return}if(SIM.vm==='tilt'){const v=simTV();v.ox=mx-(mx-v.ox)*k;v.oy=my-(my-v.oy)*k;v.s*=k;SIM.tdirty=1;SIM.pathC=null;return}SIM.vx=mx-(mx-SIM.vx)*k;SIM.vy=my-(my-SIM.vy)*k;SIM.vs*=k;SIM.pathC=null};sim3Bind();
  el.onkeydown=e=>{if(e.target.matches('input[type=number],input[type=text]'))return;if(e.key===' '){e.preventDefault();$('#csPl').click()}else if(e.key==='ArrowRight'){e.preventDefault();stepLn(1)}else if(e.key==='ArrowLeft'){e.preventDefault();stepLn(-1)}else if(e.key==='Home')$('#csB0').click();else if(e.key==='End')$('#csB1').click();else if(e.key==='Escape')close();e.stopPropagation()};el.tabIndex=-1;
  let s0=srcs.find(s=>s.id==='s'+sheetNo)||srcs[0];if(s0){$('#csSrc').value=s0.id;load(simFromSheet(s0.S))}else{$('#csSrc').value='file';$('#csSt').innerHTML='<p class="mute">Bản vẽ chưa có tấm để xếp – chọn “📂 File .nc” để mô phỏng file G-code bất kỳ.</p>';simInfo(true)}
  requestAnimationFrame(()=>{simFit();el.focus()});if(!SIM.raf)SIM.raf=requestAnimationFrame(simLoop)}
-function simSetVM(m){SIM.vmk=m;if(m==='top'){SIM.vm='top';simFit()}else{SIM.vm='tilt';const v=simTV();if(m==='front'){v.yaw=0;v.el=.3}else{v.yaw=-.42;v.el=.62}simTFit()}SIM.pathC=null;document.querySelectorAll('#csim [data-vm]').forEach(b=>b.classList.toggle('pri',b.dataset.vm===m))}
+function simSetVM(m){SIM.vmk=m;if(m==='top'){SIM.vm='top';simFit()}else{SIM.vm='tilt';const v=simTV();if(m==='front'){v.yaw=0;v.el=.3}else{v.yaw=-.42;v.el=.62}simTFit();if(SIM.glOK==null)SIM.glOK=simGLInit();if(SIM.glOK){if(!SIM.glMesh)simGLBuild();const c=simCam();c.yaw=m==='front'?0:-.6;c.el=m==='front'?.22:.62;simCamFit()}}const g3=SIM.vm==='tilt'&&SIM.glOK,gc=$('#csgl'),cv=$('#csimc');if(gc)gc.style.display=g3?'block':'none';if(cv)cv.style.background=g3?'transparent':'';SIM.pathC=null;document.querySelectorAll('#csim [data-vm]').forEach(b=>b.classList.toggle('pri',b.dataset.vm===m))}
 function simInfo(noFile){const S=SIM,ex=$('#csExt');if(ex){const isE=noFile||(S.src&&S.src.ext);ex.innerHTML=isE?`<div class="ng">Phôi cho file ngoài</div><label class="nf"><span>Dày ván</span><input type="number" data-e="extT" value="${S.extT||18}"><em>mm</em></label><label class="nf"><span>Tờ dài X</span><input type="number" data-e="extW" value="${S.extW||CNC.sw}"><em>mm</em></label><label class="nf"><span>Tờ rộng Y</span><input type="number" data-e="extH" value="${S.extH||CNC.sh}"><em>mm</em></label><label class="nf"><span>Gốc Z0</span><select data-e="extZ"><option value="top" ${(S.extZ||CNC.z0)==='top'?'selected':''}>Mặt trên ván</option><option value="bed" ${(S.extZ||CNC.z0)!=='top'?'selected':''}>Mặt bàn máy</option></select><em></em></label>`:'';
   ex.querySelectorAll('[data-e]').forEach(i=>i.onchange=()=>{SIM[i.dataset.e]=i.value;if(S.src&&S.src.ext)window.simLoadFile(S.src.name,S.src.txt)})}
  if(noFile||!S.mv)return;const tl=S.tools.map(t=>`T${t.n} ${t.k==='drill'?'khoan':t.k==='vbit'?'khắc V':'phay'} Ø${t.d}`).join(' · ')||'—';const nCh=S.tch.filter(c=>c.tool).length,nPa=S.tch.filter(c=>c.pause).length;
@@ -4213,7 +4268,7 @@ addEventListener('beforeunload',()=>{stash();saveLocal()});
 window.MMN={roundCorners,corners2,ebInfo,ebArcFill,openEBS,ebTypes:()=>ebTypes(),temHTML,runLK,lkStats,get LKL(){return LKL},LKG,hingeRun,LKS,moiRay,moiRayDel,openLKS,openCNC,openSim,simParse,SIM,nestSmart,dogGeom,cncTools,LS,ledSimToggle,exportCNC,get world(){return world},hingeDel,hingePlan,ebPanel,openNest,runNest,gcSheet,prodParts,get NEST(){return NEST},nestDXF,zipStore,temHTML,CNC,BLO,ebTotals,applyHole,PN,MT2,MGROUPS,gopTam,catTheo,mongCai,ngamAmDuong,khuDao,boTatCa,nepOffset,taoMat,fixTam,lamMem,loBan,duoiTam,khoaTruc,stretchDo,makeCompUI,MT,gapAt,panelsIn,collectParts,faceToPanel,checkOverlap,PLUG,addPluginCode,SAMPLES,newDoc,switchDoc,closeDoc,get DOCS(){return DOCS},get DI(){return DI},openMenu,menuFor,pasteClip,copySel,flipSel,get M(){return M},get sel(){return sel},get TS(){return TS},get ctx(){return ctx},get cache(){return cache},runLienKet,runDanNep,ganTemUI,findJoints,lkScope,trimKnife,dimTongThe,magicDim,noiNetHo,timCanhHo,khauMenu,toggleSmart,spStart,hitLeaf,cutLeafLine,holeLeaf,rotAx,alignSel,mirCopy,smartThick:()=>smartThick(),cutLeaf,isoToggle,openRAI,raiPrompt,raiCapture,raiMats,mlPlan,LIBM,libDef,lopt,toggleMLib,serSel,placeMine,polysOfData,hwPlan,exportCNC,drillCsv,cutList,leavesOf,deepHit,setTool,rebuild,proj,walk,setView,fit,undo,intersectSel,openImport,makeGroup,C,placeCam};
 }
 
-setTimeout(()=>{try{const t=document.querySelector("#toast");t.textContent="MMN Vẽ 3D – bản 4.34";t.classList.add("show");setTimeout(()=>t.classList.remove("show"),3000)}catch(e){}},600);
+setTimeout(()=>{try{const t=document.querySelector("#toast");t.textContent="MMN Vẽ 3D – bản 4.35";t.classList.add("show");setTimeout(()=>t.classList.remove("show"),3000)}catch(e){}},600);
 </script>
 </body>
 </html>

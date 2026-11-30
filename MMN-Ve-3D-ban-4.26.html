@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="google" content="notranslate">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>MMN Vẽ 3D – bản 4.25</title>
+<title>MMN Vẽ 3D – bản 4.26</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -382,7 +382,7 @@ body.rbon #updBtn .lb{display:none}body.rbon #updBtn{width:34px;justify-content:
 <body>
 <div class="app">
  <div class="top">
-  <div class="logo"><b>MMN</b><span>Vẽ 3D</span><small>Bản 4.25</small></div>
+  <div class="logo"><b>MMN</b><span>Vẽ 3D</span><small>Bản 4.26</small></div>
   <input id="fname" aria-label="Tên bản vẽ">
   <button class="tb" data-a="new" title="Bản vẽ mới trong tab mới">＋<span class="lb">Mới</span></button>
   <button class="tb" data-a="open" title="Mở bản vẽ .json, hoặc nhập .dae/.obj xuất từ SketchUp">📂<span class="lb">Mở / Nhập</span></button>
@@ -729,7 +729,7 @@ root.MMNGeo={offsetPts,bool2d,polyArea,circle2,rect2,panelGeo,boxToPanel,regionT
 
 </script>
 <script>
-window.MMN_VER="4.25";
+window.MMN_VER="4.26";
 /* MMN Vẽ 3D – giao diện & bộ công cụ kiểu SketchUp */
 {
 'use strict';
@@ -2374,15 +2374,15 @@ function xoaLienKet(){const L=lkScope();snap();const n=lkClear(L);endOp(n?`Đã 
 async function lienKetUI(){openLKS()}
 /* ---- dán nẹp tự động ---- */
 function outlineEdges(pn){const L=pn.P[0].o,n=L.length;let ar=0;for(let i=0;i<n;i++){const a=L[i],b=L[(i+1)%n];ar+=a[0]*b[1]-b[0]*a[1]}const sg=ar>=0?1:-1;return L.map((a,i)=>{const b=L[(i+1)%n],dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy)||1;return{i,a,b,len:l,out:[sg*dy/l,-sg*dx/l]}})}
-function runDanNep(){const L=lkScope().filter(l=>!M.defs[l.ins.def].hw);if(!L.length)return toast('Chưa có tấm nào');snap();let ne=0,np=0;const all=leavesOf(walk().g,new T.Matrix4(),[]);
+function runDanNep(){const ty=ebType(EBCUR)||ebType(null,+MT2.ebT||1);const L=lkScope().filter(l=>!M.defs[l.ins.def].hw);if(!L.length)return toast('Chưa có tấm nào');snap();let ne=0,np=0;const all=leavesOf(walk().g,new T.Matrix4(),[]);
  for(const lf of L){const pn=lf.pn;if(pn.t<(+MT2.ebMin||8)){const d0=PN.uniq(lf.ins);d0.pn.EB={};continue}const d=PN.uniq(lf.ins);const Lm=lf.Mp.clone().multiply(new T.Matrix4().fromArray(lf.ins.m));const EB={};
-  for(const ed of outlineEdges(d.pn)){if(ed.len<5)continue;const P3=(u,v)=>{const p=new T.Vector3();p.setComponent(d.pn.u,u);p.setComponent(d.pn.v,v);p.setComponent(d.pn.n,d.pn.o+d.pn.t/2);return p.applyMatrix4(Lm)};
+  for(const ed of outlineEdges(d.pn)){if(ed.len<.3)continue;const P3=(u,v)=>{const p=new T.Vector3();p.setComponent(d.pn.u,u);p.setComponent(d.pn.v,v);p.setComponent(d.pn.n,d.pn.o+d.pn.t/2);return p.applyMatrix4(Lm)};
    let cov=0;for(const t of[.2,.5,.8]){const q=[ed.a[0]+(ed.b[0]-ed.a[0])*t+ed.out[0]*1.5,ed.a[1]+(ed.b[1]-ed.a[1])*t+ed.out[1]*1.5];const P=P3(q[0],q[1]);if(all.some(o=>o!==lf&&P.x>=o.b.min.x-.6&&P.x<=o.b.max.x+.6&&P.y>=o.b.min.y-.6&&P.y<=o.b.max.y+.6&&P.z>=o.b.min.z-.6&&P.z<=o.b.max.z+.6))cov++}
-   if(cov<2){EB[ed.i]=+MT2.ebT||1;ne++}}d.pn.EB=EB;np++}
- endOp(`Đã dán nẹp ${ne} cạnh lộ trên ${np} tấm (nẹp ${MT2.ebT} mm)`)}
-async function danNepUI(){const v=await UIAPI.inputbox(['Độ dày nẹp (mm)','Bỏ qua tấm mỏng hơn (mm)'],[MT2.ebT,MT2.ebMin],'Dán nẹp tự động các cạnh lộ – '+(sel.i.size?'tấm đang chọn':'cả vùng đang sửa'),['0.5|1|1.5|2','']);if(!v)return;MT2.ebT=+v[0]||1;MT2.ebMin=+v[1]||8;runDanNep()}
-function ebInfo(pn){if(!pn||!pn.EB)return null;const E=outlineEdges(pn).filter(e=>pn.EB[e.i]);if(!E.length)return{txt:'',len:0,cu:0,cv:0,byT:{}};const byT={};let cu=0,cv=0;for(const e of E){const t=pn.EB[e.i];byT[t]=(byT[t]||0)+e.len;if(Math.abs(e.out[0])>Math.abs(e.out[1]))cu+=t;else cv+=t}
- const all=pn.P[0].o,du=Math.max(...all.map(q=>q[0]))-Math.min(...all.map(q=>q[0])),dv=Math.max(...all.map(q=>q[1]))-Math.min(...all.map(q=>q[1]));const lu=E.filter(e=>Math.abs(e.out[1])>Math.abs(e.out[0])),lv=E.filter(e=>Math.abs(e.out[0])>=Math.abs(e.out[1]));
+   if(cov<2){EB[ed.i]=ty.t;ne++}}d.pn.EB=EB;d.pn.EBK={};for(const k in EB)d.pn.EBK[k]=ty.id;d.pn.EBM={};ebArcFill(d.pn);d.pn._ebo=d.pn.P[0].o.map(q=>q.slice());np++}
+ endOp(`Đã dán nẹp ${ne} cạnh lộ trên ${np} tấm (${ty.code?ty.code+' – ':''}${ty.n})`)}
+async function danNepUI(){const L=ebTypes();const cur=ebType(EBCUR)||L[0];const lab=x=>(x.code?x.code+' – ':'')+x.n;const v=await UIAPI.inputbox(['Loại chỉ','Bỏ qua tấm mỏng hơn (mm)'],[lab(cur),MT2.ebMin||8],'Dán nẹp tự động các cạnh lộ – '+(sel.i.size?'tấm đang chọn':'cả vùng đang sửa'),[L.map(lab).join('|'),'']);if(!v)return;const t=L.find(x=>lab(x)===v[0])||cur;EBCUR=t.id;MT2.ebT=t.t;MT2.ebMin=+v[1]||8;runDanNep()}
+function ebInfo(pn){if(!pn||!pn.EB)return null;const E=outlineEdges(pn).filter(e=>pn.EB[e.i]);if(!E.length)return{txt:'',len:0,cu:0,cv:0,byT:{}};const byT={},sd={};for(const e of E){const t=pn.EB[e.i];byT[t]=(byT[t]||0)+e.len;const k=Math.abs(e.out[0])>Math.abs(e.out[1])?(e.out[0]>0?'R':'L'):(e.out[1]>0?'T':'B');sd[k]=Math.max(sd[k]||0,t)}const cu=(sd.R||0)+(sd.L||0),cv=(sd.T||0)+(sd.B||0);
+ const all=pn.P[0].o,du=Math.max(...all.map(q=>q[0]))-Math.min(...all.map(q=>q[0])),dv=Math.max(...all.map(q=>q[1]))-Math.min(...all.map(q=>q[1]));const lu=['T','B'].filter(k=>sd[k]),lv=['L','R'].filter(k=>sd[k]);
  const longU=du>=dv;const nD=(longU?lu:lv).length,nN=(longU?lv:lu).length;return{txt:[nD?nD+'D':'',nN?nN+'N':''].filter(Boolean).join(' ')+' '+[...new Set(E.map(e=>pn.EB[e.i]))].join('/')+'mm',byT,cu,cv,du,dv}}
 function ebObj0(pn,m){const E=outlineEdges(pn).filter(e=>pn.EB&&pn.EB[e.i]);if(!E.length)return null;const pts=[];const P3=(u,v,w)=>{const p=new T.Vector3();p.setComponent(pn.u,u);p.setComponent(pn.v,v);p.setComponent(pn.n,w);return p.applyMatrix4(m)};
  for(const e of E){const o=[e.out[0]*.6,e.out[1]*.6];for(const w of[pn.o+pn.t*.25,pn.o+pn.t*.75])pts.push(P3(e.a[0]+o[0],e.a[1]+o[1],w),P3(e.b[0]+o[0],e.b[1]+o[1],w))}return new T.LineSegments(new T.BufferGeometry().setFromPoints(pts),new T.LineBasicMaterial({color:0x2f9e44}))}
@@ -3315,7 +3315,7 @@ function ebTypes(){if(!M.ebt)M.ebt=[];return M.ebt}
 function ebType(id,t){const L=ebTypes();let x=L.find(z=>z.id===id);if(!x&&t!=null){const tid='t'+t;x=L.find(z=>z.id===tid);if(!x){x={id:tid,n:'Nẹp '+t+' mm',t:+t,c:EBDC[t]||'#2f9e44'};L.push(x)}}return x}
 function ebEdgeType(pn,i){const t=pn.EB&&pn.EB[i];if(!t)return null;const k=pn.EBK&&pn.EBK[i];return(k&&ebType(k))||ebType(null,t)}
 let EBCUR=null;
-function ebObj(pn,m){const E=outlineEdges(pn).filter(e=>pn.EB&&pn.EB[e.i]);if(!E.length)return null;const P3=(u,v,w)=>{const p=new T.Vector3();p.setComponent(pn.u,u);p.setComponent(pn.v,v);p.setComponent(pn.n,w);return p.applyMatrix4(m)};
+function ebObj(pn,m){if(!pn._ebo&&pn.P&&pn.P[0])pn._ebo=pn.P[0].o.map(q=>q.slice());const E=outlineEdges(pn).filter(e=>pn.EB&&pn.EB[e.i]);if(!E.length)return null;const P3=(u,v,w)=>{const p=new T.Vector3();p.setComponent(pn.u,u);p.setComponent(pn.v,v);p.setComponent(pn.n,w);return p.applyMatrix4(m)};
  const by=new Map(),w0=pn.o-.05,w1=pn.o+pn.t+.05;
  for(const e of E){const ty=ebEdgeType(pn,e.i),c=ty?ty.c:'#2f9e44';if(!by.has(c))by.set(c,{tri:[],ln:[]});const B=by.get(c);const k=.35+Math.min(.6,(+pn.EB[e.i]||1)*.15),o=[e.out[0]*k,e.out[1]*k];
   const a0=P3(e.a[0]+o[0],e.a[1]+o[1],w0),b0=P3(e.b[0]+o[0],e.b[1]+o[1],w0),b1=P3(e.b[0]+o[0],e.b[1]+o[1],w1),a1=P3(e.a[0]+o[0],e.a[1]+o[1],w1);
@@ -3338,13 +3338,14 @@ function ebPick(e){const L=leafAt(e);if(!L||!L.pn||!L.pn.P||!L.pn.P[0])return nu
 TOOLS.ebpaint={
  hover(e){clearTemp();const H=ebPick(e);TS.eb=H;if(!H){hideInf();return}const ty=ebType(EBCUR)||ebType(null,1);
   if(!H.ed&&!e.ctrlKey){lfLine(H.L,H.L.pn.P[0].o,0x8892a0,true);showInf(e,null,'Rê gần cạnh tấm để chọn cạnh · Ctrl: dán cả tấm');return}
-  const all=e.ctrlKey?outlineEdges(H.L.pn):[H.ed];if(e.ctrlKey&&e.shiftKey){}for(const ed of all)lfLine(H.L,[ed.a,ed.b],e.shiftKey?0xe03131:new T.Color(ty.c).getHex(),false);
+  const OE=outlineEdges(H.L.pn),all=e.ctrlKey?OE:ebChain(H.L.pn,H.ed.i).map(j=>OE[j]);if(e.ctrlKey&&e.shiftKey){}for(const ed of all)lfLine(H.L,[ed.a,ed.b],e.shiftKey?0xe03131:new T.Color(ty.c).getHex(),false);
   const cur=H.ed&&ebEdgeType(H.L.pn,H.ed.i);showInf(e,null,`${e.shiftKey?'Bỏ nẹp':e.altKey?'Hút loại nẹp':(e.ctrlKey?'Dán cả tấm: ':'Dán: ')+ty.n}${H.ed?` · cạnh ${Math.round(H.ed.len)} mm`:''}${cur?' · đang có: '+cur.n:''}`)},
  down(e){const H=TS.eb||ebPick(e);if(!H||(!H.ed&&!e.ctrlKey))return;const ty=ebType(EBCUR)||ebType(null,1);
   if(e.altKey&&H.ed){const cur=ebEdgeType(H.L.pn,H.ed.i);if(cur){EBCUR=cur.id;toast('Đang dùng: '+cur.n);if($('#ebp')&&$('#ebp').style.display==='flex')ebPanel()}return}
   snap();const pn=PN.uniq(H.L.ins).pn;pn.EB=pn.EB||{};pn.EBK=pn.EBK||{};const idx=e.ctrlKey?outlineEdges(pn).map(x=>x.i):[H.ed.i];
-  for(const i of idx){if(e.shiftKey){delete pn.EB[i];delete pn.EBK[i]}else{pn.EB[i]=ty.t;pn.EBK[i]=ty.id}}
-  if(!SHOWEB){SHOWEB=true;try{localStorage.setItem('mmn-eb','1')}catch(er){}}rebuild();saveLocal();TS.eb=null;clearTemp();toast(e.shiftKey?`Đã bỏ nẹp ${idx.length} cạnh`:`Đã dán ${ty.n} · ${idx.length} cạnh`);if($('#ebp')&&$('#ebp').style.display==='flex')ebPanel()},
+  let ids=idx;pn.EBM=pn.EBM||{};if(e.ctrlKey)pn.EBM={};else{const ch=ebChain(pn,H.ed.i);if(ch.length>1){ids=ch;ch.forEach(j=>pn.EBM[j]=1)}}
+  for(const i of ids){if(e.shiftKey){delete pn.EB[i];delete pn.EBK[i]}else{pn.EB[i]=ty.t;pn.EBK[i]=ty.id}}ebArcFill(pn);pn._ebo=pn.P[0].o.map(q=>q.slice());
+  if(!SHOWEB){SHOWEB=true;try{localStorage.setItem('mmn-eb','1')}catch(er){}}rebuild();saveLocal();TS.eb=null;clearTemp();toast(e.shiftKey?`Đã bỏ nẹp ${ids.length>1&&!e.ctrlKey?'cạnh cong':ids.length+' cạnh'}`:`Đã dán ${ty.n}${ids.length>1&&!e.ctrlKey?' · cạnh cong':' · '+ids.length+' cạnh'}`);if($('#ebp')&&$('#ebp').style.display==='flex')ebPanel()},
  up(){}};
 HINT.ebpaint='Dán cạnh: bấm vào cạnh tấm để dán loại nẹp đang chọn · Shift+bấm bỏ nẹp · Ctrl+bấm dán cả 4 cạnh · Alt+bấm hút loại nẹp · chọn loại nẹp ở bảng Dán cạnh';
 
@@ -3734,9 +3735,9 @@ function auxSides(pat,i,n){if(n===1)return[-1,1];const first=i===0,last=i===n-1,
 function ebRemap(oldO,EB,EBK,newO){const on=(p,a,b)=>{const dx=b[0]-a[0],dy=b[1]-a[1],l2=dx*dx+dy*dy||1,t=((p[0]-a[0])*dx+(p[1]-a[1])*dy)/l2;if(t<-1e-3||t>1+1e-3)return false;return Math.hypot(p[0]-a[0]-t*dx,p[1]-a[1]-t*dy)<.05};const nE={},nK={};
  newO.forEach((a,i)=>{const b=newO[(i+1)%newO.length];oldO.forEach((p,j)=>{const q=oldO[(j+1)%oldO.length];if(EB&&EB[j]&&on(a,p,q)&&on(b,p,q)){nE[i]=EB[j];if(EBK&&EBK[j])nK[i]=EBK[j]}})});return{EB:nE,EBK:nK}}
 function pnBool(d,rect,op){const pn=d.pn;if(!pn.lkBak){pn.lkBak=JSON.parse(JSON.stringify(pn.P));pn.lkEB={EB:JSON.parse(JSON.stringify(pn.EB||{})),EBK:JSON.parse(JSON.stringify(pn.EBK||{}))}}
- const old=pn.P[0].o;const R=G.bool2d(pn.P,[{o:rect,h:[]}],op);if(!R||!R.length)return false;R.sort((a,b)=>Math.abs(pArea(b.o))-Math.abs(pArea(a.o)));pn.P=R;if(pn.EB&&Object.keys(pn.EB).length){const m=ebRemap(old,pn.EB,pn.EBK,R[0].o);pn.EB=m.EB;pn.EBK=m.EBK}return true}
+ const old=pn.P[0].o;const R=G.bool2d(pn.P,[{o:rect,h:[]}],op);if(!R||!R.length)return false;R.sort((a,b)=>Math.abs(pArea(b.o))-Math.abs(pArea(a.o)));pn.P=R;void old;return true}
 {const lc0=lkClear;lkClear=function(L){let n=lc0(L);for(const lf of L){const d=M.defs[lf.ins.def];if(!d||!d.pn)continue;const pn=d.pn;let ch=false;
- if(pn.K&&pn.K.some(k=>k.lk)){pn.K=pn.K.filter(k=>!k.lk);ch=true;n++}if(pn.lkBak){pn.P=pn.lkBak;delete pn.lkBak;if(pn.lkEB){pn.EB=pn.lkEB.EB;pn.EBK=pn.lkEB.EBK;delete pn.lkEB}ch=true;n++}if(pn.DOG){delete pn.DOG;ch=true}if(pn.LKJ){delete pn.LKJ;ch=true}if(ch)PN.regen(d)}return n}}
+ if(pn.K&&pn.K.some(k=>k.lk)){pn.K=pn.K.filter(k=>!k.lk);ch=true;n++}if(pn.lkBak){pn.P=pn.lkBak;delete pn.lkBak;if(pn.lkEB){pn.EB=pn.lkEB.EB;pn.EBK=pn.lkEB.EBK;delete pn.lkEB}pn._ebo=pn.P[0].o.map(q=>q.slice());ch=true;n++}if(pn.DOG){delete pn.DOG;ch=true}if(pn.LKJ){delete pn.LKJ;ch=true}if(ch)PN.regen(d)}return n}}
 /* chạy liên kết theo loại */
 function runLK(T){T=T||lkCur();if(!T)return;const L=lkScope().filter(l=>l.pn.t>=LKG.tmin-.01&&l.pn.t<=LKG.tmax+.01);if(!L.length)return toast(`Không có tấm dày ${LKG.tmin}–${LKG.tmax} mm trong vùng (chỉnh “Nhận diện ván theo độ dày”)`);
  const J=findJoints(L);if(!J.length)return toast('Không tìm thấy mối ghép chữ T / L giữa các tấm');snap();lkClear(L);const p=T.p;let nj=0,na=0,sk=0;
@@ -3873,6 +3874,15 @@ function ebDiagram(outer,ebs,w,h,maxS,drills,showCode){const sc=maxS/Math.max(w,
  for(const x of(drills||[]).slice(0,40))s+=`<circle cx="${(2+x.x*sc).toFixed(2)}" cy="${(2+(h-x.y)*sc).toFixed(2)}" r="${Math.max(.45,x.d/2*sc).toFixed(2)}" fill="none" stroke="#000" stroke-width=".25"/>`;return s+'</svg>'}
 function ebTemDemo(){const L=ebTypes().slice(0,4),w=600,h=400,o=[[0,0],[w,0],[w,h],[0,h]];const ebs=[[0,1,[0,-1]],[1,2,[1,0]],[2,3,[0,1]],[3,0,[-1,0]]].map(([i,j,out],k)=>({a:o[i],b:o[j],out,ty:L[k%L.length]}));
  return`<div class="ebdm">${ebDiagram(o,ebs,w,h,60,[],EBO.code)}</div><div class="ebleg">${L.map(x=>`<span>${ebSymIcon(x.sym)}<b>${esc(x.code)}</b> ${esc(x.n)}</span>`).join('')}</div>`}
+function ebChain(pn,i){const E=outlineEdges(pn),n=E.length,arc=E.map(e=>e.len<40);if(!arc[i]||arc.every(Boolean)&&n>8&&false)return[i];if(arc.every(Boolean))return E.map(e=>e.i);let s=i;while(arc[(s-1+n)%n])s=(s-1+n)%n;const ch=[];let k=s;while(arc[k]&&ch.length<n){ch.push(k);k=(k+1)%n}return ch}
+function ebArcFill(pn){if(!pn||!pn.P||!pn.P[0])return;const E=outlineEdges(pn),n=E.length;if(n<3)return;const arc=E.map(e=>e.len<40);if(arc.every(Boolean)||!arc.some(Boolean))return;pn.EB=pn.EB||{};pn.EBK=pn.EBK||{};const M0=pn.EBM||{};const seen=new Set();
+ for(let i=0;i<n;i++){if(!arc[i]||seen.has(i))continue;let s=i;while(arc[(s-1+n)%n])s=(s-1+n)%n;const ch=[];let k=s;while(arc[k]&&!seen.has(k)){ch.push(k);seen.add(k);k=(k+1)%n}
+  if(ch.some(j=>M0[j]))continue;const pv=(s-1+n)%n,nx=k,src=pn.EB[pv]?pv:pn.EB[nx]?nx:null;
+  for(const j of ch){if(src==null){delete pn.EB[j];delete pn.EBK[j]}else{pn.EB[j]=pn.EB[src];if(pn.EBK[src])pn.EBK[j]=pn.EBK[src];else delete pn.EBK[j]}}}}
+function ebSync(pn){if(!pn||!pn.P||!pn.P[0])return;const cur=pn.P[0].o,old=pn._ebo;
+ if(old&&pn.EB&&Object.keys(pn.EB).length){const same=old.length===cur.length&&old.every((q,i)=>Math.abs(q[0]-cur[i][0])<1e-6&&Math.abs(q[1]-cur[i][1])<1e-6);if(!same){const m=ebRemap(old,pn.EB,pn.EBK,cur);pn.EB=m.EB;pn.EBK=m.EBK;pn.EBM={};ebArcFill(pn)}}
+ pn._ebo=cur.map(q=>q.slice())}
+{const rg0=PN.regen;PN.regen=function(d){try{if(d&&d.pn)ebSync(d.pn)}catch(e){console.error(e)}return rg0.call(PN,d)}}
 function ebCodes(p){const c={};for(const e of p.eb||[])if(e.ty){const k=e.ty.code||'?';c[k]=(c[k]||0)+1}return Object.entries(c).map(([k,n])=>k+(n>1?'×'+n:'')).join(' ')}
 
 function miniOpts(){const sel2=(id,cur,opts)=>`<select id="${id}">${opts.map(([v,t])=>`<option value="${v}" ${String(cur)===String(v)?'selected':''}>${t}</option>`).join('')}</select>`;let h='';
@@ -3926,10 +3936,10 @@ function routeFiles(fs){const L=[...fs];const pl=L.filter(f=>/\.(js|rb|rbz)$/i.t
 addEventListener('dragover',e=>{e.preventDefault()});addEventListener('drop',e=>{e.preventDefault();if(e.dataTransfer&&e.dataTransfer.files.length)routeFiles(e.dataTransfer.files)});
 document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&(e.key==='PageDown'||e.key==='PageUp')){e.preventDefault();switchDoc((DI+(e.key==='PageDown'?1:DOCS.length-1))%DOCS.length)}if(e.altKey&&/^[1-9]$/.test(e.key)){e.preventDefault();switchDoc(+e.key-1)}});
 addEventListener('beforeunload',()=>{stash();saveLocal()});
-window.MMN={openEBS,ebTypes:()=>ebTypes(),temHTML,runLK,lkStats,get LKL(){return LKL},LKG,hingeRun,LKS,moiRay,moiRayDel,openLKS,openCNC,nestSmart,dogGeom,cncTools,LS,ledSimToggle,exportCNC,get world(){return world},hingeDel,hingePlan,ebPanel,openNest,runNest,gcSheet,prodParts,get NEST(){return NEST},nestDXF,zipStore,temHTML,CNC,BLO,ebTotals,applyHole,PN,MT2,MGROUPS,gopTam,catTheo,mongCai,ngamAmDuong,khuDao,boTatCa,nepOffset,taoMat,fixTam,lamMem,loBan,duoiTam,khoaTruc,stretchDo,makeCompUI,MT,gapAt,panelsIn,collectParts,faceToPanel,checkOverlap,PLUG,addPluginCode,SAMPLES,newDoc,switchDoc,closeDoc,get DOCS(){return DOCS},get DI(){return DI},openMenu,menuFor,pasteClip,copySel,flipSel,get M(){return M},get sel(){return sel},get TS(){return TS},get ctx(){return ctx},get cache(){return cache},runLienKet,runDanNep,ganTemUI,findJoints,lkScope,trimKnife,dimTongThe,magicDim,noiNetHo,timCanhHo,khauMenu,toggleSmart,spStart,hitLeaf,cutLeafLine,holeLeaf,rotAx,alignSel,mirCopy,smartThick:()=>smartThick(),cutLeaf,isoToggle,openRAI,raiPrompt,raiCapture,raiMats,mlPlan,LIBM,libDef,lopt,toggleMLib,serSel,placeMine,polysOfData,hwPlan,exportCNC,drillCsv,cutList,leavesOf,deepHit,setTool,rebuild,proj,walk,setView,fit,undo,intersectSel,openImport,makeGroup,C,placeCam};
+window.MMN={roundCorners,corners2,ebInfo,ebArcFill,openEBS,ebTypes:()=>ebTypes(),temHTML,runLK,lkStats,get LKL(){return LKL},LKG,hingeRun,LKS,moiRay,moiRayDel,openLKS,openCNC,nestSmart,dogGeom,cncTools,LS,ledSimToggle,exportCNC,get world(){return world},hingeDel,hingePlan,ebPanel,openNest,runNest,gcSheet,prodParts,get NEST(){return NEST},nestDXF,zipStore,temHTML,CNC,BLO,ebTotals,applyHole,PN,MT2,MGROUPS,gopTam,catTheo,mongCai,ngamAmDuong,khuDao,boTatCa,nepOffset,taoMat,fixTam,lamMem,loBan,duoiTam,khoaTruc,stretchDo,makeCompUI,MT,gapAt,panelsIn,collectParts,faceToPanel,checkOverlap,PLUG,addPluginCode,SAMPLES,newDoc,switchDoc,closeDoc,get DOCS(){return DOCS},get DI(){return DI},openMenu,menuFor,pasteClip,copySel,flipSel,get M(){return M},get sel(){return sel},get TS(){return TS},get ctx(){return ctx},get cache(){return cache},runLienKet,runDanNep,ganTemUI,findJoints,lkScope,trimKnife,dimTongThe,magicDim,noiNetHo,timCanhHo,khauMenu,toggleSmart,spStart,hitLeaf,cutLeafLine,holeLeaf,rotAx,alignSel,mirCopy,smartThick:()=>smartThick(),cutLeaf,isoToggle,openRAI,raiPrompt,raiCapture,raiMats,mlPlan,LIBM,libDef,lopt,toggleMLib,serSel,placeMine,polysOfData,hwPlan,exportCNC,drillCsv,cutList,leavesOf,deepHit,setTool,rebuild,proj,walk,setView,fit,undo,intersectSel,openImport,makeGroup,C,placeCam};
 }
 
-setTimeout(()=>{try{const t=document.querySelector("#toast");t.textContent="MMN Vẽ 3D – bản 4.25";t.classList.add("show");setTimeout(()=>t.classList.remove("show"),3000)}catch(e){}},600);
+setTimeout(()=>{try{const t=document.querySelector("#toast");t.textContent="MMN Vẽ 3D – bản 4.26";t.classList.add("show");setTimeout(()=>t.classList.remove("show"),3000)}catch(e){}},600);
 </script>
 </body>
 </html>

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="google" content="notranslate">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>MMN Vẽ 3D – bản 4.35</title>
+<title>MMN Vẽ 3D – bản 4.36</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -415,7 +415,7 @@ body.rbon #updBtn .lb{display:none}body.rbon #updBtn{width:34px;justify-content:
 <body>
 <div class="app">
  <div class="top">
-  <div class="logo"><b>MMN</b><span>Vẽ 3D</span><small>Bản 4.35</small></div>
+  <div class="logo"><b>MMN</b><span>Vẽ 3D</span><small>Bản 4.36</small></div>
   <input id="fname" aria-label="Tên bản vẽ">
   <button class="tb" data-a="new" title="Bản vẽ mới trong tab mới">＋<span class="lb">Mới</span></button>
   <button class="tb" data-a="open" title="Mở bản vẽ .json, hoặc nhập .dae/.obj xuất từ SketchUp">📂<span class="lb">Mở / Nhập</span></button>
@@ -762,7 +762,7 @@ root.MMNGeo={offsetPts,bool2d,polyArea,circle2,rect2,panelGeo,boxToPanel,regionT
 
 </script>
 <script>
-window.MMN_VER="4.35";
+window.MMN_VER="4.36";
 /* MMN Vẽ 3D – giao diện & bộ công cụ kiểu SketchUp */
 {
 'use strict';
@@ -4032,13 +4032,13 @@ function simParse(txt,o){const L=String(txt).split(/\r?\n/),mv=[],warn=[],tch=[]
 const SIM={};try{SIM.pal=localStorage.getItem('mmn.simpal')||'ro'}catch(e){}
 const simFmtT=s=>{s=Math.max(0,Math.round(s));const h=s/3600|0,m=(s%3600)/60|0,ss=s%60;return(h?h+'g ':'')+(h||m?m+'p ':'')+ss+'s'};
 function simLoad(src){Object.assign(SIM,{src,name:src.name,W:src.W,H:src.H,t:src.t,zt:src.zt});const P=simParse(src.txt,src);Object.assign(SIM,P);
- const res=Math.max(1,Math.ceil(Math.sqrt(SIM.W*SIM.H/9e5)*2)/2);SIM.res=res;SIM.gw=Math.ceil(SIM.W/res);SIM.gh=Math.ceil(SIM.H/res);SIM.D=new Float32Array(SIM.gw*SIM.gh);
+ const res=Math.max(.5,Math.ceil(Math.sqrt(SIM.W*SIM.H/6e6)*4)/4);SIM.res=res;SIM.gw=Math.ceil(SIM.W/res);SIM.gh=Math.ceil(SIM.H/res);SIM.D=new Float32Array(SIM.gw*SIM.gh);SIM.C=new Uint8Array(SIM.gw*SIM.gh);
  SIM.off=document.createElement('canvas');SIM.off.width=SIM.gw;SIM.off.height=SIM.gh;SIM.oc=SIM.off.getContext('2d');SIM.img=SIM.oc.createImageData(SIM.gw,SIM.gh);
  SIM.simT=0;SIM.mi=0;SIM.mf=0;SIM.trail=[];SIM.dirty=[0,0,SIM.gw-1,SIM.gh-1];simPaint();SIM.pathC=null;SIM.glMesh=null;SIM.v3dirty=1;simFit()}
-function simReset(){SIM.D.fill(0);SIM.mi=0;SIM.mf=0;SIM.simT=0;SIM.trail=[];SIM.dirty=[0,0,SIM.gw-1,SIM.gh-1];SIM.v3dirty=1}
+function simReset(){SIM.D.fill(0);SIM.C.fill(0);SIM.mi=0;SIM.mf=0;SIM.simT=0;SIM.trail=[];SIM.dirty=[0,0,SIM.gw-1,SIM.gh-1];SIM.v3dirty=1}
 function simRad(T,dep){if(!T)return 3;if(T.k==='vbit')return Math.max(.1,Math.min(T.d/2,dep*Math.tan((T.a||90)/2*Math.PI/180)));return T.d/2}
-function simStamp(x,y,r,dep){const S=SIM,rs=S.res,cx=x/rs,cy=y/rs,rr=Math.max(r/rs,.5),r2=rr*rr,gw=S.gw,gh=S.gh,d=Math.min(dep,S.t+1);const i0=Math.max(0,Math.floor(cx-rr)),i1=Math.min(gw-1,Math.ceil(cx+rr)),j0=Math.max(0,Math.floor(cy-rr)),j1=Math.min(gh-1,Math.ceil(cy+rr));if(i0>i1||j0>j1)return;
- for(let j=j0;j<=j1;j++){const dy=j+.5-cy,o=j*gw;for(let i=i0;i<=i1;i++){const dx=i+.5-cx;if(dx*dx+dy*dy<=r2&&S.D[o+i]<d)S.D[o+i]=d}}
+function simStamp(x,y,r,dep){const S=SIM,rs=S.res,cx=x/rs,cy=y/rs,rr=Math.max(r/rs,.5),r2=rr*rr,gw=S.gw,gh=S.gh,d=Math.min(dep,S.t+1);const i0=Math.max(0,Math.floor(cx-rr-1)),i1=Math.min(gw-1,Math.ceil(cx+rr+1)),j0=Math.max(0,Math.floor(cy-rr-1)),j1=Math.min(gh-1,Math.ceil(cy+rr+1));if(i0>i1||j0>j1)return;const ro=(rr+.5)*(rr+.5);
+ for(let j=j0;j<=j1;j++){const dy=j+.5-cy,o=j*gw;for(let i=i0;i<=i1;i++){const dx=i+.5-cx,q=dx*dx+dy*dy;if(q>=ro)continue;const c=q<=r2?(q<=(rr-.5)*(rr-.5)||rr<.75?1:rr-Math.sqrt(q)+.5):rr-Math.sqrt(q)+.5,v=c>=1?d:d*Math.max(0,c);const cc=Math.min(255,Math.max(0,c)*255);if(cc<=0)continue;if(S.D[o+i]<d)S.D[o+i]=d;if(S.C[o+i]<cc)S.C[o+i]=cc}}
  const D=S.dirty;if(!D)S.dirty=[i0,j0,i1,j1];else{D[0]=Math.min(D[0],i0);D[1]=Math.min(D[1],j0);D[2]=Math.max(D[2],i1);D[3]=Math.max(D[3],j1)}S.v3dirty=1}
 function simCut(m,f0,f1){const zt=SIM.zt;const za=m.z0+(m.z1-m.z0)*f0,zb=m.z0+(m.z1-m.z0)*f1;if(za>=zt&&zb>=zt)return;const L=Math.hypot(m.x1-m.x0,m.y1-m.y0)*(f1-f0),n=Math.max(1,Math.ceil(L/(SIM.res*.5)));
  for(let k=0;k<=n;k++){const u=f0+(f1-f0)*k/n,z=m.z0+(m.z1-m.z0)*u,dep=zt-z;if(dep<=0)continue;simStamp(m.x0+(m.x1-m.x0)*u,m.y0+(m.y1-m.y0)*u,simRad(m.T,dep),dep)}}
@@ -4051,7 +4051,7 @@ const SIMPAL={ro:{top:[240,226,196],edge:[201,170,120],bed:[52,58,66],sh:[[255,2
 function simCol(d,t){const P=SIMPAL[SIM.pal||'ro'];if(d<=0)return P.top;if(d>=t-.02)return P.bed;const k=Math.min(.999,d/t)*(P.sh.length-1),i=k|0,f=k-i,a=P.sh[i],b=P.sh[i+1];return[a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f,a[2]+(b[2]-a[2])*f]}
 function simPaint(){const S=SIM,D=S.dirty;if(!D)return;S.dirty=null;const gw=S.gw,gh=S.gh,px=S.img.data,t=S.t,rs=S.res;const i0=Math.max(0,D[0]-1),i1=Math.min(gw-1,D[2]+1),j0=Math.max(0,D[1]-1),j1=Math.min(gh-1,D[3]+1);const A=S.D;
  const wc=SIM.wc||[226,198,154];
- for(let j=j0;j<=j1;j++)for(let i=i0;i<=i1;i++){const o=j*gw+i,d=A[o],q=((gh-1-j)*gw+i)*4;let R,G,B;
+ const CV=S.C;for(let j=j0;j<=j1;j++)for(let i=i0;i<=i1;i++){const o=j*gw+i,d=CV[o]<128?0:A[o],q=((gh-1-j)*gw+i)*4;let R,G,B;
   const c=simCol(d,t);if(d<=0){const gr=SIM.pal==='go'?((i*7+((j*3)>>2))%23)/23*10:0;R=c[0]-gr;G=c[1]-gr;B=c[2]-gr}
   else{const dl=i>0?A[o-1]:d,dr=i<gw-1?A[o+1]:d,dd=j>0?A[o-gw]:d,du=j<gh-1?A[o+gw]:d;const sh=Math.max(.55,Math.min(1.35,1+.22*((dr-dl)-(du-dd))/rs));R=c[0]*sh;G=c[1]*sh;B=c[2]*sh}
   px[q]=R;px[q+1]=G;px[q+2]=B;px[q+3]=255}
@@ -4095,47 +4095,48 @@ function simGLInit(){const S=SIM,cv=$('#csgl');if(!cv)return false;if(S.gl&&S.gl
  const pr=(v,f)=>{const p=gl.createProgram();gl.attachShader(p,sh(gl.VERTEX_SHADER,v));gl.attachShader(p,sh(gl.FRAGMENT_SHADER,f));gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw new Error(gl.getProgramInfoLog(p));return p};
  try{
  S.pT=pr(`#version 300 es
-in vec2 uv;uniform sampler2D D;uniform mat4 mvp;uniform vec4 sz;out vec2 vUv;
-void main(){vUv=uv;float d=texture(D,uv).r*(sz.z+1.0);float h=d>=sz.z-0.02?0.0:max(0.0,sz.z-d);gl_Position=mvp*vec4(uv.x*sz.x,uv.y*sz.y,h*sz.w,1.0);}`,
+in vec3 p;uniform mat4 mvp;out vec3 vP;void main(){vP=p;gl_Position=mvp*vec4(p,1.0);}`,
  `#version 300 es
-precision highp float;in vec2 vUv;uniform sampler2D D;uniform vec4 sz;uniform vec2 tx;uniform vec3 cT,cB,c0,c1,c2,c3;out vec4 o;
-float H(vec2 u){float d=texture(D,u).r*(sz.z+1.0);return d>=sz.z-0.02?0.0:max(0.0,sz.z-d);}
-void main(){float d=texture(D,vUv).r*(sz.z+1.0);vec3 c;if(d<=0.001)c=cT;else if(d>=sz.z-0.02)c=cB;else{float k=clamp(d/sz.z,0.0,0.999)*3.0;c=k<1.0?mix(c0,c1,k):k<2.0?mix(c1,c2,k-1.0):mix(c2,c3,k-2.0);}
- float hx=(H(vUv+vec2(tx.x,0))-H(vUv-vec2(tx.x,0)))*sz.w/(2.0*tx.x*sz.x),hy=(H(vUv+vec2(0,tx.y))-H(vUv-vec2(0,tx.y)))*sz.w/(2.0*tx.y*sz.y);vec3 n=normalize(vec3(-hx,-hy,1.0));
- float l=0.42+0.62*max(0.0,dot(n,normalize(vec3(-0.45,-0.6,0.85))));o=vec4(c*l,1.0);}`);
+precision highp float;in vec3 vP;uniform sampler2D D;uniform mat4 mvp;uniform vec4 sz;uniform vec2 gs,tx;uniform vec3 eye,cT,cB,c0,c1,c2,c3;out vec4 o;
+float H(vec2 xy){vec2 u=xy/gs;if(u.x<0.0||u.y<0.0||xy.x>sz.x||xy.y>sz.y)return sz.z*sz.w;if(texture(D,u).g<0.5)return sz.z*sz.w;ivec2 ts=textureSize(D,0);float d=texelFetch(D,clamp(ivec2(u*vec2(ts)),ivec2(0),ts-1),0).r*(sz.z+1.0);return d>=sz.z-0.03?0.0:max(0.0,sz.z-d)*sz.w;}
+vec3 pal(float d){if(d<=0.02)return cT;if(d>=sz.z-0.03)return cB;float k=clamp(d/sz.z,0.0,0.999)*3.0;return k<1.0?mix(c0,c1,k):k<2.0?mix(c1,c2,k-1.0):mix(c2,c3,k-2.0);}
+void main(){vec3 dir=normalize(vP-eye);float T=sz.z*sz.w;vec3 q=vP;float hit=0.0;
+ if(H(q.xy)<T-0.001&&dir.z<-0.0005){float se=(T+0.01)/(-dir.z);float hd=se*length(dir.xy);float st=max(tx.x*gs.x*0.5,hd/240.0);int n=int(clamp(hd/st,4.0,240.0));float ds=se/float(n);float s0=0.0,s1=0.0;bool f=false;
+  for(int i=1;i<=240;i++){if(i>n)break;s1=ds*float(i);vec3 r=vP+dir*s1;if(r.z<=H(r.xy)){f=true;break;}s0=s1;}
+  if(!f)s1=se;for(int k=0;k<6;k++){float m=(s0+s1)*0.5;vec3 r=vP+dir*m;if(r.z<=H(r.xy))s1=m;else s0=m;}q=vP+dir*s1;hit=1.0;}
+ float e=tx.x*gs.x*0.75;float hx=(H(q.xy+vec2(e,0))-H(q.xy-vec2(e,0)))/(2.0*e),hy=(H(q.xy+vec2(0,e))-H(q.xy-vec2(0,e)))/(2.0*e);
+ vec3 n=hit>0.5?normalize(vec3(-hx,-hy,0.35)):vec3(0,0,1);if(hit>0.5&&abs(q.z-H(q.xy))<0.05*sz.w&&length(vec2(hx,hy))<0.3)n=vec3(0,0,1);if(hit>0.5&&H(q.xy)>q.z+0.05*sz.w){vec2 u=q.xy/gs,t2=tx*1.5;float gx=texture(D,u+vec2(t2.x,0)).g-texture(D,u-vec2(t2.x,0)).g,gy=texture(D,u+vec2(0,t2.y)).g-texture(D,u-vec2(0,t2.y)).g;if(abs(gx)+abs(gy)>0.001)n=normalize(vec3(gx,gy,0.08));}
+ float dep=(T-q.z)/sz.w;vec3 c=q.z<=0.02?cB:pal(dep);if(q.z>0.02&&dep>0.02&&n.z<0.9)c*=0.82;
+ float l=0.45+0.6*max(0.0,dot(n,normalize(vec3(-0.45,-0.6,0.85))));o=vec4(c*l,1.0);vec4 cp=mvp*vec4(q,1.0);gl_FragDepth=clamp(cp.z/cp.w*0.5+0.5,0.0,1.0);}`);
  S.pS=pr(`#version 300 es
 in vec3 p;in vec3 n;uniform mat4 mvp;out vec3 vn;void main(){vn=n;gl_Position=mvp*vec4(p,1.0);}`,
  `#version 300 es
 precision mediump float;in vec3 vn;uniform vec4 col;out vec4 o;void main(){float l=dot(vn,vn)>0.5?0.5+0.55*max(0.0,dot(normalize(vn),normalize(vec3(-0.45,-0.6,0.85)))):1.0;o=vec4(col.rgb*l,col.a);}`);
  }catch(e){console.warn(e);return false}
  S.gl=gl;S.glCv=cv;S.glTex=gl.createTexture();S.glMesh=null;return true}
-function simGLBuild(){const S=SIM,gl=S.gl;if(!gl)return;const st=S.gw*S.gh>520000?2:1,nx=Math.floor((S.gw-1)/st)+1,ny=Math.floor((S.gh-1)/st)+1;const uv=new Float32Array(nx*ny*2);
- for(let j=0;j<ny;j++)for(let i=0;i<nx;i++){const k=(j*nx+i)*2;uv[k]=(Math.min(S.gw-1,i*st)+.5)/S.gw;uv[k+1]=(Math.min(S.gh-1,j*st)+.5)/S.gh}
- const idx=new Uint32Array((nx-1)*(ny-1)*6);let q=0;for(let j=0;j<ny-1;j++)for(let i=0;i<nx-1;i++){const a=j*nx+i,b=a+1,c=a+nx,d=c+1;idx[q++]=a;idx[q++]=b;idx[q++]=d;idx[q++]=a;idx[q++]=d;idx[q++]=c}
- const vao=gl.createVertexArray();gl.bindVertexArray(vao);const vb=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,vb);gl.bufferData(gl.ARRAY_BUFFER,uv,gl.STATIC_DRAW);const lu=gl.getAttribLocation(S.pT,'uv');gl.enableVertexAttribArray(lu);gl.vertexAttribPointer(lu,2,gl.FLOAT,false,0,0);
- const ib=gl.createBuffer();gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,ib);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,idx,gl.STATIC_DRAW);gl.bindVertexArray(null);S.glMesh={vao,n:idx.length};
- gl.bindTexture(gl.TEXTURE_2D,S.glTex);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.NEAREST);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.NEAREST);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
- S.glU8=new Uint8Array(S.gw*S.gh);S.glTexDirty=1;simGLStatic()}
+function simGLBuild(){const S=SIM,gl=S.gl;if(!gl)return;const vao=gl.createVertexArray();gl.bindVertexArray(vao);const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);S.glTopB=b;const lp=gl.getAttribLocation(S.pT,'p');gl.enableVertexAttribArray(lp);gl.vertexAttribPointer(lp,3,gl.FLOAT,false,0,0);gl.bindVertexArray(null);S.glMesh={vao,n:6};
+ gl.bindTexture(gl.TEXTURE_2D,S.glTex);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+ S.glU8=new Uint8Array(S.gw*S.gh*2);S.glTexDirty=1;simGLStatic()}
 function simGLBuf(arr){const S=SIM,gl=S.gl,vao=gl.createVertexArray();gl.bindVertexArray(vao);const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(arr),gl.STATIC_DRAW);const lp=gl.getAttribLocation(S.pS,'p'),ln=gl.getAttribLocation(S.pS,'n');
  gl.enableVertexAttribArray(lp);gl.vertexAttribPointer(lp,3,gl.FLOAT,false,24,0);if(ln>=0){gl.enableVertexAttribArray(ln);gl.vertexAttribPointer(ln,3,gl.FLOAT,false,24,12)}gl.bindVertexArray(null);return{vao,n:arr.length/6}}
 function simGLStatic(){const S=SIM,gl=S.gl;if(!gl)return;const ez=simTV().ez||1,T=S.t*ez,W=S.W,H=S.H,a=[];const quad=(p,n)=>{for(const i of[0,1,2,0,2,3])a.push(...p[i],...n)};
  quad([[0,0,0],[W,0,0],[W,0,T],[0,0,T]],[0,-1,0]);quad([[W,0,0],[W,H,0],[W,H,T],[W,0,T]],[1,0,0]);quad([[W,H,0],[0,H,0],[0,H,T],[W,H,T]],[0,1,0]);quad([[0,H,0],[0,0,0],[0,0,T],[0,H,T]],[-1,0,0]);
- S.glSide=simGLBuf(a);const bd=[],m=Math.max(W,H)*.06;for(const i of[0,1,2,0,2,3])bd.push(...[[-m,-m,-.6],[W+m,-m,-.6],[W+m,H+m,-.6],[-m,H+m,-.6]][i],0,0,1);S.glBed=simGLBuf(bd);
+ S.glSide=simGLBuf(a);if(S.glTopB){gl.bindBuffer(gl.ARRAY_BUFFER,S.glTopB);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([0,0,T,W,0,T,W,H,T,0,0,T,W,H,T,0,H,T]),gl.STATIC_DRAW)}const bd=[],m=Math.max(W,H)*.06;for(const i of[0,1,2,0,2,3])bd.push(...[[-m,-m,-.6],[W+m,-m,-.6],[W+m,H+m,-.6],[-m,H+m,-.6]][i],0,0,1);S.glBed=simGLBuf(bd);
  const zz=z=>(z-S.zt+S.t)*ez+.4,cl=[],rl=[];for(const m2 of S.mv){if(m2.len<.01)continue;(m2.g?cl:rl).push(m2.x0,m2.y0,zz(m2.z0),0,0,0,m2.x1,m2.y1,zz(m2.z1),0,0,0)}S.glCut=simGLBuf(cl);S.glRap=simGLBuf(rl);
  const cy=[],N=20;for(let i=0;i<N;i++){const a0=i/N*2*Math.PI,a1=(i+1)/N*2*Math.PI,p=(a,z)=>[Math.cos(a),Math.sin(a),z],n0=[Math.cos(a0),Math.sin(a0),0],n1=[Math.cos(a1),Math.sin(a1),0];
   cy.push(...p(a0,0),...n0,...p(a1,0),...n1,...p(a1,1),...n1,...p(a0,0),...n0,...p(a1,1),...n1,...p(a0,1),...n0,0,0,0,0,0,-1,...p(a1,0),0,0,-1,...p(a0,0),0,0,-1)}S.glCyl=simGLBuf(cy)}
 function simCam(){const S=SIM;if(!S.cam)S.cam={yaw:-.6,el:.6,dist:1,tx:0,ty:0};return S.cam}
 function simCamFit(){const S=SIM,c=simCam();c.tx=S.W/2;c.ty=S.H/2;c.dist=Math.max(S.W,S.H)*1.65}
 function simGLDraw(){const S=SIM,gl=S.gl,cv=$('#csgl');if(!gl||!S.glMesh)return;const dp=devicePixelRatio||1,w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return;if(cv.width!==Math.round(w*dp)||cv.height!==Math.round(h*dp)){cv.width=Math.round(w*dp);cv.height=Math.round(h*dp)}
- const now=performance.now();if((S.glTexDirty||S.v3dirty)&&(!S.play||now-(S.glT||0)>120)){S.glT=now;S.v3dirty=0;S.glTexDirty=0;const U=S.glU8,D=S.D,k=255/(S.t+1);for(let i=0;i<D.length;i++){const v=D[i]*k;U[i]=v>255?255:v}
-  gl.bindTexture(gl.TEXTURE_2D,S.glTex);gl.pixelStorei(gl.UNPACK_ALIGNMENT,1);gl.texImage2D(gl.TEXTURE_2D,0,gl.R8,S.gw,S.gh,0,gl.RED,gl.UNSIGNED_BYTE,U)}
+ const now=performance.now();if((S.glTexDirty||S.v3dirty)&&(!S.play||now-(S.glT||0)>120)){S.glT=now;S.v3dirty=0;S.glTexDirty=0;const U=S.glU8,D=S.D,C=S.C,k=255/(S.t+1);for(let i=0;i<D.length;i++){const v=D[i]*k;U[2*i]=v>255?255:v;U[2*i+1]=C[i]}
+  gl.bindTexture(gl.TEXTURE_2D,S.glTex);gl.pixelStorei(gl.UNPACK_ALIGNMENT,1);gl.texImage2D(gl.TEXTURE_2D,0,gl.RG8,S.gw,S.gh,0,gl.RG,gl.UNSIGNED_BYTE,U)}
  const P=SIMPAL[S.pal||'ro'],cc=a=>a.map(v=>v/255),ez=simTV().ez||1,c=simCam(),T=S.t*ez;
  const eye=[c.tx+c.dist*Math.cos(c.el)*Math.sin(c.yaw),c.ty-c.dist*Math.cos(c.el)*Math.cos(c.yaw),c.dist*Math.sin(c.el)];const V=SM4.look(eye,[c.tx,c.ty,0],[0,0,1]),Pm=SM4.per(32*Math.PI/180,w/h,Math.max(5,c.dist/200),c.dist*6),MVP=SM4.mul(Pm,V);
  gl.viewport(0,0,cv.width,cv.height);gl.clearColor(.17,.18,.21,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);
  gl.useProgram(S.pS);const uS=n=>gl.getUniformLocation(S.pS,n);const draw=(o,mvp,col,mode)=>{gl.uniformMatrix4fv(uS('mvp'),false,mvp);gl.uniform4fv(uS('col'),col);gl.bindVertexArray(o.vao);gl.drawArrays(mode,0,o.n)};
  draw(S.glBed,MVP,[.24,.26,.3,1],gl.TRIANGLES);draw(S.glSide,MVP,[...cc(P.edge),1],gl.TRIANGLES);
- gl.useProgram(S.pT);const uT=n=>gl.getUniformLocation(S.pT,n);gl.uniformMatrix4fv(uT('mvp'),false,MVP);gl.uniform4f(uT('sz'),S.W,S.H,S.t,ez);gl.uniform2f(uT('tx'),1/S.gw,1/S.gh);gl.uniform3fv(uT('cT'),cc(P.top));gl.uniform3fv(uT('cB'),cc(P.bed));P.sh.forEach((s,i)=>gl.uniform3fv(uT('c'+i),cc(s)));
- gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,S.glTex);gl.uniform1i(uT('D'),0);gl.enable(gl.POLYGON_OFFSET_FILL);gl.polygonOffset(1,1);gl.bindVertexArray(S.glMesh.vao);gl.drawElements(gl.TRIANGLES,S.glMesh.n,gl.UNSIGNED_INT,0);gl.disable(gl.POLYGON_OFFSET_FILL);
+ gl.useProgram(S.pT);const uT=n=>gl.getUniformLocation(S.pT,n);gl.uniformMatrix4fv(uT('mvp'),false,MVP);gl.uniform4f(uT('sz'),S.W,S.H,S.t,ez);gl.uniform2f(uT('tx'),1/S.gw,1/S.gh);gl.uniform2f(uT('gs'),S.gw*S.res,S.gh*S.res);gl.uniform3fv(uT('eye'),eye);gl.uniform3fv(uT('cT'),cc(P.top));gl.uniform3fv(uT('cB'),cc(P.bed));P.sh.forEach((s,i)=>gl.uniform3fv(uT('c'+i),cc(s)));
+ gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,S.glTex);gl.uniform1i(uT('D'),0);gl.bindVertexArray(S.glMesh.vao);gl.drawArrays(gl.TRIANGLES,0,6);
  gl.useProgram(S.pS);gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);if($('#csP').checked)draw(S.glCut,MVP,[.15,.4,.95,.55],gl.LINES);if($('#csR').checked)draw(S.glRap,MVP,[.95,.25,.25,.22],gl.LINES);
  const p=simPos(),Tl=p.m&&p.m.T,r=Tl?Math.max(.6,Tl.d/2):3,zb=(p.z-S.zt+S.t)*ez,cut=S.zt-p.z>0,L=Math.max(80,T*4);const Mo=(sx,sy,sz,x,y,z)=>[sx,0,0,0,0,sy,0,0,0,0,sz,0,x,y,z,1];
  draw(S.glCyl,SM4.mul(MVP,Mo(r,r,L,p.x,p.y,zb)),cut?[1,.48,0,1]:[.18,.75,.44,1],gl.TRIANGLES);draw(S.glCyl,SM4.mul(MVP,Mo(r*2.6,r*2.6,L*.5,p.x,p.y,zb+L)),[.55,.57,.62,1],gl.TRIANGLES);gl.disable(gl.BLEND);gl.bindVertexArray(null)}
@@ -4268,7 +4269,7 @@ addEventListener('beforeunload',()=>{stash();saveLocal()});
 window.MMN={roundCorners,corners2,ebInfo,ebArcFill,openEBS,ebTypes:()=>ebTypes(),temHTML,runLK,lkStats,get LKL(){return LKL},LKG,hingeRun,LKS,moiRay,moiRayDel,openLKS,openCNC,openSim,simParse,SIM,nestSmart,dogGeom,cncTools,LS,ledSimToggle,exportCNC,get world(){return world},hingeDel,hingePlan,ebPanel,openNest,runNest,gcSheet,prodParts,get NEST(){return NEST},nestDXF,zipStore,temHTML,CNC,BLO,ebTotals,applyHole,PN,MT2,MGROUPS,gopTam,catTheo,mongCai,ngamAmDuong,khuDao,boTatCa,nepOffset,taoMat,fixTam,lamMem,loBan,duoiTam,khoaTruc,stretchDo,makeCompUI,MT,gapAt,panelsIn,collectParts,faceToPanel,checkOverlap,PLUG,addPluginCode,SAMPLES,newDoc,switchDoc,closeDoc,get DOCS(){return DOCS},get DI(){return DI},openMenu,menuFor,pasteClip,copySel,flipSel,get M(){return M},get sel(){return sel},get TS(){return TS},get ctx(){return ctx},get cache(){return cache},runLienKet,runDanNep,ganTemUI,findJoints,lkScope,trimKnife,dimTongThe,magicDim,noiNetHo,timCanhHo,khauMenu,toggleSmart,spStart,hitLeaf,cutLeafLine,holeLeaf,rotAx,alignSel,mirCopy,smartThick:()=>smartThick(),cutLeaf,isoToggle,openRAI,raiPrompt,raiCapture,raiMats,mlPlan,LIBM,libDef,lopt,toggleMLib,serSel,placeMine,polysOfData,hwPlan,exportCNC,drillCsv,cutList,leavesOf,deepHit,setTool,rebuild,proj,walk,setView,fit,undo,intersectSel,openImport,makeGroup,C,placeCam};
 }
 
-setTimeout(()=>{try{const t=document.querySelector("#toast");t.textContent="MMN Vẽ 3D – bản 4.35";t.classList.add("show");setTimeout(()=>t.classList.remove("show"),3000)}catch(e){}},600);
+setTimeout(()=>{try{const t=document.querySelector("#toast");t.textContent="MMN Vẽ 3D – bản 4.36";t.classList.add("show");setTimeout(()=>t.classList.remove("show"),3000)}catch(e){}},600);
 </script>
 </body>
 </html>

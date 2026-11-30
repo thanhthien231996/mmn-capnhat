@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="google" content="notranslate">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>MMN Vẽ 3D – bản 4.28</title>
+<title>MMN Vẽ 3D – bản 4.29</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -396,7 +396,7 @@ body.rbon #updBtn .lb{display:none}body.rbon #updBtn{width:34px;justify-content:
 <body>
 <div class="app">
  <div class="top">
-  <div class="logo"><b>MMN</b><span>Vẽ 3D</span><small>Bản 4.28</small></div>
+  <div class="logo"><b>MMN</b><span>Vẽ 3D</span><small>Bản 4.29</small></div>
   <input id="fname" aria-label="Tên bản vẽ">
   <button class="tb" data-a="new" title="Bản vẽ mới trong tab mới">＋<span class="lb">Mới</span></button>
   <button class="tb" data-a="open" title="Mở bản vẽ .json, hoặc nhập .dae/.obj xuất từ SketchUp">📂<span class="lb">Mở / Nhập</span></button>
@@ -743,7 +743,7 @@ root.MMNGeo={offsetPts,bool2d,polyArea,circle2,rect2,panelGeo,boxToPanel,regionT
 
 </script>
 <script>
-window.MMN_VER="4.28";
+window.MMN_VER="4.29";
 /* MMN Vẽ 3D – giao diện & bộ công cụ kiểu SketchUp */
 {
 'use strict';
@@ -1146,7 +1146,7 @@ document.addEventListener('keydown',e=>{const tg=e.target;
  if(e.key==='Control'||e.key==='Meta'){if(TS.W&&(tool==='move'||tool==='rotate')){TS.copy=!TS.copy;if(lastMove)pend=lastMove}return}
  if(e.key==='Shift'&&!e.repeat){if(TS.lastAx&&busy()&&!TS.lock){TS.lock=TS.lastAx;TS.shiftLock=1;if(lastMove)pend=lastMove}return}
  if(ARR[e.key]||e.key==='ArrowDown'){e.preventDefault();const a=ARR[e.key]||null;if(tool==='rotate'&&!TS.ref)TS.lockN=TS.lockN===a?null:a;else TS.lock=TS.lock===a?null:a;if(lastMove)pend=lastMove;return}
- if(/^[0-9.,\-\/*]$/.test(e.key)&&!ctrl&&(busy()||LAST||tool==='qpanel'||tool==='catdoi'||tool==='tcanh')){e.preventDefault();const v=$('#vcb');v.focus();v.value+=e.key;return}
+ if(/^[0-9.,\-\/*]$/.test(e.key)&&!ctrl&&(busy()||LAST||tool==='qpanel'||tool==='catdoi'||tool==='tcanh'||(tool==='mini'&&TS.R))){e.preventDefault();const v=$('#vcb');v.focus();v.value+=e.key;return}
  if(e.key==='Escape'){if(busy()||TS.cancel){if(TS.cancel)TS.cancel();setTool(tool);rebuild();return}if(selCount()){clearSel();return rebuild()}if(ctx.length){ctx.pop();clearSel();return rebuild()}return setTool('select')}
  if(e.key==='Delete'||e.key==='Backspace'){e.preventDefault();if(delAnn()){if(sel.f.size||sel.e.size||sel.i.size)delSel();return}return delSel()}
  if(e.shiftKey&&k==='z')return fit();
@@ -1255,10 +1255,10 @@ function renderOpts(){let h='';
  if(['line','move','tape'].includes(tool))h+=`<span class="mute">Khoá trục: ${TS.lock?AXN[TS.lock]:'không'} (→ ← ↑ ↓)</span>`;
  if(tool==='rotate')h+=`<span class="mute">Trục xoay: ${TS.lockN?AXN[TS.lockN]:'theo mặt dưới chuột'} (→ ← ↑)</span>`;
  if(['mini','canh','nk','oru'].includes(tool))h+=`<label title="Tự lấy độ dày tấm hông của khoang làm độ dày đợt/vách/nan/cánh/thành hộc; đáy hộc theo độ dày tấm hậu"><input type="checkbox" id="o2AT" ${MT2.autoT!==false?'checked':''}> Dày theo khung</label>`;
- if(tool==='mini')h+=`<label>Kiểu <select id="mMode">${[['dot','Đợt (ngang)'],['vach','Vách (đứng)'],['ndot','Chia đều đợt'],['nvach','Chia đều vách']].map(([v,t])=>`<option value="${v}" ${MT.mode===v?'selected':''}>${t}</option>`).join('')}</select></label><label>Dày <input id="mT" type="number" value="${MT.t}"></label>${MT.mode[0]==='n'?`<label>Số tấm <input id="mN" type="number" min="1" value="${MT.n}"></label>`:''}<label>Lùi trước <input id="mS" type="number" value="${MT.set}"></label>`;
+ if(tool==='mini')h+=`<label>Kiểu <select id="mMode">${[['dot','Đợt (ngang)'],['vach','Vách (đứng)']].map(([v,t])=>`<option value="${v}" ${MT.mode.replace(/^n/,'')===v?'selected':''}>${t}</option>`).join('')}</select></label><label>Dày <input id="mT" type="number" value="${MT.t}"></label><label title="Gõ số = khoảng cách từ ${MT.mode.includes('vach')?'trái':'đáy'}; /2, /3… = chia đều 2, 3… khoang; 3* = 3 tấm chia đều. Rê chuột vào khoang rồi Enter">Nhập <input id="mIn" type="text" placeholder="600 hoặc /3" style="width:90px"></label><label>Lùi trước <input id="mS" type="number" value="${MT.set}"></label>`;
  h+=miniOpts();h+=plugBarHTML();const W=walk();h+=`<span class="stat">${Object.keys(W.g.f).length} mặt · ${Object.keys(W.g.e).length} cạnh · ${Object.keys(M.defs).length} nhóm/component</span>`;
  $('#opts').innerHTML=h;bindPlugBar();bindMiniOpts();
- if(tool==='mini'){$('#mMode').onchange=e=>{MT.mode=e.target.value;renderOpts()};$('#mT').onchange=e=>{MT.t=Math.max(1,+e.target.value||17)};const mn=$('#mN');if(mn)mn.onchange=e=>{MT.n=Math.max(1,Math.round(+e.target.value||1))};$('#mS').onchange=e=>{MT.set=+e.target.value||0}}
+ if(tool==='mini'){$('#mMode').onchange=e=>{MT.mode=e.target.value;renderOpts()};{const mi=$('#mIn');if(mi)mi.onkeydown=e=>{e.stopPropagation();if(e.key==='Enter'){if(!TS.R){toast('Rê chuột vào lòng khoang tủ trước rồi nhập');return}if(TOOLS.mini.vcb(mi.value))mi.value='';else toast('Nhập số (vd 600) hoặc /3 để chia đều')}}}$('#mT').onchange=e=>{MT.t=Math.max(1,+e.target.value||17)};const mn=$('#mN');if(mn)mn.onchange=e=>{MT.n=Math.max(1,Math.round(+e.target.value||1))};$('#mS').onchange=e=>{MT.set=+e.target.value||0}}
  const s1=$('#oSeg');if(s1)s1.onchange=()=>{CS.seg=Math.max(3,Math.min(200,+s1.value||24))};const s2=$('#oArc');if(s2)s2.onchange=()=>{CS.arc=Math.max(2,Math.min(100,+s2.value||12))};
  const s3=$('#oMat');if(s3)s3.onchange=()=>{M.cur=s3.value;renderOpts();saveLocal()}}
 
@@ -1660,17 +1660,17 @@ document.addEventListener('keyup',e=>{if(tool==='oru'&&e.key==='Control'&&wCtrlO
 document.addEventListener('pointerdown',()=>{wCtrlOnly=false},true);
 
 function tIn(R){return MT2.autoT!==false&&R&&R.t?R.t:MT.t}
-function miniBoxes(R,P){const t=tIn(R),out=[],y0=R.f+(+MT.set||0),y1=R.bk;const n=Math.max(1,MT.n|0);
- if(MT.mode==='dot'){let z=Math.max(R.d,Math.min(R.u-t,P.z-t/2));if(TS.at!=null)z=Math.max(R.d,Math.min(R.u-t,R.d+TS.at));out.push(['Đợt',new T.Vector3(R.l,y0,z),new T.Vector3(R.r,y1,z+t)])}
- else if(MT.mode==='vach'){let x=Math.max(R.l,Math.min(R.r-t,P.x-t/2));if(TS.at!=null)x=Math.max(R.l,Math.min(R.r-t,R.l+TS.at));out.push(['Vách',new T.Vector3(x,R.f,R.d),new T.Vector3(x+t,y1,R.u)])}
- else if(MT.mode==='ndot'){const gp=(R.u-R.d-n*t)/(n+1);if(gp>0)for(let i=1;i<=n;i++){const z=R.d+i*gp+(i-1)*t;out.push(['Đợt',new T.Vector3(R.l,y0,z),new T.Vector3(R.r,y1,z+t)])}}
+function miniBoxes(R,P){const t=tIn(R),out=[],y0=R.f+(+MT.set||0),y1=R.bk;if(MT.mode==='ndot'||MT.mode==='nvach'){MT.mode=MT.mode.slice(1)}const dv=TS.div>1?TS.div:0;const n=dv?dv-1:Math.max(1,MT.n|0);const md=dv?'n'+MT.mode:MT.mode;
+ if(md==='dot'){let z=Math.max(R.d,Math.min(R.u-t,P.z-t/2));if(TS.at!=null)z=Math.max(R.d,Math.min(R.u-t,R.d+TS.at));out.push(['Đợt',new T.Vector3(R.l,y0,z),new T.Vector3(R.r,y1,z+t)])}
+ else if(md==='vach'){let x=Math.max(R.l,Math.min(R.r-t,P.x-t/2));if(TS.at!=null)x=Math.max(R.l,Math.min(R.r-t,R.l+TS.at));out.push(['Vách',new T.Vector3(x,R.f,R.d),new T.Vector3(x+t,y1,R.u)])}
+ else if(md==='ndot'){const gp=(R.u-R.d-n*t)/(n+1);if(gp>0)for(let i=1;i<=n;i++){const z=R.d+i*gp+(i-1)*t;out.push(['Đợt',new T.Vector3(R.l,y0,z),new T.Vector3(R.r,y1,z+t)])}}
  else{const gp=(R.r-R.l-n*t)/(n+1);if(gp>0)for(let i=1;i<=n;i++){const x=R.l+i*gp+(i-1)*t;out.push(['Vách',new T.Vector3(x,R.f,R.d),new T.Vector3(x+t,y1,R.u)])}}return out}
 TOOLS.mini={down(e){if(!TS.R)return;const W=walk(),bx=miniBoxes(TS.R,TS.P);if(!bx.length)return;snap();const mat=TS.R.nb&&TS.R.nb.mat;const tg=tgtOf(TS.R);bx.forEach(([n,a,b])=>{if(tg.inv){const A=a.clone().applyMatrix4(tg.inv),B=b.clone().applyMatrix4(tg.inv);a=new T.Vector3(Math.min(A.x,B.x),Math.min(A.y,B.y),Math.min(A.z,B.z));b=new T.Vector3(Math.max(A.x,B.x),Math.max(A.y,B.y),Math.max(A.z,B.z))}addPanel(tg.g,a,b,n,mat)});TS.at=null;endOp(`Đã chèn ${bx.length} ${MT.mode.includes('vach')?'vách':'đợt'}`)},up(){},
  hover(e){clearTemp();const W=walk();const gh=gapHit(e);if(!gh){hideInf();TS.R=null;return}const P=gh.P,R=gh.R;TS.R=R;TS.P=P;
   if(!R){showInf(e,null,'Rê chuột vào trong lòng khoang tủ');return}const WM=R.rinv?W.m.clone().multiply(R.rinv):W.m;const bx=miniBoxes(R,P);for(const [,a,b] of bx){temp.add(boxLines([a.x,a.y,a.z,b.x,b.y,b.z],WM,0xe8590c,false))}req();
-  const lab=MT.mode==='dot'?`Đợt cách đáy ${fmt(bx[0][1].z-R.d)} mm`:MT.mode==='vach'?`Vách cách trái ${fmt(bx[0][1].x-R.l)} mm`:`Chia đều ${bx.length}`;showInf(e,null,`${lab} · khoang ${fmt(R.r-R.l)} × ${fmt(R.u-R.d)} · dày ${tIn(R)}${MT2.autoT!==false&&R.t?' (theo khung)':''}`)},
- vcb(v){const n=nums(v);if(!n.length||!TS.R)return false;if(MT.mode==='ndot'||MT.mode==='nvach'){MT.n=Math.max(1,Math.round(n[0]));renderOpts()}else TS.at=n[0];TOOLS.mini.down();return true}};
-HINT.mini='Rê vào lòng khoang tủ: hiện tấm vừa khít · bấm để chèn · gõ số = khoảng cách từ đáy/trái (hoặc số tấm khi chia đều)';VCBL.mini='Khoảng cách';
+  const lab=TS.div>1?`Chia đều ${TS.div} khoang`:MT.mode==='dot'?`Đợt cách đáy ${fmt(bx[0][1].z-R.d)} mm`:MT.mode==='vach'?`Vách cách trái ${fmt(bx[0][1].x-R.l)} mm`:`Chia đều ${bx.length}`;showInf(e,null,`${lab} · khoang ${fmt(R.r-R.l)} × ${fmt(R.u-R.d)} · dày ${tIn(R)}${MT2.autoT!==false&&R.t?' (theo khung)':''}`)},
+ vcb(v){if(!TS.R)return false;const sv=String(v).trim(),m=sv.match(/^\/\s*(\d+)$/),m2=sv.match(/^(\d+)\s*[*xX]$|^[*xX]\s*(\d+)$/);if(m||m2){const k=m?+m[1]:(+(m2[1]||m2[2]))+1;if(k<2)return false;TS.div=k;TOOLS.mini.down();TS.div=0;return true}const n=nums(v);if(!n.length)return false;TS.at=n[0];TOOLS.mini.down();return true}};
+HINT.mini='Rê vào lòng khoang tủ: hiện tấm vừa khít · bấm để chèn · gõ số = khoảng cách từ đáy/trái · gõ /2, /3… = chia đều 2, 3… khoang · 3* = 3 tấm chia đều · Enter để chèn';VCBL.mini='Khoảng cách hoặc /N';
 /* các lệnh nhanh */
 function selPanels(){const W=walk();return W.g.i.filter(i=>sel.i.has(i.id))}
 async function faceToPanel(){const W=walk(),F=[...sel.f].filter(f=>W.g.f[f]);if(!F.length)return toast('Chọn mặt (bấm vào mặt) trước');
@@ -4013,7 +4013,7 @@ addEventListener('beforeunload',()=>{stash();saveLocal()});
 window.MMN={roundCorners,corners2,ebInfo,ebArcFill,openEBS,ebTypes:()=>ebTypes(),temHTML,runLK,lkStats,get LKL(){return LKL},LKG,hingeRun,LKS,moiRay,moiRayDel,openLKS,openCNC,nestSmart,dogGeom,cncTools,LS,ledSimToggle,exportCNC,get world(){return world},hingeDel,hingePlan,ebPanel,openNest,runNest,gcSheet,prodParts,get NEST(){return NEST},nestDXF,zipStore,temHTML,CNC,BLO,ebTotals,applyHole,PN,MT2,MGROUPS,gopTam,catTheo,mongCai,ngamAmDuong,khuDao,boTatCa,nepOffset,taoMat,fixTam,lamMem,loBan,duoiTam,khoaTruc,stretchDo,makeCompUI,MT,gapAt,panelsIn,collectParts,faceToPanel,checkOverlap,PLUG,addPluginCode,SAMPLES,newDoc,switchDoc,closeDoc,get DOCS(){return DOCS},get DI(){return DI},openMenu,menuFor,pasteClip,copySel,flipSel,get M(){return M},get sel(){return sel},get TS(){return TS},get ctx(){return ctx},get cache(){return cache},runLienKet,runDanNep,ganTemUI,findJoints,lkScope,trimKnife,dimTongThe,magicDim,noiNetHo,timCanhHo,khauMenu,toggleSmart,spStart,hitLeaf,cutLeafLine,holeLeaf,rotAx,alignSel,mirCopy,smartThick:()=>smartThick(),cutLeaf,isoToggle,openRAI,raiPrompt,raiCapture,raiMats,mlPlan,LIBM,libDef,lopt,toggleMLib,serSel,placeMine,polysOfData,hwPlan,exportCNC,drillCsv,cutList,leavesOf,deepHit,setTool,rebuild,proj,walk,setView,fit,undo,intersectSel,openImport,makeGroup,C,placeCam};
 }
 
-setTimeout(()=>{try{const t=document.querySelector("#toast");t.textContent="MMN Vẽ 3D – bản 4.28";t.classList.add("show");setTimeout(()=>t.classList.remove("show"),3000)}catch(e){}},600);
+setTimeout(()=>{try{const t=document.querySelector("#toast");t.textContent="MMN Vẽ 3D – bản 4.29";t.classList.add("show");setTimeout(()=>t.classList.remove("show"),3000)}catch(e){}},600);
 </script>
 </body>
 </html>

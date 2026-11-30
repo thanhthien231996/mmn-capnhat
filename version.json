@@ -1,1 +1,1 @@
-{"version": "4.19", "html": "MMN-Ve-3D-ban-4.19.html", "notes": "Tab Sản xuất: bản lề tự động cả công trình, dán cạnh theo loại nẹp có màu, xếp tấm (nesting), xuất G-code từng tờ ván (.zip), DXF xếp sẵn, danh sách CSV, in tem"}
+{"version": "4.20", "html": "MMN-Ve-3D-ban-4.20.html", "notes": "Rãnh LED có layer CNC riêng (viền + đường tâm), G-code phay 1 đường tâm khi rãnh bằng dao; bật/tắt mô phỏng đèn LED 4 màu ánh sáng"}

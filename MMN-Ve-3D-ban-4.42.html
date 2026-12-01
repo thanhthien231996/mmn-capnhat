@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="google" content="notranslate">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>MMN Vẽ 3D – bản 4.41</title>
+<title>MMN Vẽ 3D – bản 4.42</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -434,7 +434,7 @@ body.rbon #updBtn .lb{display:none}body.rbon #updBtn{width:34px;justify-content:
 <body>
 <div class="app">
  <div class="top">
-  <div class="logo"><b>MMN</b><span>Vẽ 3D</span><small>Bản 4.41</small></div>
+  <div class="logo"><b>MMN</b><span>Vẽ 3D</span><small>Bản 4.42</small></div>
   <input id="fname" aria-label="Tên bản vẽ">
   <button class="tb" data-a="new" title="Bản vẽ mới trong tab mới">＋<span class="lb">Mới</span></button>
   <button class="tb" data-a="open" title="Mở bản vẽ .json, hoặc nhập .dae/.obj xuất từ SketchUp">📂<span class="lb">Mở / Nhập</span></button>
@@ -782,7 +782,7 @@ root.MMNGeo={offsetPts,bool2d,polyArea,circle2,rect2,panelGeo,boxToPanel,regionT
 
 </script>
 <script>
-window.MMN_VER="4.41";
+window.MMN_VER="4.42";
 /* MMN Vẽ 3D – giao diện & bộ công cụ kiểu SketchUp */
 {
 'use strict';
@@ -2409,10 +2409,24 @@ TOOLS.kgdn={
   const nm=S.mv.length,np=S.pn.length;showInf(e,null,`${nm?nm+' đối tượng sẽ dời · ':''}${np?np+' tấm sẽ giãn · ':''}bấm điểm gốc`);$('#hint').textContent='Bấm điểm gốc rồi bấm điểm đến (bắt điểm, trục) hoặc gõ khoảng cách · Esc: huỷ'},
  hover(e){if(!TS.S){clearTemp();showInf(e,null,kgName()+' · kéo khung quét qua phần cần giãn (Tab: đổi chế độ)');return}
   if(!TS.base){const r=infer(e,{});kgPreviewSel();if(r)showInf(e,r,'Điểm gốc');else hideInf();return}
-  const W=walk(),Bw=TS.base.clone().applyMatrix4(W.m);const r=infer(e,{from:Bw,ex:TS.ex});if(!r)return;const D=r.p.clone().applyMatrix4(W.inv).sub(TS.base);TS.D=D;TS.lastE=e;kgApply(D);rebuild();
-  tLine([Bw,r.p],axColor(r));showInf(e,r,`Dời ${fmt(D.length())} mm`)},
+  const W=walk(),Bw=TS.base.clone().applyMatrix4(W.m);const r=infer(e,{from:Bw,ex:TS.ex});if(!r)return;const D=r.p.clone().applyMatrix4(W.inv).sub(TS.base);TS.lastE=e;if(TS.kgBuf){const Db=kgBufApply(true);kgPreviewSel();{const v=(Db||D).clone(),L=v.length();if(L>1e-6)kgArrow(Bw,Bw.clone().add(v.transformDirection(W.m).multiplyScalar(L)),axColor(r))}showInf(e,r,`⌨ ${TS.kgBuf} ↵ · giãn ${Db?fmt(Db.length()):'?'} mm`);return}TS.D=D;kgApply(D);rebuild();kgPreviewSel();
+  const an=kgArrow(Bw,r.p,axColor(r));showInf(e,r,`➜ Giãn ${fmt(D.length())} mm${an?' theo '+an.toLowerCase():''} · gõ số + Enter (/2, *2, x;y;z)`)},
  vcb(v){if(!TS.base)return false;const n=nums(v);if(!n.length)return false;let dir=TS.D&&TS.D.length()>1e-6?TS.D.clone().normalize():null;if(!dir)return toast('Rê chuột theo hướng cần giãn rồi gõ số'),true;
   if(n.length>=3)TS.D=new T.Vector3(n[0],n[1],n[2]);else TS.D=dir.multiplyScalar(n[0]);kgCommit();return true}};
+/* gõ số trực tiếp khi kéo giãn (không cần bấm vào ô nhập) */
+function kgBufApply(prev){const S=TS,b=(S.kgBuf||'').trim();if(!S.S||!S.base)return null;const dir0=S.kgDir||(S.D&&S.D.length()>1e-6?S.D.clone().normalize():null);if(!dir0)return null;
+ const n=nums(b.replace(/^[\/*xX]/,''));if(!n.length)return null;let D;if(n.length>=3)D=new T.Vector3(n[0],n[1],n[2]);else{let L=n[0];const cur=S.kgL0||0;if(/^\//.test(b))L=cur/n[0];else if(/^[*xX]/.test(b))L=cur*n[0];D=dir0.clone().multiplyScalar(L)}
+ if(prev){kgApply(D);rebuild()}return D}
+document.addEventListener('keydown',e=>{if(tool!=='kgdn'||!TS.S||e.ctrlKey||e.metaKey||e.altKey)return;const tg=e.target;if(tg&&tg.matches&&(tg.matches('textarea')||(tg.matches('input')&&tg.type!=='checkbox')||tg.isContentEditable))return;
+ const k=e.key,b=TS.kgBuf||'';let h=false;
+ if(/^[0-9.,\/*\-]$/.test(k)||((k==='x'||k==='X')&&!b)){if(!TS.base){toast('Bấm điểm gốc rồi rê chuột theo hướng cần giãn, sau đó gõ số');h=true}else{if(!b){TS.kgDir=TS.D&&TS.D.length()>1e-6?TS.D.clone().normalize():null;TS.kgL0=TS.D?TS.D.length():0}TS.kgBuf=b+k;h=true;kgBufApply(true)}}
+ else if(k==='Backspace'&&b){TS.kgBuf=b.slice(0,-1);h=true;if(TS.kgBuf)kgBufApply(true)}
+ else if(k==='Enter'&&b){h=true;const D=kgBufApply(false);if(D){TS.D=D;kgCommit();TS.kgBuf='';TS.kgDir=null}else toast('Rê chuột theo hướng cần giãn rồi gõ số (vd 200, /2, *2 hoặc x;y;z)')}
+ else if(k==='Escape'&&b){TS.kgBuf='';h=true}
+ if(!h)return;e.preventDefault();e.stopPropagation();if(tg&&tg.blur&&tg!==document.body)tg.blur();if(TS.base&&TS.kgBuf){const D=kgBufApply(false);showInf(TS.lastE||{clientX:0,clientY:0},null,`⌨ ${TS.kgBuf} ↵ · giãn ${D?fmt(D.length()):'?'} mm`)}},true);
+function kgArrow(B,E,col){const d=E.clone().sub(B),L=d.length();if(L<.5)return;const n=d.clone().normalize();const cd=new T.Vector3();cam.getWorldDirection(cd);let sd=n.clone().cross(cd);if(sd.length()<1e-6)sd=new T.Vector3(0,0,1).cross(n);sd.normalize();const h=Math.min(L*.3,C.r*.035);
+ for(const k of[-.6,0,.6])tLine([B.clone().addScaledVector(sd,k*C.r*.002),E.clone().addScaledVector(sd,k*C.r*.002)],col);tLine([E,E.clone().addScaledVector(n,-h).addScaledVector(sd,h*.45)],col);tLine([E,E.clone().addScaledVector(n,-h).addScaledVector(sd,-h*.45)],col);tLine([E.clone().addScaledVector(n,-h).addScaledVector(sd,h*.45),E.clone().addScaledVector(n,-h).addScaledVector(sd,-h*.45)],col);
+ for(const [ax,v] of[['x',new T.Vector3(1,0,0)],['y',new T.Vector3(0,1,0)],['z',new T.Vector3(0,0,1)]])if(Math.abs(n.dot(v))>.999){tLine([B.clone().addScaledVector(v,-C.r*.6),B.clone().addScaledVector(v,C.r*.6)],AXC[ax],true);return AXN[ax]}return null}
 function kgCommit(){if(!TS.S||!TS.D){return}kgApply(TS.D);const S=TS.S,d=TS.D.length(),full=S.pn.filter(x=>x.sel.every(a=>a.every(Boolean))).length;TS.cancel=null;endOp(`Kéo giãn ${fmt(d)} mm: dời ${S.mv.length+full+(S.vids.length?1:0)}, giãn ${S.pn.length-full} tấm`)}
 HINT.kgdn='Kéo giãn đa năng: kéo khung quét qua phần cần giãn → bấm điểm gốc → bấm điểm đến hoặc gõ khoảng cách · Tab: đổi chế độ quét khối / tấm / điểm';
 function updKgBar(){const e0=$('#kgbar');if(e0)e0.style.display='none';return;let el=$('#kgbar');if(!el){el=document.createElement('div');el.id='kgbar';el.setAttribute('role','toolbar');el.setAttribute('aria-label','Chế độ kéo giãn');view.appendChild(el)}
@@ -4569,7 +4583,7 @@ addEventListener('beforeunload',()=>{stash();saveLocal()});
 window.MMN={roundCorners,corners2,ebInfo,ebArcFill,openEBS,ebTypes:()=>ebTypes(),temHTML,runLK,lkStats,get LKL(){return LKL},LKG,hingeRun,LKS,moiRay,moiRayDel,openLKS,openCNC,openSim,skpImport,skpOpen,daeTree,skpPanel,openLedSet,LEDLIB:()=>LEDLIB,led2Plan,openTuLib,tuCreate,tuFit,tuDims,tuPlaceMy,tuSaveSel,MYL:()=>MYL,tuRegen,tuPlan,KC,simParse,SIM,nestSmart,dogGeom,cncTools,LS,ledSimToggle,exportCNC,get world(){return world},hingeDel,hingePlan,ebPanel,openNest,runNest,gcSheet,prodParts,get NEST(){return NEST},nestDXF,zipStore,temHTML,CNC,BLO,ebTotals,applyHole,PN,MT2,MGROUPS,gopTam,catTheo,mongCai,ngamAmDuong,khuDao,boTatCa,nepOffset,taoMat,fixTam,lamMem,loBan,duoiTam,khoaTruc,stretchDo,makeCompUI,MT,gapAt,panelsIn,collectParts,faceToPanel,checkOverlap,PLUG,addPluginCode,SAMPLES,newDoc,switchDoc,closeDoc,get DOCS(){return DOCS},get DI(){return DI},openMenu,menuFor,pasteClip,copySel,flipSel,get M(){return M},get sel(){return sel},get TS(){return TS},get ctx(){return ctx},get cache(){return cache},runLienKet,runDanNep,ganTemUI,findJoints,lkScope,trimKnife,dimTongThe,magicDim,noiNetHo,timCanhHo,khauMenu,toggleSmart,spStart,hitLeaf,cutLeafLine,holeLeaf,rotAx,alignSel,mirCopy,smartThick:()=>smartThick(),cutLeaf,isoToggle,openRAI,raiPrompt,raiCapture,raiMats,mlPlan,LIBM,libDef,lopt,toggleMLib,serSel,placeMine,polysOfData,hwPlan,exportCNC,drillCsv,cutList,leavesOf,deepHit,setTool,rebuild,proj,walk,setView,fit,undo,intersectSel,openImport,makeGroup,C,placeCam};
 }
 
-setTimeout(()=>{try{const t=document.querySelector("#toast");t.textContent="MMN Vẽ 3D – bản 4.41";t.classList.add("show");setTimeout(()=>t.classList.remove("show"),3000)}catch(e){}},600);
+setTimeout(()=>{try{const t=document.querySelector("#toast");t.textContent="MMN Vẽ 3D – bản 4.42";t.classList.add("show");setTimeout(()=>t.classList.remove("show"),3000)}catch(e){}},600);
 </script>
 </body>
 </html>

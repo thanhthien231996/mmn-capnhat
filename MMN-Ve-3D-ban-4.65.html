@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="google" content="notranslate">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>MMN Vẽ 3D – bản 4.64</title>
+<title>MMN Vẽ 3D – bản 4.65</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -487,7 +487,7 @@ body.rbon #updBtn .lb{display:none}body.rbon #updBtn{width:34px;justify-content:
 <body>
 <div class="app">
  <div class="top">
-  <div class="logo"><b>MMN</b><span>Vẽ 3D</span><small>Bản 4.64</small></div>
+  <div class="logo"><b>MMN</b><span>Vẽ 3D</span><small>Bản 4.65</small></div>
   <input id="fname" aria-label="Tên bản vẽ">
   <button class="tb" data-a="new" title="Bản vẽ mới trong tab mới">＋<span class="lb">Mới</span></button>
   <button class="tb" data-a="open" title="Mở bản vẽ .json, hoặc nhập .dae/.obj xuất từ SketchUp">📂<span class="lb">Mở / Nhập</span></button>
@@ -835,7 +835,7 @@ root.MMNGeo={offsetPts,bool2d,polyArea,circle2,rect2,panelGeo,boxToPanel,regionT
 
 </script>
 <script>
-window.MMN_VER="4.64";
+window.MMN_VER="4.65";
 /* MMN Vẽ 3D – giao diện & bộ công cụ kiểu SketchUp */
 {
 'use strict';
@@ -3819,7 +3819,7 @@ function gcSheet(S){const t=S.g.t,zt=CNC.z0==='top'?0:t,sf=zt+CNC.safe,MT=millT(
   const run=(s0,s1,zf,ex)=>{const br=new Set([s0,s1,...(ex||[]).filter(v=>v>s0&&v<s1)]);for(let k=Math.floor(s0/per)-1;k<=Math.ceil(s1/per)+1;k++){for(const c of cum){const v=c+k*per;if(v>s0&&v<s1)br.add(v)}if(tabs)for(const [a,b] of tabs)for(const c of[a,b]){const v=c+k*per;if(v>s0&&v<s1)br.add(v)}}
    const B=[...br].sort((a,b)=>a-b);let zc=null;for(let i=0;i<B.length-1;i++){const m=(B[i]+B[i+1])/2,z1=zf(B[i]+1e-6),z2=zf(B[i+1]-1e-6);const q=at(B[i+1]);if(zc!==null&&Math.abs(zf(m)-zc)>.001&&Math.abs(z1-zc)>.001){const q0=at(B[i]);o.push(`G1 X${F(q0[0])} Y${F(q0[1])} Z${F(z1)} F${fp}`)}
     o.push(`G1 X${F(q[0])} Y${F(q[1])} Z${F(z2)} F${fd}`);zc=z2}};
-  const dep=zA-zB,np=Math.max(1,Math.ceil(dep/(MT.s||9)-1e-6)),ps=[...Array(np)].map((_,i)=>zA-dep*(i+1)/np);const s0=at(0);
+  const dep=zA-zB,np=Math.max(1,Math.ceil(dep/(opt.one?1e9:(+opt.s>0?+opt.s:(MT.s||9)))-1e-6)),ps=[...Array(np)].map((_,i)=>zA-dep*(i+1)/np);const s0=at(0);
   o.push(`G0 Z${F(sf)}`,`G0 X${F(s0[0])} Y${F(s0[1])}`,`G0 Z${F(zt+2)}`);if(zA<zt-.01)o.push(`G1 Z${F(zA)} F${fp}`);let zp=zA,pos=0;
   ps.forEach((z,pi)=>{const last=pi===ps.length-1,tb=last&&tabs&&tabs.length?tabs:null,ztab=zt-t+CNC.tabH;const p0=pos;
    const zf=s=>{let zz=s-p0<ramp?zp+(z-zp)*(s-p0)/ramp:z;const sm=((s%per)+per)%per;if(tb&&tb.some(([a,b])=>sm>=a&&sm<=b))zz=Math.max(zz,ztab);return zz};
@@ -3833,13 +3833,14 @@ function gcSheet(S){const t=S.g.t,zt=CNC.z0==='top'?0:t,sf=zt+CNC.safe,MT=millT(
    let ring=pOff(sh,-r),first=true,guard=0;while(ring.length>2&&pArea(ring)>MT.d*MT.d*.2&&guard++<200){let path=first&&((CNC.dog&&CNC.dogP!==false)||k.dog)?dogPath(sh,ring,r,true):ring;loop(path.slice().reverse(),zt,zt-k.d);first=false;const nx=pOff(ring,-MT.d*.45);if(pArea(nx)<=0||pArea(nx)>=pArea(ring))break;ring=nx}}}
  /* lỗ trong + đường bao: chống văng */
  const af=CNC.af||'tab',skin=Math.max(.2,+CNC.skin||.4),zSkin=zt-t+skin,zEnd=zt-t-CNC.over,useSkin=af==='skin'||af==='super';
- const order=S.pl.slice().sort((a,b)=>a.p.w*a.p.h-b.p.w*b.p.h);cut();const outerPaths=[];
- for(const pl of order){const DP=(pl.p.dogPts||[]).map(q=>plT(pl,q));for(const h of pl.p.holes){const hp=pCCW(pClean(h.map(q=>plT(pl,q))));if(hp.length<3)continue;let ip=pOff(hp,-r);if(pArea(ip)<=0)continue;if(CNC.dog&&CNC.dogH!==false)ip=dogPath(hp,ip,r,true);else if(DP.length)ip=dogPath(hp,ip,r,true,DP);loop(ip.slice().reverse(),zt,zEnd)}
-  const base=pCCW(pl.p.outer.map(q=>plT(pl,q)));let op=pOff(base,r);if(CNC.dog&&CNC.dogO)op=dogPath(base,op,r,false);else if(DP.length)op=dogPath(base,op,r,false,DP);op=op.slice().reverse();
+ const order=ppOrder(S);cut();const outerPaths=[];
+ for(const pl of order){const DP=(pl.p.dogPts||[]).map(q=>plT(pl,q));for(const h of pl.p.holes){const hp=pCCW(pClean(h.map(q=>plT(pl,q))));if(hp.length<3)continue;let ip=pOff(hp,-r);if(pArea(ip)<=0)continue;if(CNC.dog&&CNC.dogH!==false)ip=dogPath(hp,ip,r,true);else if(DP.length)ip=dogPath(hp,ip,r,true,DP);loop(ppPath(ip.slice().reverse(),'in'),zt,zEnd,{s:ppS(pl)})}
+  const base=pCCW(pl.p.outer.map(q=>plT(pl,q)));let op=pOff(base,r);if(CNC.dog&&CNC.dogO)op=dogPath(base,op,r,false);else if(DP.length)op=dogPath(base,op,r,false,DP);op=ppPath(op.slice().reverse(),'out');
   const per=pLen(op),small=pl.p.w*pl.p.h/1e6<CNC.tabA;let tabs=null;if((af==='tab'||af==='super')&&CNC.tabs!==false&&small&&per>200){const k=per>1200?4:per>600?3:2;tabs=tabsOn(op,per,k,CNC.ramp)}
   const f=small&&(af==='super'||af==='skin')?Math.round(MT.f*(+CNC.smallF||60)/100):MT.f;
-  if(useSkin){loop(op,zt,zSkin,{f});outerPaths.push({op,tabs,f})}else loop(op,zt,zEnd,{tabs,f})}
- if(useSkin&&outerPaths.length){o.push(cm('CAT LOP DA CUOI - tam nho truoc'));for(const q of outerPaths)loop(q.op,zSkin,zEnd,{tabs:q.tabs,f:q.f})}
+  const fin=+CNC.fin||0,zR=useSkin?zSkin:zEnd+Math.min(1,t*.06);if(fin>0){const opR=ppPath(pOff(base,r+fin).slice().reverse(),'out');loop(opR,zt,zR,{f,s:ppS(pl)})}
+  if(useSkin){if(fin>0)loop(op,zt,zSkin,{f,one:true});else loop(op,zt,zSkin,{f,s:ppS(pl)});outerPaths.push({op,tabs,f})}else if(fin>0)loop(op,zt,zEnd,{tabs,f,one:true});else loop(op,zt,zEnd,{tabs,f,s:ppS(pl)})}
+ if(useSkin&&outerPaths.length){o.push(cm('CAT LOP DA CUOI - tam nho truoc'));for(const q of outerPaths){const rv=CNC.cdir==='mix'?ppRev(q.op,q.tabs):null;if(rv)loop(rv.p,zSkin,zEnd,{tabs:rv.tabs,f:q.f});else loop(q.op,zSkin,zEnd,{tabs:q.tabs,f:q.f})}}
  const subs=s=>String(s||'').replace(/\{safe\}/g,F(sf)).split('|').filter(x=>x.trim());
  const head=[...(CNC.pct?['%']:[]),cm(`MMN Ve 3D - ${ascii(M.name||'ban-ve')}`),cm(`To van ${S.no}: ${ascii(S.g.k)} - ${CNC.sw}x${CNC.sh} - ${S.pl.length} chi tiet`),cm(`Z0 = ${CNC.z0==='top'?'MAT TREN VAN':'MAT BAN MAY'} - X0Y0 = goc trai duoi to van`),cm('Chong vang: '+({off:'tat',tab:'cau giu',skin:'lop da',super:'sieu cap: lop da + cau + cham tam nho'}[af]||af)),...subs(CNC.head),`G0 Z${F(sf)}`];
  const tail=[`G0 Z${F(sf)}`,...subs(CNC.foot),...(CNC.pct?['%']:[])];let AL=[...head,...o,'\u0001E',...tail];if(CNC.cmt==='none')AL=AL.map(l=>String(l).replace(/\([^)]*\)/g,'').replace(/;.*$/,'').trim()).filter(Boolean);return{txt:AL.join('\n'),miss}}
@@ -5964,6 +5965,40 @@ function ptPreview(){try{if(!NEST)return'Bấm "Xếp tấm" trước để xem 
  p.querySelectorAll('[data-pt]').forEach(i=>i.onchange=()=>{CNC.pt=ptG();CNC.pt[i.dataset.pt]=i.type==='checkbox'?i.checked:i.value;cncSave();show()});
  p.querySelector('[data-ptv]').onclick=()=>{pre.style.display=pre.style.display==='none'?'block':'none';show()};
  p.querySelector('[data-ptr]').onclick=()=>{const d=DIAL[CNC.dial]||DIAL.chuan;CNC.pt={...PT0,...(d[1].pt||{})};cncSave();openCNC()}}}
+/* ===== Chống văng nâng cao + thứ tự / hướng / điểm vào dao + xuất đường dao ===== */
+const ppSmall=pl=>pl.p.w*pl.p.h/1e6<(+CNC.tabA||.08);
+const ppS=pl=>ppSmall(pl)&&+CNC.smallS>0?+CNC.smallS:0;
+function ppOrder(S){const md=CNC.ord||'nn',L=S.pl.slice(),ar=pl=>pl.p.w*pl.p.h;if(md==='cu')return L.sort((a,b)=>ar(a)-ar(b));
+ const c=pl=>plT(pl,[pl.p.w/2,pl.p.h/2]);const nn=(arr,st)=>{const out=[],rest=arr.slice();let p=st;while(rest.length){let bi=0,bd=1e18;rest.forEach((q,i)=>{const cc=c(q),d=Math.hypot(cc[0]-p[0],cc[1]-p[1]);if(d<bd){bd=d;bi=i}});const q=rest.splice(bi,1)[0];out.push(q);p=c(q)}return{out,p}};
+ const sm=L.filter(ppSmall),bg=L.filter(x=>!ppSmall(x));
+ if(md==='x'){const band=Math.max(200,+CNC.band||400),k=pl=>Math.floor(c(pl)[0]/band),srt=a=>a.sort((p,q)=>k(p)-k(q)||(k(p)%2?c(q)[1]-c(p)[1]:c(p)[1]-c(q)[1]));return[...srt(sm),...srt(bg)]}
+ if(md==='tu'){const g={};for(const pl of L){const kk=(pl.p.path||[]).join('/')||'_';(g[kk]=g[kk]||[]).push(pl)}let p=[0,0],out=[];const keys=Object.keys(g).sort((a,b)=>Math.min(...g[a].map(ar))-Math.min(...g[b].map(ar)));for(const kk of keys){const s=g[kk].filter(ppSmall),b=g[kk].filter(x=>!ppSmall(x));const r1=nn(s,p);const r2=nn(b,r1.p);out.push(...r1.out,...r2.out);p=r2.p}return out}
+ const r1=nn(sm.sort((a,b)=>ar(a)-ar(b)),[0,0]);const r2=nn(bg,r1.p);return[...r1.out,...r2.out]}
+/* hướng cắt: bao ngoài mặc định đi chiều kim đồng hồ = phay thuận (dao quay phải); lỗ trong mặc định = phay nghịch */
+function ppPath(pts,kind){let P=pts;const d=CNC.cdir||'auto';if((d==='climb'||d==='mix')&&kind==='in')P=P.slice().reverse();if(d==='conv'&&kind==='out')P=P.slice().reverse();
+ if((CNC.st||'goc')==='long'&&P.length>2){let bi=0,bl=-1;for(let i=0;i<P.length;i++){const a=P[i],b=P[(i+1)%P.length],l=Math.hypot(b[0]-a[0],b[1]-a[1]);if(l>bl){bl=l;bi=i}}const a=P[bi],b=P[(bi+1)%P.length],m=[(a[0]+b[0])/2,(a[1]+b[1])/2];P=[m,...P.slice(bi+1),...P.slice(0,bi+1)]}return P}
+function ppRev(P,tabs){const n=P.length;const Q=[P[0],...P.slice(1).reverse()];const per=pLen(P);return{p:Q,tabs:tabs?tabs.map(([a,b])=>[per-b,per-a]):null}}
+/* đường dao → DXF: chạy không, xuống dao, cắt theo từng dao, số thứ tự cắt từng chi tiết */
+function tpDXF(S){const txt=gcSheet(S).txt;const E=[];let x=0,y=0,z=0,g=0,T=0;const lay=(k)=>k;let mode=0;
+ const H=(ly,a,b)=>E.push(`0\nLINE\n8\n${ly}\n62\n${ly==='CHAY_KHONG'?3:ly==='XUONG_DAO'?1:5}\n10\n${a[0].toFixed(3)}\n20\n${a[1].toFixed(3)}\n30\n${a[2].toFixed(3)}\n11\n${b[0].toFixed(3)}\n21\n${b[1].toFixed(3)}\n31\n${b[2].toFixed(3)}`);
+ for(let l of txt.split(/\r?\n/)){l=l.replace(/\([^)]*\)/g,'').replace(/;.*$/,'').replace(/^N\d+\s*/,'').toUpperCase();if(!l.trim())continue;const t=l.match(/T(\d+)/);if(t&&/M0?6|^T\d+\s*$/.test(l.trim()))T=+t[1];
+  const gm=l.match(/G0*([0-3])(?!\d)/);if(gm)g=+gm[1];const w=k=>{const m=l.match(new RegExp(k+'(-?\\d*\\.?\\d+)'));return m?+m[1]:null};const nx=w('X'),ny=w('Y'),nz=w('Z');if(nx==null&&ny==null&&nz==null)continue;if(/G8[1-9]/.test(l))continue;
+  const a=[x,y,z],b=[nx??x,ny??y,nz??z];if(b[0]!==a[0]||b[1]!==a[1]||b[2]!==a[2]){const ly=g===0?'CHAY_KHONG':(b[0]===a[0]&&b[1]===a[1])?'XUONG_DAO':'CAT_T'+T;H(ly,a,b)}[x,y,z]=b}
+ ppOrder(S).forEach((pl,i)=>{const c=plT(pl,[pl.p.w/2,pl.p.h/2]);E.push(`0\nTEXT\n8\nTHU_TU_CAT\n62\n2\n10\n${c[0].toFixed(1)}\n20\n${c[1].toFixed(1)}\n30\n0\n40\n${Math.max(20,Math.min(60,Math.min(pl.p.w,pl.p.h)*.3)).toFixed(1)}\n1\n${i+1}${ppSmall(pl)?'*':''}`)});
+ const bd=[[0,0],[CNC.sw,0],[CNC.sw,CNC.sh],[0,CNC.sh],[0,0]];for(let i=0;i<4;i++)H('TO_VAN',[...bd[i],0],[...bd[i+1],0]);
+ return`0\nSECTION\n2\nENTITIES\n${E.join('\n')}\n0\nENDSEC\n0\nEOF\n`}
+{const pe0=ppExtraFiles;ppExtraFiles=function(){const fs=pe0();if(CNC.tpd!==false&&NEST)for(const g of NEST.G)for(const S of g.sheets)fs.push({name:'Duong-dao/'+ppName(S,g)+'_duong-dao.dxf',data:tpDXF(S)});return fs}}
+{const oc2=openCNC;openCNC=function(){oc2.apply(this,arguments);const p=document.querySelector('#cncp');if(!p)return;const cards=[...p.querySelectorAll('.lkc')];const av=cards.find(c=>/Chống văng/.test(c.querySelector('h4')?.textContent||''));if(!av)return;
+ const sl=(k,n,opts,def)=>`<label class="nf"><span>${n}</span><select data-av="${k}">${opts.map(([v,t])=>`<option value="${v}" ${String(CNC[k]??def)===String(v)?'selected':''}>${t}</option>`).join('')}</select><em></em></label>`,fn=(k,n,u,st)=>`<label class="nf"><span>${n}</span><input type="number" step="${st||.1}" data-av="${k}" value="${CNC[k]??''}" placeholder="0"><em>${u||'mm'}</em></label>`;
+ av.querySelector('p.mute')?.insertAdjacentHTML('beforebegin',`<div style="border-top:1px dashed var(--line,#ddd);margin:6px 0;padding-top:6px"><b style="font-size:12px">Thứ tự & đường dao</b></div>
+  ${sl('ord','Thứ tự cắt',[['nn','Tấm nhỏ trước, rồi đi gần nhất (ít chạy không)'],['x','Tấm nhỏ trước, rồi theo dải ngang X'],['tu','Theo từng tủ (dán cạnh, lắp ráp theo bộ)'],['cu','Nhỏ → lớn (kiểu cũ)']],'nn')}
+  ${sl('cdir','Hướng cắt',[['auto','Như cũ'],['climb','Phay thuận tất cả (mép đẹp, dao lên)'],['conv','Phay nghịch tất cả (dao xuống / ván dễ mẻ)'],['mix','Lượt đầu thuận, lượt cắt da nghịch']],'auto')}
+  ${sl('st','Điểm vào dao',[['goc','Tại góc'],['long','Giữa cạnh dài nhất (tránh vết ở góc)']],'goc')}
+  ${fn('smallS','Mỗi lớp khi cắt tấm nhỏ (0 = như dao)')}${fn('fin','Chừa tinh thành bên (0 = tắt)')}
+  <label class="nc"><input type="checkbox" data-av="tpd" ${CNC.tpd!==false?'checked':''}> Xuất đường dao DXF có số thứ tự cắt (kèm file nén)</label>
+  <button class="btn" data-tpx style="margin-top:4px">⬇ Xuất đường dao tờ đang xếp</button>`);
+ p.querySelectorAll('[data-av]').forEach(i=>i.onchange=()=>{const k=i.dataset.av;CNC[k]=i.type==='checkbox'?i.checked:i.type==='number'?+i.value:i.value;cncSave()});
+ const b=p.querySelector('[data-tpx]');if(b)b.onclick=async()=>{if(!NEST){toast('Bấm Xếp tấm trước');return}const fs=[];for(const g of NEST.G)for(const S of g.sheets)fs.push({name:ppName(S,g)+'_duong-dao.dxf',data:tpDXF(S)});await download(safe(M.name||'ban-ve')+'-duong-dao.zip',zipStore(fs));toast('Đã xuất đường dao: xanh lá = chạy không, đỏ = xuống dao, xanh dương = cắt; số vàng = thứ tự cắt (* tấm nhỏ)')}}}
 
 /* ===== Ván uốn cong v3 – vẽ theo khung / theo nét vẽ / theo khối, kèm xương dưỡng & tấm bịt ===== */
 const VU0={mode:'khung',R:150,t:17,H:720,two:false,tIn:6,gap:0,off:0,nE:1,pos:'trong',met:'xe',skinAuto:true,skin:2.5,kwNest:false,kw:3,ks:0,ext:0.3,cap:'none',capPos:'trong',rib:true,ribGap:400,ribTAuto:true,ribT:17,ribW:80,ribD:100,slot:true,slotX:0.2,ribMat:'go',ribAl:5,ribR:10,fold:false,dark:false};
@@ -6248,10 +6283,10 @@ function routeFiles(fs){const L=[...fs];const cad=L.find(f=>/\.(dxf|pdf|dwg)$/i.
 addEventListener('dragover',e=>{e.preventDefault()});addEventListener('drop',e=>{e.preventDefault();if(e.dataTransfer&&e.dataTransfer.files.length)routeFiles(e.dataTransfer.files)});
 document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&(e.key==='PageDown'||e.key==='PageUp')){e.preventDefault();switchDoc((DI+(e.key==='PageDown'?1:DOCS.length-1))%DOCS.length)}if(e.altKey&&/^[1-9]$/.test(e.key)){e.preventDefault();switchDoc(+e.key-1)}});
 addEventListener('beforeunload',()=>{stash();saveLocal()});
-window.MMN={roundCorners,corners2,ebInfo,ebArcFill,openEBS,ebTypes:()=>ebTypes(),temHTML,runLK,lkStats,get LKL(){return LKL},LKG,hingeRun,LKS,moiRay,moiRayDel,openLKS,openCNC,openSim,xdAuto,xdLatMake,xdMaiMake,lyName,lyParse,lyEdit,sixMPR,sixCIX,ptG,ptPreview,sixFiles,sixExport,ppSheetFiles,ppName,gcSheet:S=>gcSheet(S),prodParts2:()=>prodParts(),nestDXF:()=>nestDXF(),skpImport:(a,b)=>skpImport(a,b),ttLayout,ttCount,ttReport,TTK,UIAPI,TOOLS,tagsOf,XDH,xdG,xdDoorsInRoom,snap:()=>snap(),endOp:m=>endOp(m),xdChainRebuild,xdLvCopy,xdLvShow,xdSweep,PHAO,OPK,xdSlabRegen,xdTreeGeo,xdRailMake,xdGateGeo,xdStairMake,TREES,xdRect,xdRects,xdTube,PIPES,xdHouseAt,xdRoomAny,xdColGeo,xdDevGeo,DV,NGOI,impDXF,impPDF,impVote,impNum,XD,xdWallMake,xdRooms,xdSlabCreate,xdQty,xdWallGeo,xdOpModel,xdRegen,VU,vuMake,vuFillet,vuOff,vuKhung,vuProfile,vuSolid,vuCommit,vuApply,vuNetSpec,vuChain,TSg:()=>TS,vcCreate,vcMeta,vcEdit,VC,temPDF,temCanvas,openRename,RNV,rnApply,rnQuote,openTemDes,temHTML,lapRapHTML,QRM,C128,TEMS:()=>TEMS,skpImport,skpOpen,daeTree,skpPanel,openLedSet,LEDLIB:()=>LEDLIB,led2Plan,openTuLib,tuCreate,tuFit,tuDims,tuPlaceMy,tuSaveSel,MYL:()=>MYL,tuRegen,tuPlan,KC,simParse,SIM,nestSmart,dogGeom,cncTools,LS,ledSimToggle,exportCNC,get world(){return world},hingeDel,hingePlan,ebPanel,openNest,runNest,gcSheet,prodParts,get NEST(){return NEST},nestDXF,zipStore,temHTML,CNC,BLO,ebTotals,applyHole,PN,MT2,MGROUPS,gopTam,catTheo,mongCai,ngamAmDuong,khuDao,boTatCa,nepOffset,taoMat,fixTam,lamMem,loBan,duoiTam,khoaTruc,stretchDo,makeCompUI,MT,gapAt,panelsIn,collectParts,faceToPanel,checkOverlap,PLUG,addPluginCode,SAMPLES,newDoc,switchDoc,closeDoc,get DOCS(){return DOCS},get DI(){return DI},openMenu,menuFor,pasteClip,copySel,flipSel,get M(){return M},get sel(){return sel},get TS(){return TS},get ctx(){return ctx},get cache(){return cache},runLienKet,runDanNep,ganTemUI,findJoints,lkScope,trimKnife,dimTongThe,magicDim,noiNetHo,timCanhHo,khauMenu,toggleSmart,spStart,hitLeaf,cutLeafLine,holeLeaf,rotAx,alignSel,mirCopy,smartThick:()=>smartThick(),cutLeaf,isoToggle,openRAI,raiPrompt,raiCapture,raiMats,mlPlan,LIBM,libDef,lopt,toggleMLib,serSel,placeMine,polysOfData,hwPlan,exportCNC,drillCsv,cutList,leavesOf,deepHit,setTool,rebuild,proj,walk,setView,fit,undo,intersectSel,openImport,makeGroup,C,placeCam};
+window.MMN={roundCorners,corners2,ebInfo,ebArcFill,openEBS,ebTypes:()=>ebTypes(),temHTML,runLK,lkStats,get LKL(){return LKL},LKG,hingeRun,LKS,moiRay,moiRayDel,openLKS,openCNC,openSim,xdAuto,xdLatMake,xdMaiMake,lyName,lyParse,lyEdit,sixMPR,sixCIX,ptG,ptPreview,ppOrder,tpDXF,sixFiles,sixExport,ppSheetFiles,ppName,gcSheet:S=>gcSheet(S),prodParts2:()=>prodParts(),nestDXF:()=>nestDXF(),skpImport:(a,b)=>skpImport(a,b),ttLayout,ttCount,ttReport,TTK,UIAPI,TOOLS,tagsOf,XDH,xdG,xdDoorsInRoom,snap:()=>snap(),endOp:m=>endOp(m),xdChainRebuild,xdLvCopy,xdLvShow,xdSweep,PHAO,OPK,xdSlabRegen,xdTreeGeo,xdRailMake,xdGateGeo,xdStairMake,TREES,xdRect,xdRects,xdTube,PIPES,xdHouseAt,xdRoomAny,xdColGeo,xdDevGeo,DV,NGOI,impDXF,impPDF,impVote,impNum,XD,xdWallMake,xdRooms,xdSlabCreate,xdQty,xdWallGeo,xdOpModel,xdRegen,VU,vuMake,vuFillet,vuOff,vuKhung,vuProfile,vuSolid,vuCommit,vuApply,vuNetSpec,vuChain,TSg:()=>TS,vcCreate,vcMeta,vcEdit,VC,temPDF,temCanvas,openRename,RNV,rnApply,rnQuote,openTemDes,temHTML,lapRapHTML,QRM,C128,TEMS:()=>TEMS,skpImport,skpOpen,daeTree,skpPanel,openLedSet,LEDLIB:()=>LEDLIB,led2Plan,openTuLib,tuCreate,tuFit,tuDims,tuPlaceMy,tuSaveSel,MYL:()=>MYL,tuRegen,tuPlan,KC,simParse,SIM,nestSmart,dogGeom,cncTools,LS,ledSimToggle,exportCNC,get world(){return world},hingeDel,hingePlan,ebPanel,openNest,runNest,gcSheet,prodParts,get NEST(){return NEST},nestDXF,zipStore,temHTML,CNC,BLO,ebTotals,applyHole,PN,MT2,MGROUPS,gopTam,catTheo,mongCai,ngamAmDuong,khuDao,boTatCa,nepOffset,taoMat,fixTam,lamMem,loBan,duoiTam,khoaTruc,stretchDo,makeCompUI,MT,gapAt,panelsIn,collectParts,faceToPanel,checkOverlap,PLUG,addPluginCode,SAMPLES,newDoc,switchDoc,closeDoc,get DOCS(){return DOCS},get DI(){return DI},openMenu,menuFor,pasteClip,copySel,flipSel,get M(){return M},get sel(){return sel},get TS(){return TS},get ctx(){return ctx},get cache(){return cache},runLienKet,runDanNep,ganTemUI,findJoints,lkScope,trimKnife,dimTongThe,magicDim,noiNetHo,timCanhHo,khauMenu,toggleSmart,spStart,hitLeaf,cutLeafLine,holeLeaf,rotAx,alignSel,mirCopy,smartThick:()=>smartThick(),cutLeaf,isoToggle,openRAI,raiPrompt,raiCapture,raiMats,mlPlan,LIBM,libDef,lopt,toggleMLib,serSel,placeMine,polysOfData,hwPlan,exportCNC,drillCsv,cutList,leavesOf,deepHit,setTool,rebuild,proj,walk,setView,fit,undo,intersectSel,openImport,makeGroup,C,placeCam};
 }
 
-setTimeout(()=>{try{const t=document.querySelector("#toast");t.textContent="MMN Vẽ 3D – bản 4.64";t.classList.add("show");setTimeout(()=>t.classList.remove("show"),3000)}catch(e){}},600);
+setTimeout(()=>{try{const t=document.querySelector("#toast");t.textContent="MMN Vẽ 3D – bản 4.65";t.classList.add("show");setTimeout(()=>t.classList.remove("show"),3000)}catch(e){}},600);
 </script>
 </body>
 </html>

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="google" content="notranslate">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>MMN Vẽ 3D – bản 4.49</title>
+<title>MMN Vẽ 3D – bản 4.50</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -457,12 +457,25 @@ body.rbon #updBtn .lb{display:none}body.rbon #updBtn{width:34px;justify-content:
 @media(max-width:700px){#rnm{left:8px;right:8px;width:auto;top:70px}}
 .tdpdf{display:inline-flex;gap:4px;align-items:center;margin-left:4px;padding-left:6px;border-left:1px solid var(--line)}
 .vcseg{display:inline-flex;gap:2px}.vcseg .btn{padding:3px 9px}
+
+.vup{position:absolute;left:48px;top:52px;width:262px;max-height:calc(100% - 110px);overflow:auto;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:10px;box-shadow:0 8px 28px rgba(0,0,0,.14);font-size:12px;z-index:21;padding:6px 10px 10px;scrollbar-width:thin}
+.vup .vuh{display:flex;align-items:center;justify-content:space-between;gap:6px;position:sticky;top:-6px;background:var(--panel);padding:4px 0;z-index:1}
+.vup .vuh .btn{padding:0 8px;min-height:24px}
+.vup h4{margin:10px 0 3px;font-size:10.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--acc);border-top:1px dashed var(--line);padding-top:7px}
+.vup .r{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:2px 0;min-height:26px}
+.vup .r span{flex:1;line-height:1.25}
+.vup .r input[type=number]{width:64px;text-align:right}
+.vup .r select{max-width:128px}
+.vum{position:absolute;top:8px;left:50%;transform:translateX(-50%);display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:center;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:4px 6px;box-shadow:0 6px 20px rgba(0,0,0,.12);z-index:21;max-width:calc(100% - 120px)}
+.vum .seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.vum .seg .btn{border:0;border-radius:0;min-height:30px}
+.vum .seg .btn.on{background:var(--acc);color:#fff;font-weight:600}
 </style>
 </head>
 <body>
 <div class="app">
  <div class="top">
-  <div class="logo"><b>MMN</b><span>Vẽ 3D</span><small>Bản 4.49</small></div>
+  <div class="logo"><b>MMN</b><span>Vẽ 3D</span><small>Bản 4.50</small></div>
   <input id="fname" aria-label="Tên bản vẽ">
   <button class="tb" data-a="new" title="Bản vẽ mới trong tab mới">＋<span class="lb">Mới</span></button>
   <button class="tb" data-a="open" title="Mở bản vẽ .json, hoặc nhập .dae/.obj xuất từ SketchUp">📂<span class="lb">Mở / Nhập</span></button>
@@ -810,7 +823,7 @@ root.MMNGeo={offsetPts,bool2d,polyArea,circle2,rect2,panelGeo,boxToPanel,regionT
 
 </script>
 <script>
-window.MMN_VER="4.49";
+window.MMN_VER="4.50";
 /* MMN Vẽ 3D – giao diện & bộ công cụ kiểu SketchUp */
 {
 'use strict';
@@ -2010,7 +2023,7 @@ function vanCongDo(h){const W=walk(),sv=CS.arc;CS.arc=24;const Pw=arcPts(h);CS.a
  const g2=G.newGeo();const fs=G.drawLoop(g2,prof,G.plane(A3(d0),A3(p0)));if(fs[0]==null)return;snap();G.followMe(g2,P,false,fs[0],P.map(()=>true));let L=0;for(let i=1;i<P.length;i++)L+=V(...P[i]).distanceTo(V(...P[i-1]));
  const id='d'+nid();M.defs[id]={name:'Ván uốn cong',comp:false,g:g2,type:'Tấm ván',curve:{L:Math.round(L*10)/10,H,t},ad:{MMN:{'Duỗi phẳng':`${fmt(L)} × ${H} × ${t}`}}};const ins={id:nid(),def:id,m:new T.Matrix4().toArray()};W.g.i.push(ins);clearSel();sel.i.add(ins.id);endOp(`Đã vẽ ván cong – duỗi phẳng ${fmt(L)} × ${H} mm`)}
 function duoiTam(){const W=walk(),L=W.g.i.filter(i=>sel.i.has(i.id)&&M.defs[i.def]&&M.defs[i.def].curve);if(!L.length)return toast('Chọn ván uốn cong (vẽ bằng công cụ Ván uốn cong)');snap();let x=null;
- for(const ins of L){const c=M.defs[ins.def].curve,b=insBox(ins);x=Math.max(x??-1e18,b.max.x)+200;const pn={u:0,v:2,n:1,o:b.min.y,t:c.t,P:[{o:G.rect2(x,b.min.z,x+c.L,b.min.z+c.H),h:[]}],K:(c.kerf||[]).map(k=>({s:k.f==='A'?'top':'bot',d:Math.max(.5,c.t-c.skin),sh:[[x+k.x-c.kw/2,b.min.z],[x+k.x+c.kw/2,b.min.z],[x+k.x+c.kw/2,b.min.z+c.H],[x+k.x-c.kw/2,b.min.z+c.H]]}))};const id=newPanelDef(pn,M.defs[ins.def].name+' (duỗi phẳng)');W.g.i.push({id:nid(),def:id,m:new T.Matrix4().toArray(),mat:ins.mat});x+=c.L}
+ for(const ins of L){const c=M.defs[ins.def].curve,b=insBox(ins);x=Math.max(x??-1e18,b.max.x)+200;const pn={u:0,v:2,n:1,o:b.min.y,t:c.t,P:[{o:G.rect2(x,b.min.z,x+c.L,b.min.z+c.H),h:[]}],K:(c.kerf||[]).map(k=>({s:k.f==='A'?'top':'bot',d:Math.max(.5,c.t-c.skin),sh:(()=>{const hw=(k.w||c.kw)/2,x0=x+Math.max(0,k.x-hw),x1=x+Math.min(c.L,k.x+hw);return[[x0,b.min.z],[x1,b.min.z],[x1,b.min.z+c.H],[x0,b.min.z+c.H]]})()}))};const id=newPanelDef(pn,M.defs[ins.def].name+' (duỗi phẳng)');W.g.i.push({id:nid(),def:id,m:new T.Matrix4().toArray(),mat:ins.mat});x+=c.L}
  endOp('Đã duỗi phẳng '+L.length+' ván cong')}
 async function nanSong(){const v=await UIAPI.inputbox(['Rộng vách (mm)','Cao (mm)','Bản nan (mm)','Khe giữa nan (mm)','Sâu nan (mm)','Biên độ sóng (mm)','Số sóng'],[1200,2400,40,20,30,60,2],'Nan sóng');if(!v)return;
  const p=await UIAPI.select_point('Bấm điểm đặt góc trái-trước của vách nan');if(!p)return;const [Wd,H,a,g,dp,A,k]=v.map(Number);const n=Math.max(1,Math.floor((Wd+g)/(a+g)));const W=walk(),gg=G.newGeo();
@@ -2046,11 +2059,11 @@ const MGROUPS=[
  ['Cánh, ngăn kéo & tủ',[['tcanh','⊞','Tạo cánh 3 điểm',()=>setTool('tcanh'),'Bấm 3 điểm vẽ khung cánh (đã trừ khe biên), rê chia ô, Tab đổi hướng, /N chia đều, *số khe giữa, ~ dựng cánh'],['canh','◫','Chia cánh tủ',()=>setTool('canh'),'Rê vào khoang tủ: tạo cánh phủ/lọt lòng, kính, huỳnh, pano'],['nk','☷','Hệ ngăn kéo',()=>setTool('nk'),'Rê vào khoang: dựng bộ ngăn kéo kèm ray'],['lk','▦','Thư viện linh kiện',()=>toggleLib(true),'Kéo thả ray, bản lề, tay nắm, chân tủ, chốt đợt vào tủ – tự đánh dấu lỗ khoan CNC'],['oru','⨯','Ô rượu chéo',()=>setTool('oru'),'Rê vào khoang: dựng giàn ô rượu đan chéo']]],
  ['Cắt, khoét & mộng',[['cattam','✂','Cắt đôi / Cắt bỏ',()=>setTool('catdoi'),'Rê lên tấm: đường cắt bám giữa + 2 kích thước · Tab đổi hướng/tự do · gõ số cắt cách mép · /N chia đều · Ctrl+bấm cắt bỏ'],['cattheo','⊟','Cắt theo tấm khác',()=>catTheo(false),'Lấy 1 tấm làm dao cắt các tấm đang chọn'],['gop','⊞','Gộp tấm',gopTam,'Gộp nhiều tấm cùng mặt phẳng thành 1'],['khoet','◻','Khoét lỗ nhanh',()=>setTool('khoet'),'Khoét lỗ chữ nhật/tròn, xuyên hoặc sâu (cốc bản lề, rãnh)'],
   ['khau','⊓','Các kiểu khấu',khauMenu,'Khấu cột / xà, ngàm âm dương, mộng cài, khử góc dao, bo vát'],['trimk','✄','Cắt theo biên dạng',trimKnife,'Vẽ biên dạng (mặt) lên tấm, chọn mặt + tấm: giữ phần trong, khoét xuyên hoặc khoét hốc'],['ngam','⋈','Khấu ngàm âm dương',ngamAmDuong,'Chọn 2 tấm: chữ T/L → rãnh âm + chân dương/lưỡi gà; cùng mặt phẳng → chồng mí, lưỡi gà, răng lược'],['mong','⊥','Mộng cài',mongCai,'Xẻ rãnh cài 2 tấm cắt chéo nhau'],['bogoc','◜','Bo góc',()=>setTool('bogoc'),'Bấm gần góc tấm để bo tròn'],['boall','◠','Bo tất cả góc',boTatCa,'Bo tròn mọi góc ngoài của tấm đang chọn'],['khudao','◉','Khử góc dao',khuDao,'Tạo lỗ tránh dao ở góc trong']]],
- ['Ván cong & nan',[['vancong','◠','Vẽ ván cong',()=>setTool('vancong'),'Vẽ đường dẫn thẳng + cung, bo góc R, chọn phía dày; xẻ rãnh uốn CNC tự tính'],['vcedit','✎','Sửa ván cong',()=>vcEdit(),'Đổi cao, dày, phía dày, cách uốn, bo góc của ván cong đã vẽ'],['duoi','▬','Duỗi tấm cong',duoiTam,'Trải phẳng ván cong đúng kích thước thật'],['nan','≋','Nan sóng',nanSong,'Tạo vách nan lượn sóng'],['mem','∿','Làm mềm cạnh cong',lamMem,'Ẩn nét gãy giữa các mặt gần phẳng']]],
+ ['Ván cong & nan',[['vancong','◠','Vẽ ván uốn cong',()=>setTool('vanuon'),'Vẽ ván uốn cong theo khung / theo nét vẽ / theo khối: 1–4 cạnh cong, ván 1–2 mặt, xẻ rãnh hoặc bào nền, kèm xương dưỡng và tấm bịt'],['vcedit','✎','Sửa ván cong',()=>vcEdit(),'Đổi cao, dày, phía dày, cách uốn, bo góc của ván cong đã vẽ'],['duoi','▬','Duỗi tấm cong',duoiTam,'Trải phẳng ván cong đúng kích thước thật'],['nan','≋','Nan sóng',nanSong,'Tạo vách nan lượn sóng'],['mem','∿','Làm mềm cạnh cong',lamMem,'Ẩn nét gãy giữa các mặt gần phẳng']]],
  ['Liên kết & CNC',[['lket','⊷','Liên kết tự động',lienKetUI,'Chọn tủ/tấm (hoặc để trống = cả vùng): tự tìm mối ghép chữ T/L, khoan cam Minifix, chốt gỗ hoặc vít Confirmat, có khoan ngang ở cạnh'],['xlk','⊘','Xoá liên kết',xoaLienKet,'Xoá các lỗ liên kết đã tạo trên tấm đang chọn / cả vùng'],['dnep','▭','Dán nẹp tự động',danNepUI,'Tự dán nẹp các cạnh lộ ra ngoài; bóc tấm có cột nẹp và kích thước cắt đã trừ nẹp'],['tem','#','Gán tem mã tấm',ganTemUI,'Đánh mã cho từng loại tấm theo tủ (T1-01…), hiện tem trên mô hình, có trong bóc tấm và DXF'],['led','💡','Rãnh LED',()=>setTool('led'),'Vẽ rãnh LED trên mặt tấm: bấm 2 điểm, rộng/sâu ở thanh trên'],['cncx','⇩','Xuất DXF CNC',exportCNC,'Đường cắt, lỗ khoan mặt A/B, khoan ngang, rãnh theo lớp'],['bkh','≡','Bảng khoan CSV',drillCsv,'Toạ độ mọi lỗ khoan theo từng tấm'],['blauto','⌓','Bản lề tự động',()=>hingeUI(),'Lắp bản lề cho mọi cánh (hoặc cánh đang chọn): tự tìm hông tủ, cánh đôi lắp 2 bên ngoài, khoét Ø35 + lỗ đế trên hông'],['bldel','⌀','Xoá bản lề',()=>hingeDel(),'Xoá bản lề và lỗ khoan bản lề của cánh đang chọn (hoặc cả vùng)'],['ebs','⚙','Cài đặt nẹp dán cạnh',()=>openEBS(),'Nhiều loại chỉ: ký hiệu A/B/C, tên, dày, rộng, chất liệu, màu, ký hiệu trên tem (nét liền/đứt/đôi/chấm/răng cưa), giá, hao hụt; tổng mét & tiền'],['ebp','▭','Dán cạnh theo loại nẹp',()=>{ebPanel();setTool('ebpaint')},'Mỗi loại nẹp một màu: bấm cạnh để dán, Shift bỏ, Ctrl cả tấm, Alt hút; có tổng mét nẹp theo loại'],['nest','▦','Xếp tấm & G-code',()=>openNest(),'Xếp chi tiết lên tờ ván theo vật liệu/độ dày, xuất G-code từng tờ, DXF xếp sẵn, danh sách CSV, in tem'],['lks','⚙','Cài đặt liên kết',()=>openLKS(),'Thư viện liên kết: cam chốt, chốt gỗ, mộng xương chó (dogbone), ngàm gỗ, vít, vít mồi – bảng chia theo độ dài cạnh, lỗ phụ kiểu A/B/C/D, giá; mồi ray ngăn kéo'],['cncs','⚙','Cài đặt CNC',()=>openCNC(),'Mẫu máy, bảng dao, đầu/cuối chương trình, xếp tấm theo hình dạng, chống văng siêu cấp, dogbone'],['moiray','═','Mồi ray ngăn kéo',()=>moiRay(),'Khoan mồi (hoặc khắc đường mồi) lên hông tủ và thành hộc đúng tâm ray'],['moidel','⌀','Xoá mồi ray',()=>moiRayDel(),'Xoá lỗ/đường mồi ray trong vùng chọn']]],
  ['Sửa bản vẽ & tiện ích',[['fix','✚','Fix tấm lỗi',fixTam,'Vá mặt thiếu, xoá nét thừa, mảnh rác'],['noinet','⌇','Nối nét hở',noiNetHo,'Nối các đầu nét hở gần nhau (DXF/CAD nhập vào) rồi tạo mặt'],['canhho','⚠','Tìm cạnh hở',timCanhHo,'Chọn các cạnh có đầu hở để kiểm tra'],['van','≡','Chiều vân',chieuVan,'Gán chiều vân gỗ (Dọc/Ngang)'],['dua','✦','Đũa phép',duaPhep,'Chọn/ẩn/xoá hàng loạt theo vật liệu, loại, độ dày'],['do','⌖','Đo kích thước',()=>setTool('domeasure'),'Rê lên tấm để xem dài × rộng × dày'],['dimtt','⟷','DIM tổng thể',dimTongThe,'Đặt kích thước rộng × sâu × cao cho tủ đang chọn'],['dimll','⇿','DIM lọt lòng',()=>setTool('dimll'),'Rê vào khoang: xem kích thước thông thuỷ, bấm để đặt'],['dimmg','✦','Magic Dim',magicDim,'Tự đặt kích thước các khoang, đợt, vách của tủ đang chọn'],['khoa','⤢','Khoá trục scale',khoaTruc,'Đổi dài/rộng tấm, giữ nguyên độ dày'],['loban','☯','Thước Lỗ Ban',loBan,'Xem kích thước rơi vào cung tốt/xấu'],
   ['num','#','Đánh số tấm',numberPanels,'Đặt tên T01, T02… theo vị trí'],['ovl','⚠','Kiểm tra chồng lấn',checkOverlap,'Tìm tấm đè lên nhau'],['iso','◎','Ẩn / hiện xung quanh',isoToggle,'Bấm 1 lần: chỉ hiện đối tượng đang chọn · bấm lần nữa: hiện lại xung quanh'],['all','◌','Hiện lại tất cả',unIsolate,'Hiện lại mọi thứ đã ẩn'],['cut','☰','Bóc tấm',cutList,'Danh sách tấm, xuất Excel']]]];
-const MTOOLKEYS={dimll:1,catdoi:1,tcanh:1,led:1,kgdn:1,qpanel:1,mini:1,edgepull:1,stretch:1,canh:1,nk:1,oru:1,cattam:1,khoet:1,bogoc:1,vancong:1,domeasure:1};
+const MTOOLKEYS={dimll:1,catdoi:1,tcanh:1,led:1,kgdn:1,qpanel:1,mini:1,edgepull:1,stretch:1,canh:1,nk:1,oru:1,cattam:1,khoet:1,bogoc:1,vancong:1,vanuon:1,domeasure:1};
 Object.assign(HINT,{qpanel:'Vẽ tấm nhanh: gõ số + Enter trước khi vẽ = đổi độ dày · bấm góc đầu → bấm góc đối diện (hoặc gõ dài,rộng). Vẽ mặt khác: bấm 2 điểm dọc 1 cạnh rồi kéo hướng thứ 3 · ←→↑ khoá mặt phẳng · Tab: đổi phía dày',edgepull:'Kéo cạnh ván: bấm gần cạnh tấm, rê ra/vào rồi bấm (hoặc gõ khoảng cách)',stretch:'Kéo giãn thông minh: bấm vị trí đường cắt, rê theo trục rồi bấm (hoặc gõ khoảng cách). Chỉ giãn các tấm/nhóm đang chọn (hoặc tất cả)',
  canh:'Chia cánh: rê vào lòng khoang tủ, bấm để tạo cánh. Kiểu lắp, số cánh, kiểu cánh ở thanh trên',nk:'Hệ ngăn kéo: rê vào lòng khoang, bấm để tạo. Số ngăn, ray ở thanh trên',oru:'Ô rượu chéo: rê vào lòng khoang, bấm để tạo giàn nan chéo',cattam:'Cắt tấm: bấm 2 điểm trên mặt tấm để vẽ đường cắt',khoet:'Khoét lỗ: bấm góc/tâm rồi bấm điểm thứ 2 (hoặc gõ rộng,cao / bán kính)',bogoc:'Bo góc: bấm gần góc tấm cần bo; bán kính ở thanh trên',vancong:'Ván uốn cong: bấm điểm đầu, điểm cuối, rồi kéo độ cong',domeasure:'Đo: rê lên tấm/nhóm để xem kích thước'});
 function renderMiniFloat(){const el=$('#mini');el.style.display=MT.open?'block':'none';if(!MT.open)return;
@@ -3498,7 +3511,7 @@ function prodParts(){const out=[],skip=[];
   if(d.g.i.length&&!Object.keys(d.g.f).length){w(d.g,m2,mt,[...path,d.name],cls);continue}
   if(d.type==='Mô hình')continue;
   const fm={};Object.values(d.g.f).forEach(f=>{if(f.m)fm[f.m]=(fm[f.m]||0)+1});const mm=matOf(mt||Object.keys(fm).sort((a,b)=>fm[b]-fm[a])[0]);const mn=mm?mm.n:'Chưa gán vật liệu';
-  if(d.curve){const c=d.curve;out.push({name:d.name,pid:d.pid||'',cab:path.join(' › '),path:path.slice(),pl1:d.pl1||cls.pl1||'',pl2:d.pl2||cls.pl2||'',mcode:mm&&mm.code||'',mat:mn,t:c.t,outer:[[0,0],[c.L,0],[c.L,c.H],[0,c.H]],holes:[],dr:[],...(()=>{const ks=c.kerf||[],fl=CNC.flip&&ks.length&&ks.filter(k=>k.f==='B').length>ks.length/2;const kk=ks.map(k=>fl?{x:c.L-k.x,f:k.f==='A'?'B':'A'}:k);return{flip:!!fl,pk:kk.map(k=>({sh:[[k.x-c.kw/2,0],[k.x+c.kw/2,0],[k.x+c.kw/2,c.H],[k.x-c.kw/2,c.H]],d:Math.max(.5,c.t-c.skin),f:k.f,kerf:1})),nB:kk.filter(k=>k.f==='B').length}})(),eb:[],w:c.L,h:c.H,fw:c.L,fh:c.H,nE:0,curve:1,kerfN:(c.kerf||[]).length});continue}
+  if(d.curve){const c=d.curve;out.push({name:d.name,pid:d.pid||'',cab:path.join(' › '),path:path.slice(),pl1:d.pl1||cls.pl1||'',pl2:d.pl2||cls.pl2||'',mcode:mm&&mm.code||'',mat:mn,t:c.t,outer:[[0,0],[c.L,0],[c.L,c.H],[0,c.H]],holes:[],dr:[],...(()=>{const ks=c.kerf||[],fl=CNC.flip&&ks.length&&ks.filter(k=>k.f==='B').length>ks.length/2;const kk=ks.map(k=>fl?{x:c.L-k.x,f:k.f==='A'?'B':'A',w:k.w}:k);return{flip:!!fl,pk:kk.map(k=>{const hw=(k.w||c.kw)/2,x0=Math.max(0,k.x-hw),x1=Math.min(c.L,k.x+hw);return{sh:[[x0,0],[x1,0],[x1,c.H],[x0,c.H]],d:Math.max(.5,c.t-c.skin),f:k.f,...(k.w?{}:{kerf:1})}}),nB:kk.filter(k=>k.f==='B').length}})(),eb:[],w:c.L,h:c.H,fw:c.L,fh:c.H,nE:0,curve:1,kerfN:(c.kerf||[]).length});continue}
   const pn=PN.get(ins)||prismPanel(d.g);if(!pn||!pn.P||!pn.P[0]){skip.push(d.name);continue}if(pn.t>60){skip.push(d.name+' (dày '+pn.t+')');continue}
   const o0=pn.P[0].o,ccw=pArea(o0)>=0;const EB=pn.EB||{};const ebd=o0.map((_,i)=>-(+EB[i]||0));
   let outer=pOff(ccw?o0.map(q=>q.slice()):o0.slice().reverse(),ccw?ebd:o0.map((_,j)=>ebd[((o0.length-2-j)%o0.length+o0.length)%o0.length]));
@@ -4861,12 +4874,12 @@ function vcFillet(seg,R){if(!(R>0))return seg;const{pts,b,closed}=seg,n=pts.leng
   let d=R*Math.tan(th/2);d=Math.min(d,l1*.49,l2*.49);const Rr=d/Math.tan(th/2);const p1=[V[0]-e1[0]*d,V[1]-e1[1]*d],p2=[V[0]+e2[0]*d,V[1]+e2[1]*d];const sag=Rr*(1-Math.cos(th/2));const cr=(p2[0]-p1[0])*(V[1]-p1[1])-(p2[1]-p1[1])*(V[0]-p1[0]);
   P.push(p1);Bl.push(sag*Math.sign(cr));P.push(p2);Bl.push(b[i]||0)}
  /* sửa thứ tự bulge: Bl[k] là đoạn từ P[k] → P[k+1] */return{pts:P,b:Bl,closed}}
-function vcMeta(seg,t,side,met,skin,kw){const o1=side==='trai'?0:side==='phai'?-t:-t/2,o2=o1+t;const n=seg.pts.length,segs=seg.closed?n:n-1;let x=0;const kerf=[],arcs=[];
+function vcMeta(seg,t,side,met,skin,kw,ks,ext){const o1=typeof side==='number'?side:side==='trai'?0:side==='phai'?-t:-t/2,o2=o1+t;const n=seg.pts.length,segs=seg.closed?n:n-1;let x=0;const kerf=[],arcs=[];
  for(let i=0;i<segs;i++){const A=seg.pts[i],B=seg.pts[(i+1)%n],a=vcArc(A,B,seg.b[i]||0);if(!a){x+=Math.hypot(B[0]-A[0],B[1]-A[1]);continue}
-  const ccw=a.sw>0,Rcv=ccw?a.R-o1:a.R+o2,Rcc=ccw?a.R-o2:a.R+o1;if(Rcc<=.5){arcs.push({bad:1,R:Math.round(Rcc)})}const Rm=(Rcv+Rcc)/2,ang=Math.abs(a.sw);const Ls=met==='xe'?ang*Rcv:ang*Rm;
-  const face=ccw?'A':'B';arcs.push({x0:x,x1:x+Ls,R:Math.round(Rcc*10)/10,face});if(met==='xe'){const d=Math.max(.5,t-skin),Rs=Math.max(1,Rcv-skin/2),S=kw*Rs/d,k=Math.max(1,Math.ceil(Ls/S));for(let j=0;j<k;j++)kerf.push({x:+(x+(j+.5)*Ls/k).toFixed(2),f:face})}x+=Ls}
+  const ccw=a.sw>0,Rcv=ccw?a.R-o1:a.R+o2,Rcc=ccw?a.R-o2:a.R+o1;if(Rcc<=.5){arcs.push({bad:1,R:Math.round(Rcc)})}const Rm=(Rcv+Rcc)/2,ang=Math.abs(a.sw);const Ls=(met==='xe'||met==='bao')?ang*Rcv:ang*Rm;
+  const face=ccw?'A':'B';arcs.push({x0:x,x1:x+Ls,R:Math.round(Rcc*10)/10,face});if(met==='xe'){const d=Math.max(.5,t-skin),Rs=Math.max(1,Rcv-skin/2),S=ks>0?ks:kw*Rs/d,k=Math.max(1,Math.ceil(Ls/S));for(let j=0;j<k;j++)kerf.push({x:+(x+(j+.5)*Ls/k).toFixed(2),f:face})}else if(met==='bao')kerf.push({x:+(x+Ls/2).toFixed(2),w:+(Ls+2*(+ext||0)).toFixed(2),f:face});x+=Ls}
  return{L:Math.round(x*10)/10,kerf,arcs,o1,o2}}
-function vcBuild(cv){const seg=vcFillet(cv.seg,cv.R),S=vcSample(seg);if(S.length<2)return null;const z=cv.z||0,P=S.map(s=>[s.p[0],s.p[1],z]);const t=cv.t,H=cv.H,meta=vcMeta(seg,t,cv.side,cv.met,cv.skin,cv.kw);
+function vcBuild(cv){const seg=vcFillet(cv.seg,cv.R),S=vcSample(seg);if(S.length<2)return null;const z=cv.z||0,P=S.map(s=>[s.p[0],s.p[1],z]);const t=cv.t,H=cv.H,meta=vcMeta(seg,t,cv.side,cv.met,cv.skin,cv.kw,cv.ks,cv.ext);
  const d0=V(...P[1]).sub(V(...P[0])).normalize(),w=AXV.z.clone().cross(d0).normalize(),p0=V(...P[0]);const a=p0.clone().addScaledVector(w,meta.o1),b=p0.clone().addScaledVector(w,meta.o2);
  const prof=[a,b,b.clone().add(V(0,0,H)),a.clone().add(V(0,0,H))].map(A3);const g2=G.newGeo();const fs=G.drawLoop(g2,prof,G.plane(A3(d0),A3(p0)));if(fs[0]==null)return null;
  G.followMe(g2,P,!!seg.closed,fs[0],S.map(s=>!s.hard));return{g:g2,meta}}
@@ -4906,9 +4919,220 @@ document.addEventListener('keydown',e=>{if(tool!=='vancong'||e.ctrlKey||e.metaKe
  if(!h)return;e.preventDefault();e.stopPropagation();if(TS.vcE)TOOLS.vancong.hover(TS.vcE)},true);
 HINT.vancong='Ván cong: bấm các điểm của đường dẫn (Tab: đoạn thẳng ↔ cung; đoạn cung bấm thêm 1 lần để chọn độ võng, gõ số hoặc R300) · nhấp đúp / Enter = xong · bấm lại điểm đầu = khép kín · Backspace xoá điểm cuối';
 /* ---- sửa ván cong đã vẽ ---- */
-async function vcEdit(){const W=walk();const ins=W.g.i.find(i=>sel.i.has(i.id)&&M.defs[i.def]&&M.defs[i.def].curve&&M.defs[i.def].curve.v===2);if(!ins)return toast('Chọn 1 ván cong (vẽ bằng công cụ Ván cong mới)');const d=M.defs[ins.def],c=d.curve;
+async function vcEdit(){if(vuEditSel())return;const W=walk();const ins=W.g.i.find(i=>sel.i.has(i.id)&&M.defs[i.def]&&M.defs[i.def].curve&&M.defs[i.def].curve.v===2);if(!ins)return toast('Chọn 1 ván cong (vẽ bằng công cụ Ván cong mới)');const d=M.defs[ins.def],c=d.curve;
  const v=await UIAPI.inputbox(['Cao (mm)','Dày (mm)','Phía dày: trái / giữa / phải','Uốn bằng: xe (xẻ rãnh) / uon (ván uốn sẵn)','Chừa da khi xẻ rãnh (mm)','Rộng rãnh xẻ (mm)','Bo góc R (mm, 0 = không)'],[c.H,c.t,c.side,c.met,c.skin,c.kw,c.R||0],'Sửa ván cong');if(!v)return;
  const sd=String(v[2]).toLowerCase(),mt=String(v[3]).toLowerCase();snap();const r=vcCreate({seg:c.seg,z:c.z,R:+v[6]||0,H:+v[0]||c.H,t:+v[1]||c.t,side:/tr/.test(sd)?'trai':/ph/.test(sd)?'phai':'giua',met:/u/.test(mt)&&!/x/.test(mt)?'uon':'xe',skin:+v[4]||c.skin,kw:+v[5]||c.kw},d);if(r)endOp('Đã dựng lại ván cong – '+r.info);else hist.pop()}
+
+/* ===== Ván uốn cong v3 – vẽ theo khung / theo nét vẽ / theo khối, kèm xương dưỡng & tấm bịt ===== */
+const VU0={mode:'khung',R:150,t:17,H:720,two:false,tIn:6,gap:0,pos:'trong',met:'xe',skin:2.5,kw:3,ks:0,ext:0.2,cap:'none',capPos:'trong',rib:true,ribGap:400,ribT:0,ribW:80,ribD:100,fold:false};
+const VU=Object.assign({},VU0);try{Object.assign(VU,JSON.parse(localStorage.getItem('mmn.vu')||'{}'))}catch(e){}
+const vuSave=()=>{try{localStorage.setItem('mmn.vu',JSON.stringify(VU))}catch(e){}};
+const vuSet=()=>{const o={};for(const k in VU0)if(k!=='mode'&&k!=='fold')o[k]=VU[k];return o};
+let VUP={};try{VUP=JSON.parse(localStorage.getItem('mmn.vup')||'{}')}catch(e){}
+const vuD=(a,b)=>[b[0]-a[0],b[1]-a[1]];
+const vuA2=P=>{let a=0;for(let i=0;i<P.length;i++){const p=P[i],q=P[(i+1)%P.length];a+=p[0]*q[1]-q[0]*p[1]}return a/2};
+const vuCCW=P=>vuA2(P)<0?P.slice().reverse():P;
+const vuClean=P=>{const o=[];for(const p of P){const l=o[o.length-1];if(!l||Math.hypot(p[0]-l[0],p[1]-l[1])>.05)o.push(p)}while(o.length>2&&Math.hypot(o[0][0]-o[o.length-1][0],o[0][1]-o[o.length-1][1])<.05)o.pop();return o};
+/* điểm + pháp tuyến trái dọc 1 đoạn (thẳng hoặc cung) */
+function vuSamp(s){const a=s.h?vcArc(s.a,s.b,s.h):null;
+ if(!a){const d=vuD(s.a,s.b),l=Math.hypot(...d)||1,n=[-d[1]/l,d[0]/l];return[{p:s.a,n},{p:s.b,n}]}
+ const k=Math.max(4,Math.ceil(Math.abs(a.sw)/(4*Math.PI/180))),sg=Math.sign(a.sw),out=[];
+ for(let j=0;j<=k;j++){const t=a.a0+a.sw*j/k,c=Math.cos(t),si=Math.sin(t);out.push({p:j===0?s.a:j===k?s.b:[a.C[0]+a.R*c,a.C[1]+a.R*si],n:[-sg*c,-sg*si]})}return out}
+/* offset chuỗi đoạn sang trái, mỗi đoạn 1 khoảng riêng; nối góc bằng giao tuyến */
+function vuOff(segs,closed,dOf){const n=segs.length;if(!n)return[];const parts=segs.map((s,i)=>{const d=dOf(s,i);return vuSamp(s).map(q=>[q.p[0]+q.n[0]*d,q.p[1]+q.n[1]*d])});
+ const isect=(p1,p2,p3,p4)=>{const d1=vuD(p1,p2),d2=vuD(p3,p4),den=d1[0]*d2[1]-d1[1]*d2[0];if(Math.abs(den)<1e-9)return null;const w=vuD(p1,p3),t=(w[0]*d2[1]-w[1]*d2[0])/den;return[p1[0]+d1[0]*t,p1[1]+d1[1]*t]};
+ const J=[];for(let i=0;i<n;i++){if(i===0&&!closed){J.push([parts[0][0]]);continue}const Q=parts[(i-1+n)%n],P=parts[i],e=Q[Q.length-1],s=P[0];
+  if(Math.hypot(e[0]-s[0],e[1]-s[1])<1e-3){J.push([s]);continue}const x=isect(Q[Q.length-2],e,P[1],s);J.push(x&&Math.hypot(x[0]-s[0],x[1]-s[1])<2000?[x]:[e,s])}
+ const out=[];for(let i=0;i<n;i++){out.push(...J[i]);const P=parts[i];for(let j=1;j<P.length-1;j++)out.push(P[j])}
+ if(!closed){const P=parts[n-1];out.push(P[P.length-1])}return out}
+/* bo góc theo bán kính riêng từng đỉnh (rc[i] = góc giữa đoạn i-1 và đoạn i) */
+function vuFillet(segs,closed,rc){const n=segs.length,S=segs.map(s=>({...s,a:s.a.slice(),b:s.b.slice()})),add={};
+ for(let i=0;i<n;i++){if(!closed&&i===0)continue;const R=+(rc&&rc[i])||0;if(!(R>0))continue;const A=S[(i-1+n)%n],B=S[i];if(A.h||B.h||!A.skin||!B.skin)continue;
+  const V0=segs[i].a,u1=vuD(segs[(i-1+n)%n].a,V0),u2=vuD(V0,segs[i].b),l1=Math.hypot(...u1),l2=Math.hypot(...u2);if(l1<1e-6||l2<1e-6)continue;
+  const e1=[u1[0]/l1,u1[1]/l1],e2=[u2[0]/l2,u2[1]/l2],th=Math.acos(Math.max(-1,Math.min(1,e1[0]*e2[0]+e1[1]*e2[1])));if(th<1e-3)continue;
+  let d=R*Math.tan(th/2);d=Math.min(d,l1*.49,l2*.49);const Rr=d/Math.tan(th/2),p1=[V0[0]-e1[0]*d,V0[1]-e1[1]*d],p2=[V0[0]+e2[0]*d,V0[1]+e2[1]*d];
+  const sag=Rr*(1-Math.cos(th/2)),cr=(p2[0]-p1[0])*(V0[1]-p1[1])-(p2[1]-p1[1])*(V0[0]-p1[0]);A.b=p1;B.a=p2;add[i]={a:p1,b:p2,h:sag*Math.sign(cr),skin:true,arc:1}}
+ const out=[];for(let i=0;i<n;i++){if(add[i])out.push(add[i]);out.push(S[i])}return out.filter(s=>Math.hypot(s.b[0]-s.a[0],s.b[1]-s.a[1])>.01)}
+function vuRuns(segs,closed){const n=segs.length;if(!n)return[];if(segs.every(s=>s.skin)){if(!closed)return[segs];const h=Math.ceil(n/2);return[segs.slice(0,h),segs.slice(h)]}
+ const st=closed?segs.findIndex(s=>!s.skin):0,out=[];let cur=[];for(let k=0;k<n;k++){const s=segs[(st+k)%n];if(s.skin)cur.push(s);else{if(cur.length)out.push(cur);cur=[]}}if(cur.length)out.push(cur);return out}
+/* dựng toàn bộ cụm: ván uốn (1–2 mặt), xương dưỡng, tấm bịt. Toạ độ cục bộ: (x,y) = mặt cắt, z = chiều dài đùn */
+function vuMake(sp,st){const segs=vuFillet(sp.segs,sp.closed,sp.rc||[]);if(!segs.length)return null;
+ const t=+st.t||17,tIn=st.two?(+st.tIn||6):0,gap=st.two?(+st.gap||0):0,o0=st.pos==='ngoai'?-t:0,Ti=o0+t+(st.two?gap+tIn:0),L=+sp.L;if(!(L>1))return null;
+ const g=G.newGeo(),tc=t,c0=st.cap==='both'||st.cap==='start',c1=st.cap==='both'||st.cap==='end',tr=st.capPos==='ngoai';
+ const zs=tr&&c0?tc:0,ze=L-(tr&&c1?tc:0);const r={g,nSkin:0,nRib:0,nCap:0,bad:0,info:[]};
+ const runs=vuRuns(segs,sp.closed);let ri=0;
+ for(const run of runs){ri++;const seg={pts:[run[0].a,...run.map(s=>s.b)],b:run.map(s=>s.h||0),closed:false};
+  for(const [side,th,nm] of [[o0,t,'Ván uốn cong'],...(st.two?[[o0+t+gap,tIn,'Ván uốn mặt trong']]:[])]){
+   const b=vcBuild({seg,z:zs,R:0,H:ze-zs,t:th,side,met:st.met,skin:+st.skin,kw:+st.kw,ks:+st.ks,ext:+st.ext});if(!b)continue;if(b.meta.arcs.some(a=>a.bad))r.bad=1;
+   const curve={v:3,L:b.meta.L,H:ze-zs,t:th,met:st.met,skin:+st.skin,kw:+st.kw,kerf:b.meta.kerf,arcs:b.meta.arcs};
+   const inf=`${fmt(b.meta.L)} × ${fmt(ze-zs)} × ${th}`+(st.met==='xe'?` · ${b.meta.kerf.length} rãnh xẻ`:st.met==='bao'?` · ${b.meta.kerf.length} vùng bào`:'');
+   const id='d'+nid();M.defs[id]={name:nm+(runs.length>1?' '+ri:''),comp:false,g:b.g,type:'Tấm ván',curve,ad:{MMN:{'Duỗi phẳng':inf}}};g.i.push({id:nid(),def:id,m:new T.Matrix4().toArray()});r.nSkin++;r.info.push(inf)}}
+ /* vùng xương / tấm bịt */
+ const region=(dIn,solid)=>{if(sp.fill){const o=vuCCW(vuClean(vuOff(segs,true,s=>s.skin?dIn:0)));if(o.length<3||vuA2(o)<1)return[];let h=[];
+   if(!solid&&+st.ribW>0){const hh=G.offsetPts(o,+st.ribW);const A=vuA2(hh),ok=A>100&&A<vuA2(o)&&hh.every(p=>vuIn(p,o));if(ok)h=[hh.slice().reverse()]}return[{o,h}]}
+  const D=+st.ribD||100;if(sp.closed){const a=vuClean(vuOff(segs,true,()=>dIn+D)),b=vuClean(vuOff(segs,true,()=>dIn));if(a.length<3)return[];return[{o:vuCCW(a),h:[vuCCW(b).reverse()]}]}
+  const a=vuOff(segs,false,()=>dIn),b=vuOff(segs,false,()=>dIn+D);const o=vuCCW(vuClean([...a,...b.reverse()]));return o.length>2?[{o,h:[]}]:[]};
+ const addP=(nm,P,z,th)=>{for(const q of P){const pn={u:0,v:1,n:2,o:z,t:th,P:[{o:q.o,h:q.h||[]}]};const id=newPanelDef(pn,nm,'Tấm ván');g.i.push({id:nid(),def:id,m:new T.Matrix4().toArray()})}};
+ if(c0||c1){const P=tr?region(o0,true):region(Ti,true);if(c0){addP('Tấm bịt đầu',P,0,tc);r.nCap++}if(c1){addP('Tấm bịt cuối',P,L-tc,tc);r.nCap++}}
+ if(st.rib){const rt=+st.ribT||t,P=region(Ti,false);if(P.length){const zA=c0?tc:0,zB=c1?L-tc:L,span=zB-zA,n=Math.max(1,Math.ceil(span/Math.max(50,+st.ribGap||400)));
+  for(let k=0;k<=n;k++){if((k===0&&c0)||(k===n&&c1))continue;const z=zA+k*(span-rt)/n;r.nRib++;addP('Xương dưỡng '+r.nRib,P,z,rt)}}}
+ return r}
+function vuIn(p,P){let c=false;for(let i=0,j=P.length-1;i<P.length;j=i++){const a=P[i],b=P[j];if((a[1]>p[1])!==(b[1]>p[1])&&p[0]<(b[0]-a[0])*(p[1]-a[1])/(b[1]-a[1])+a[0])c=!c}return c}
+function vuCommit(sp,m,hideIns){snap();const st=vuSet(),r=vuMake(sp,st);if(!r||!r.g.i.length){hist.pop();toast('Không dựng được ván uốn cong (kích thước / bán kính không hợp lệ)');return null}
+ const W=walk(),id='d'+nid();M.defs[id]={name:'Cụm ván uốn cong',comp:false,g:r.g,vu:{sp:clone(sp),st}};const ins={id:nid(),def:id,m:m.toArray()};W.g.i.push(ins);if(hideIns)hideIns.h=1;clearSel();sel.i.add(ins.id);
+ endOp(`Đã dựng ván uốn cong: ${r.nSkin} tấm uốn${r.nRib?' · '+r.nRib+' xương':''}${r.nCap?' · '+r.nCap+' tấm bịt':''}${r.info[0]?' · duỗi '+r.info[0]:''}${r.bad?' · ⚠ bán kính trong quá nhỏ':''}`);return ins}
+function vuApply(){const W=walk(),L=W.g.i.filter(i=>sel.i.has(i.id)&&M.defs[i.def]&&M.defs[i.def].vu);if(!L.length)return toast('Chọn cụm ván uốn cong cần gán thông số');snap();let n=0;
+ for(const ins of L){const d=M.defs[ins.def],r=vuMake(d.vu.sp,vuSet());if(r&&r.g.i.length){d.g=r.g;d.vu.st=vuSet();n++}}endOp(`Đã gán thông số cho ${n} cụm ván uốn cong`)}
+/* ---- theo khung ---- */
+function vuBoxEdges(B){const out=[];for(const a of[0,1,2]){const [u,v]=a===0?[1,2]:a===1?[2,0]:[0,1];const c=[[B.mn[u],B.mn[v]],[B.mx[u],B.mn[v]],[B.mx[u],B.mx[v]],[B.mn[u],B.mx[v]]];
+  for(let k=0;k<4;k++){const A=V(0,0,0),Bp=V(0,0,0);A.setComponent(u,c[k][0]);A.setComponent(v,c[k][1]);Bp.copy(A);A.setComponent(a,B.mn[a]);Bp.setComponent(a,B.mx[a]);out.push({a,k,A,B:Bp})}}return out}
+function vuKhung(B,ax,selR){const [u,v]=ax===0?[1,2]:ax===1?[2,0]:[0,1];const c=[[B.mn[u],B.mn[v]],[B.mx[u],B.mn[v]],[B.mx[u],B.mx[v]],[B.mn[u],B.mx[v]]];
+ const on=k=>selR.has(k),segs=[0,1,2,3].map(k=>({a:c[k],b:c[(k+1)%4],h:0,skin:on(k)||on((k+1)%4)})),rc=[0,1,2,3].map(k=>on(k)?selR.get(k):0);
+ const e=[V(1,0,0),V(0,1,0),V(0,0,1)],O=V(0,0,0);O.setComponent(ax,B.mn[ax]);const m=new T.Matrix4().makeBasis(e[u],e[v],e[ax]).setPosition(O);
+ return{sp:{segs,closed:true,rc,L:B.mx[ax]-B.mn[ax],fill:true,kind:'khung'},m}}
+/* ---- theo khối: đọc lăng trụ ---- */
+function vuSolid(fh){const ap=AP(),W=walk();let g,Mx,ins=null,F;
+ if(fh.path===ap){g=W.g;const f=g.f[fh.fid];if(!f)return null;Mx=new T.Matrix4();F=G.connected(g,f.L[0]).faces}
+ else if(fh.path.startsWith(ap+'/')){const id=+fh.path.slice(ap.length+1).split('/')[0];ins=W.g.i.find(i=>i.id===id);if(!ins)return null;const d=M.defs[ins.def];if(!d||!d.g||(d.g.i&&d.g.i.length)||d.pn||d.curve||d.vu)return null;g=d.g;Mx=new T.Matrix4().fromArray(ins.m);F=Object.keys(g.f).map(Number)}
+ else return null;if(!F.length)return null;return{key:ins?'i'+ins.id:'l'+Math.min(...F),g,F,Mx,ins}}
+function vuProfile(S){const {g,F,Mx}=S,Pv3=i=>V(...g.v[i]).applyMatrix4(Mx);
+ const fnm=fk=>V(...G.faceNormal(g,g.f[fk])).transformDirection(Mx);const zW=V(0,0,1).transformDirection(walk().m),cand=[];for(const fk of F){const nn=fnm(fk);if(!cand.some(c=>Math.abs(c.n.dot(nn))>.999))cand.push({n:nn,a:G.faceArea(g,g.f[fk])})}
+ cand.sort((x,y)=>(Math.abs(y.n.dot(zW))>.999)-(Math.abs(x.n.dot(zW))>.999)||y.a-x.a);let n=null,bot,z0,L;
+ for(const c of cand){const caps=F.filter(fk=>Math.abs(fnm(fk).dot(c.n))>.999);if(caps.length<2)continue;const lv=fk=>Pv3(g.f[fk].L[0][0]).dot(c.n);caps.sort((a,b)=>lv(a)-lv(b));
+  const b0=caps[0],zz=lv(b0),LL=lv(caps[caps.length-1])-zz;if(LL<1)continue;let ok=true;for(const fk of F){for(const i of g.f[fk].L[0]){const z=Pv3(i).dot(c.n)-zz;if(Math.abs(z)>.5&&Math.abs(z-LL)>.5){ok=false;break}}if(!ok)break}
+  if(ok){n=c.n;bot=b0;z0=zz;L=LL;break}}if(!n)return null;
+ let ids=g.f[bot].L[0].slice();const en=n.clone(),O=Pv3(ids[0]);let eu=Pv3(ids[1]).sub(O);eu.sub(en.clone().multiplyScalar(eu.dot(en))).normalize();const ev=en.clone().cross(eu);
+ const to2=i=>{const p=Pv3(i).sub(O);return[p.dot(eu),p.dot(ev)]};let Q=ids.map(to2);if(vuA2(Q)<0){ids.reverse();Q.reverse()}
+ const soft=new Set();for(const k in g.e)if(g.e[k].s)for(const v of G.ekv(k))soft.add(+v);
+ const N=ids.length,sideOf=i=>{const a=ids[i],b=ids[(i+1)%N];return F.find(fk=>fk!==bot&&g.f[fk].L[0].includes(a)&&g.f[fk].L[0].includes(b))};
+ const turn=i=>{const a=vuD(Q[(i-1+N)%N],Q[i]),b=vuD(Q[i],Q[(i+1)%N]);const c=(a[0]*b[0]+a[1]*b[1])/((Math.hypot(...a)*Math.hypot(...b))||1);return Math.acos(Math.max(-1,Math.min(1,c)))};
+ const eL=i=>Math.hypot(...vuD(Q[(i+N)%N],Q[(i+1)%N])),smooth=ids.map((v,i)=>{const tn=turn(i),l1=eL(i-1),l2=eL(i),rt=Math.max(l1,l2)/(Math.min(l1,l2)||1e-9);return(soft.has(v)||tn<16*Math.PI/180)&&tn>.003&&rt<2.5});let st=smooth.findIndex(x=>!x);const groups=[];
+ if(st<0){const q=Math.max(1,Math.round(N/4));for(let k=0;k<N;k+=q)groups.push([...Array(Math.min(q,N-k)).keys()].map(j=>k+j))}
+ else{let cur=[];for(let k=0;k<N;k++){const i=(st+k)%N;if(k>0&&!smooth[i]){groups.push(cur);cur=[]}cur.push(i)}if(cur.length)groups.push(cur)}
+ const segs=groups.map(G2=>{const a=Q[G2[0]],b=Q[(G2[G2.length-1]+1)%N],fks=G2.map(sideOf).filter(x=>x!=null);let h=0;
+  if(G2.length>=2){const M2=Q[G2[Math.floor(G2.length/2)]+(G2.length%2?0:0)],pm=G2.length%2?[(Q[G2[(G2.length-1)/2]][0]+Q[(G2[(G2.length-1)/2]+1)%N][0])/2,(Q[G2[(G2.length-1)/2]][1]+Q[(G2[(G2.length-1)/2]+1)%N][1])/2]:M2;
+   const c=vuCirc(a,pm,b);if(c){const d=vuD(a,b),l=Math.hypot(...d)||1,nl=[-d[1]/l,d[0]/l],m=[(a[0]+b[0])/2,(a[1]+b[1])/2],sg=Math.sign((pm[0]-m[0])*nl[0]+(pm[1]-m[1])*nl[1]),dc=(c.C[0]-m[0])*nl[0]+(c.C[1]-m[1])*nl[1];h=sg>0?dc+c.R:dc-c.R}}
+  return{a,b,h:Math.abs(h)>.2?h:0,skin:Math.abs(h)>.2,fks}});
+ const m=new T.Matrix4().makeBasis(eu,ev,en).setPosition(O);return{segs,L,m,O,eu,ev,en}}
+function vuCirc(a,b,c){const d=2*(a[0]*(b[1]-c[1])+b[0]*(c[1]-a[1])+c[0]*(a[1]-b[1]));if(Math.abs(d)<1e-9)return null;const s=p=>p[0]*p[0]+p[1]*p[1];
+ const C=[(s(a)*(b[1]-c[1])+s(b)*(c[1]-a[1])+s(c)*(a[1]-b[1]))/d,(s(a)*(c[0]-b[0])+s(b)*(a[0]-c[0])+s(c)*(b[0]-a[0]))/d];return{C,R:Math.hypot(a[0]-C[0],a[1]-C[1])}}
+/* ---- theo nét vẽ: lấy chuỗi cạnh nối liền ---- */
+function vuChain(ed0){const key=p=>p.toArray().map(x=>Math.round(x*20)).join(','),adj=new Map(),E=cache.e.filter(e=>!e.soft);
+ for(const e of E)for(const p of[e.a,e.b])(adj.get(key(p))||adj.set(key(p),[]).get(key(p))).push(e);
+ const pts=[ed0.a.clone(),ed0.b.clone()],used=new Set([ed0]);let closed=false;
+ const grow=(fwd)=>{for(let it=0;it<2000;it++){const end=fwd?pts[pts.length-1]:pts[0],L=adj.get(key(end))||[];if(L.length!==2)return;const nx=L.find(e=>!used.has(e));if(!nx)return;used.add(nx);
+   const other=key(nx.a)===key(end)?nx.b:nx.a;if(key(other)===key(fwd?pts[0]:pts[pts.length-1])){closed=true;return}if(fwd)pts.push(other.clone());else pts.unshift(other.clone())}};
+ grow(true);if(!closed)grow(false);return{pts,closed}}
+function vuNetSpec(ch,sideRight,inside){const W=walk(),P=ch.pts.map(p=>p.clone().applyMatrix4(W.inv));const nN=V(0,0,0);const n0=P.length;
+ for(let i=0;i<n0;i++){const a=P[i],b=P[(i+1)%n0];nN.x+=(a.y-b.y)*(a.z+b.z);nN.y+=(a.z-b.z)*(a.x+b.x);nN.z+=(a.x-b.x)*(a.y+b.y)}
+ let en=nN.length()>1e-3*P[0].distanceTo(P[n0-1]||P[0])?nN.normalize():V(0,0,1);if(en.lengthSq()<.5)en=V(0,0,1);
+ if(!ch.closed&&P.length===2){const d=P[1].clone().sub(P[0]).normalize();en=Math.abs(d.z)<.9?V(0,0,1):V(1,0,0)}
+ if(en.z<-1e-6||(Math.abs(en.z)<1e-6&&en.x+en.y<0))en.negate();const O=P[0].clone();let eu=P[1].clone().sub(O);eu.sub(en.clone().multiplyScalar(eu.dot(en))).normalize();const ev=en.clone().cross(eu);
+ if(P.some(p=>Math.abs(p.clone().sub(O).dot(en))>1))return null;let Q=P.map(p=>{const d=p.clone().sub(O);return[d.dot(eu),d.dot(ev)]});
+ let fill=false;if(ch.closed){const ccw=vuA2(Q)>0;fill=!!inside;if(ccw!==!!inside)Q.reverse()}else if(sideRight)Q.reverse();
+ const N=Q.length,segs=[];for(let i=0;i<(ch.closed?N:N-1);i++)segs.push({a:Q[i],b:Q[(i+1)%N],h:0,skin:true});
+ return{sp:{segs,closed:ch.closed,rc:Q.map(()=>+VU.R||0),L:+VU.H||720,fill,kind:'net'},m:new T.Matrix4().makeBasis(eu,ev,en).setPosition(O),Q,O,eu,ev,en}}
+/* ---- vẽ xem trước ---- */
+function vuDrawSkin(sp,m,col){const W=walk(),M4=m.clone().premultiply(W.m),segs=vuFillet(sp.segs,sp.closed,sp.rc),t=+VU.t,o0=VU.pos==='ngoai'?-t:0,Ti=o0+t+(VU.two?(+VU.gap||0)+(+VU.tIn||6):0);
+ const w=(q,z)=>V(q[0],q[1],z).applyMatrix4(M4);for(const run of vuRuns(segs,sp.closed)){for(const d of[o0,Ti]){const P=vuOff(run,false,()=>d);for(const z of[0,sp.L])tLine(P.map(q=>w(q,z)),col||0xe8590c)}
+  for(const q of[vuOff(run,false,()=>o0),vuOff(run,false,()=>Ti)]){tLine([w(q[0],0),w(q[0],sp.L)],col||0xe8590c);const e=q[q.length-1];tLine([w(e,0),w(e,sp.L)],col||0xe8590c)}}}
+function vuHint(s){const h=$('#hint');if(h)h.textContent=s}
+/* ---- công cụ ---- */
+function vuNum(){const s=(TS.vuBuf||'').trim();if(!s)return null;const a=s.split(/[;,*xX]/).map(x=>parseFloat(x.replace(/[^\d.\-]/g,''))).filter(x=>isFinite(x));return a.length?a:null}
+const vuW=()=>walk();
+function vuAxW(i){return[AXV.x,AXV.y,AXV.z][i].clone().transformDirection(walk().m)}
+TOOLS.vanuon={
+ down(e){const vu=TS.vu||(TS.vu={});const W=vuW(),toL=p=>p.clone().applyMatrix4(W.inv);
+  if(VU.mode==='khung'){
+   if(!vu.st){const r=infer(e,{});if(!r)return;vu.st='p2';vu.p1=toL(r.p);vu.nb={x:0,y:1,z:2}[TS.lock]??2;TS.lock=null;return}
+   if(vu.st==='p2'){const q=vuKBase(e);if(!q)return;vu.q=q;if(Math.abs(q.r[0])<1||Math.abs(q.r[1])<1)return;vu.st='h';vu.base=q;return}
+   if(vu.st==='h'){const h=vuKH(e);if(h==null||Math.abs(h)<1)return;vu.hh=h;vu.box=vuKBox();vu.st='edges';vu.sel=new Map();vu.ax=null;return}
+   if(vu.st==='edges'){const E=vu.hov;if(!E)return;if(vu.ax!==E.a){vu.ax=E.a;vu.sel=new Map()}if(vu.sel.has(E.k))vu.sel.delete(E.k);else vu.sel.set(E.k,+VU.R||0);this.hover(e);return}}
+  if(VU.mode==='net'){if(!vu.ch){const ed=vuEdgeAt(e);if(!ed)return;vu.ch=vuChain(ed);return}vuNetGo();return}
+  if(VU.mode==='khoi'){const s=scr(e);setRay(s);const fh=faceHit();if(!fh)return;const S=vuSolid(fh);if(!S)return toast('Chỉ chọn được khối lăng trụ (nhóm hoặc khối rời), không chọn tấm ván');
+   if(!vu.S||vu.S.key!==S.key){const P=vuProfile(S);if(!P)return toast('Khối này không phải lăng trụ đùn thẳng (cần 2 mặt đáy song song)');vu.S=S;vu.P=P;this.hover(e);return}
+   const sg=vu.P.segs.find(x=>x.fks.includes(fh.fid));if(sg){sg.skin=!sg.skin;this.hover(e)}}},
+ up(){},dbl(){if(VU.mode==='khung'&&TS.vu&&TS.vu.st==='edges'&&TS.vu.sel.size)vuKhungGo();else if(VU.mode==='khoi')vuKhoiGo()},
+ hover(e){TS.vuE=e;const vu=TS.vu||{};clearTemp();const W=vuW(),toW=p=>p.clone().applyMatrix4(W.m),buf=TS.vuBuf?'⌨ '+TS.vuBuf+' ↵ · ':'';
+  if(VU.mode==='khung'){
+   if(!vu.st){const r=infer(e,{});vuHint('Theo khung: bấm ĐIỂM 1 của khung · mũi tên ← → ↑ = khoá mặt vẽ đứng/ngang');if(r)showInf(e,r,'Điểm 1 của khung'+(TS.lock?' · mặt vẽ ⟂ '+TS.lock.toUpperCase():''));else hideInf();return}
+   if(vu.st==='p2'){const q=vuKBase(e);if(!q){hideInf();return}vuKDraw(q,0);vuHint('Bấm ĐIỂM 2 (góc đối diện) · gõ rộng,sâu rồi Enter');showInf(e,q.inf,`${buf}${fmt(Math.abs(q.r[0]))} × ${fmt(Math.abs(q.r[1]))} mm`);return}
+   if(vu.st==='h'){const h=vuKH(e);if(h==null){hideInf();return}vu.hh=h;vuKDraw(vu.base,h);vuHint('Kéo lên/xuống lấy CHIỀU CAO khung · gõ số rồi Enter');showInf(e,null,`${buf}Cao ${fmt(Math.abs(h))} mm`);return}
+   if(vu.st==='edges'){const B=vu.box,E=vuBoxEdges(B),s=scr(e);let best=null,bd=14;for(const ed of E){const r=segScr(toW(ed.A),toW(ed.B),s);if(r&&r.d<bd){bd=r.d;best=ed}}vu.hov=best;
+    for(const ed of E){const on=vu.ax===ed.a&&vu.sel.has(ed.k);tLine([toW(ed.A),toW(ed.B)],on?0x1971c2:0x74c0fc,!on)}
+    if(best)tLine([toW(best.A),toW(best.B)],0xe8590c);if(vu.sel.size){const k=vuKhung(B,vu.ax,vu.sel);vuDrawSkin(k.sp,k.m,0xe8590c)}
+    vuHint('Chỉ vào CẠNH cần bo cong · BẤM chọn/bỏ (1 cạnh = chữ L, 2 = chữ U, 4 = ống kín) · gõ số = bán kính · Enter / nhấp đúp = dựng');
+    const Rs=[...vu.sel.values()];showInf(e,null,`${buf}${vu.sel.size} cạnh cong${Rs.length?' · R '+[...new Set(Rs)].join('/'):''}${best?' · '+(vu.ax===best.a&&vu.sel.has(best.k)?'bấm bỏ cạnh':'bấm chọn cạnh'):''}`);return}}
+  if(VU.mode==='net'){
+   if(!vu.ch){const ed=vuEdgeAt(e);if(!ed){vuHint('Theo nét vẽ: rê vào nét vẽ sẵn (đường thẳng/gấp khúc) rồi bấm chọn');hideInf();return}const ch=vuChain(ed);tLine(ch.pts,0xe8590c,false,ch.closed);vuHint('Bấm để chọn chuỗi nét này');showInf(e,null,`${ch.pts.length-(ch.closed?0:1)} đoạn${ch.closed?' · khép kín':''}`);return}
+   const sd=vuNetSide(e);if(!sd){hideInf();return}vu.side=sd;const k=vuNetSpec(vu.ch,sd.right,sd.inside);if(!k){vuHint('Nét vẽ không nằm trên 1 mặt phẳng');return}vuDrawSkin(k.sp,k.m,0xe8590c);
+   vuHint('Rê chuột sang phía cần đổ dày rồi BẤM · gõ số = bán kính bo góc gãy · Esc chọn nét khác');showInf(e,null,`${buf}Bo góc R ${fmt(+VU.R||0)} · cao ${fmt(+VU.H)} mm`);return}
+  if(VU.mode==='khoi'){const s=scr(e);setRay(s);const fh=faceHit();
+   if(vu.S){const P=vu.P,M4=P.m.clone().premultiply(W.m),w=(q,z)=>V(q[0],q[1],z).applyMatrix4(M4);const hs=fh&&vuSolid(fh),hk=hs&&hs.key===vu.S.key?P.segs.find(x=>x.fks.includes(fh.fid)):null;
+    for(const sg of P.segs){const pts=vuSamp(sg).map(q=>q.p),col=sg===hk?0xe8590c:sg.skin?0x1971c2:0xadb5bd;for(const z of[0,P.L])tLine(pts.map(q=>w(q,z)),col,!sg.skin&&sg!==hk);tLine([w(sg.a,0),w(sg.a,P.L)],col,!sg.skin)}
+    vuHint('Bấm mặt để bật/tắt (xanh = thành ván uốn cong, phần còn lại thành xương) · gõ số = bán kính bo · Enter = dựng · Esc = chọn khối khác');
+    showInf(e,null,`${buf}${P.segs.filter(x=>x.skin).length}/${P.segs.length} mặt uốn${hk?' · bấm để '+(hk.skin?'bỏ':'chọn'):''}`);return}
+   const S=fh&&vuSolid(fh);vuHint('Theo khối: bấm chọn khối 3D (khối đùn có góc bo / nhóm) cần làm ván uốn');if(!S){hideInf();return}showInf(e,null,'Bấm chọn khối này');return}}};
+function vuKBase(e){const vu=TS.vu,W=vuW(),nb=vu.nb,p1w=vu.p1.clone().applyMatrix4(W.m),nw=vuAxW(nb);const r=infer(e,{plane:{p:p1w,n:nw}});if(!r)return null;
+ const pw=r.p.clone().addScaledVector(nw,-r.p.clone().sub(p1w).dot(nw));const q=pw.applyMatrix4(W.inv),[u,v]=[0,1,2].filter(x=>x!==nb);let r2=[q.getComponent(u)-vu.p1.getComponent(u),q.getComponent(v)-vu.p1.getComponent(v)];
+ const nb2=vuNum();if(nb2&&nb2.length>=2)r2=[Math.sign(r2[0]||1)*Math.abs(nb2[0]),Math.sign(r2[1]||1)*Math.abs(nb2[1])];return{r:r2,u,v,inf:r}}
+function vuKH(e){const vu=TS.vu,W=vuW(),nw=vuAxW(vu.nb),q=vu.base,c=vu.p1.clone();c.setComponent(q.u,c.getComponent(q.u)+q.r[0]);c.setComponent(q.v,c.getComponent(q.v)+q.r[1]);const cw=c.applyMatrix4(W.m);
+ const r=linePt(cw,nw,scr(e));let h=r?r.p.clone().sub(cw).dot(nw):null;const nb2=vuNum();if(nb2&&nb2.length===1)h=Math.sign(h||1)*Math.abs(nb2[0]);return h}
+function vuKBox(){const vu=TS.vu,q=vu.base,a=vu.p1.toArray(),b=a.slice();b[q.u]+=q.r[0];b[q.v]+=q.r[1];b[vu.nb]+=vu.hh;return{mn:a.map((x,i)=>Math.min(x,b[i])),mx:a.map((x,i)=>Math.max(x,b[i]))}}
+function vuKDraw(q,h){const vu=TS.vu,W=vuW(),a=vu.p1.toArray(),c=[[0,0],[q.r[0],0],[q.r[0],q.r[1]],[0,q.r[1]]].map(d=>{const p=a.slice();p[q.u]+=d[0];p[q.v]+=d[1];return p});
+ const w=(p,dh)=>{const x=p.slice();x[vu.nb]+=dh;return V(...x).applyMatrix4(W.m)};tLine(c.map(p=>w(p,0)),0x1971c2,false,true);if(h){tLine(c.map(p=>w(p,h)),0x1971c2,false,true);for(const p of c)tLine([w(p,0),w(p,h)],0x1971c2)}}
+function vuKhungGo(){const vu=TS.vu;if(!vu||!vu.sel||!vu.sel.size)return toast('Chọn ít nhất 1 cạnh cần bo cong');const k=vuKhung(vu.box,vu.ax,vu.sel);vuCommit(k.sp,k.m)}
+function vuEdgeAt(e){const s=scr(e);setRay(s);let best=null,bd=12;for(const ed of cache.e){if(ed.soft)continue;const r=segScr(ed.a,ed.b,s);if(r&&r.d<bd){bd=r.d;best=ed}}return best}
+function vuNetSide(e){const vu=TS.vu,k=vuNetSpec(vu.ch,false,false);if(!k)return null;const W=vuW(),Ow=k.O.clone().applyMatrix4(W.m),nw=k.en.clone().transformDirection(W.m);setRay(scr(e));const out=V(0,0,0);
+ if(!rc.ray.intersectPlane(new T.Plane().setFromNormalAndCoplanarPoint(nw,Ow),out))return null;const d=out.applyMatrix4(W.inv).sub(k.O),q=[d.dot(k.eu),d.dot(k.ev)],Q=k.Q;
+ if(vu.ch.closed)return{inside:vuIn(q,Q),right:false};let bi=0,bd=1e18;for(let i=0;i<Q.length-1;i++){const a=Q[i],b=Q[i+1],ab=vuD(a,b),L2=ab[0]*ab[0]+ab[1]*ab[1];let t=L2?((q[0]-a[0])*ab[0]+(q[1]-a[1])*ab[1])/L2:0;t=Math.max(0,Math.min(1,t));const dd=Math.hypot(q[0]-a[0]-ab[0]*t,q[1]-a[1]-ab[1]*t);if(dd<bd){bd=dd;bi=i}}
+ const a=Q[bi],b=Q[bi+1];return{right:(b[0]-a[0])*(q[1]-a[1])-(b[1]-a[1])*(q[0]-a[0])<0,inside:false}}
+function vuNetGo(){const vu=TS.vu;if(!vu||!vu.ch||!vu.side)return;const k=vuNetSpec(vu.ch,vu.side.right,vu.side.inside);if(!k)return toast('Nét vẽ không nằm trên 1 mặt phẳng');vuCommit(k.sp,k.m)}
+function vuKhoiGo(){const vu=TS.vu;if(!vu||!vu.P)return;const P=vu.P;if(!P.segs.some(s=>s.skin))return toast('Bấm chọn ít nhất 1 mặt thành ván uốn (màu xanh)');
+ const segs=P.segs.map(s=>({a:s.a,b:s.b,h:s.h,skin:s.skin})),n=segs.length,rc=segs.map((s,i)=>{const p=segs[(i-1+n)%n];return p.skin&&s.skin&&!p.h&&!s.h?(+VU.R||0):0});
+ vuCommit({segs,closed:true,rc,L:P.L,fill:true,kind:'khoi'},P.m,vu.S.ins)}
+document.addEventListener('keydown',e=>{if(tool!=='vanuon'||e.ctrlKey||e.metaKey||e.altKey)return;const tg=e.target;if(tg&&tg.matches&&tg.matches('input,textarea,select'))return;const k=e.key,b=TS.vuBuf||'';let h=false;const vu=TS.vu||{};
+ if(k==='Tab'){const ms=['khung','net','khoi'];VU.mode=ms[(ms.indexOf(VU.mode)+1)%3];vuSave();TS.vu=null;TS.vuBuf='';clearTemp();vuUI();h=true}
+ else if(/^[0-9.,;*]$/.test(k)||(k==='-'&&!b)){TS.vuBuf=b+k;h=true}
+ else if(k==='Backspace'&&b){TS.vuBuf=b.slice(0,-1);h=true}
+ else if(k==='Enter'){h=true;const nv=vuNum();TS.vuBuf='';
+  if(nv){if(VU.mode==='khung'&&vu.st==='p2'&&nv.length>=2&&TS.vuE){const q=vuKBase(TS.vuE);if(q){q.r=[Math.sign(q.r[0]||1)*Math.abs(nv[0]),Math.sign(q.r[1]||1)*Math.abs(nv[1])];vu.base=q;vu.st='h'}}
+   else if(VU.mode==='khung'&&vu.st==='h'){vu.hh=Math.sign(vu.hh||1)*Math.abs(nv[0]);vu.box=vuKBox();vu.st='edges';vu.sel=new Map();vu.ax=null}
+   else if(VU.mode==='khung'&&vu.st==='edges'){const R=Math.abs(nv[0]);if(vu.hov&&(vu.ax===vu.hov.a||vu.ax==null)){if(vu.ax==null)vu.ax=vu.hov.a;vu.sel.set(vu.hov.k,R)}else for(const kk of vu.sel.keys())vu.sel.set(kk,R);VU.R=R;vuSave();vuUI()}
+   else{VU.R=Math.abs(nv[0]);vuSave();vuUI()}}
+  else if(VU.mode==='khung'&&vu.st==='edges')vuKhungGo();else if(VU.mode==='net'&&vu.ch)vuNetGo();else if(VU.mode==='khoi')vuKhoiGo()}
+ else if(k==='Escape'){if(b)TS.vuBuf='';else if(VU.mode==='khoi'&&vu.S){vu.S=null;vu.P=null}else if(VU.mode==='net'&&vu.ch){vu.ch=null}else if(VU.mode==='khung'&&vu.st==='edges'){vu.st='h'}else{TS.vu=null;clearTemp()}h=true}
+ if(!h)return;e.preventDefault();e.stopPropagation();if(TS.vuE&&tool==='vanuon')TOOLS.vanuon.hover(TS.vuE)},true);
+HINT.vanuon='Ván uốn cong: chọn chế độ Theo khung / Theo nét vẽ / Theo khối (Tab) · thông số ở bảng bên trái';
+/* ---- bảng thông số ---- */
+const VUF=[['Ván uốn',[['R','Bán kính uốn cong','n'],['t','Độ dày ván','n'],['H','Chiều cao (theo nét vẽ)','n',()=>VU.mode==='net'],['pos','Vị trí tấm',[['trong','Trong khung'],['ngoai','Ngoài khung']]],
+  ['two','Tạo ván uốn cong 2 mặt','b'],['tIn','Độ dày mặt trong','n',s=>s.two],['gap','Độ hở giữa 2 tấm','n',s=>s.two]]],
+ ['Gia công',[['met','Kiểu gia công',[['xe','Xẻ rãnh (Kerfing)'],['bao','Bào nền (Pocketing)'],['uon','Ván uốn sẵn']]],['skin','Chừa da (mm)','n',s=>s.met!=='uon'],['kw','Rộng rãnh / dao','n',s=>s.met==='xe'],
+  ['ks','Bước rãnh (0 = tự tính)','n',s=>s.met==='xe'],['ext','Mở rộng vùng bào','n',s=>s.met==='bao']]],
+ ['Tấm bịt',[['cap','Tạo tấm bịt',[['none','Không'],['both','Bịt 2 đầu'],['start','Bịt đầu'],['end','Bịt cuối']]],['capPos','Vị trí tấm bịt',[['trong','Trong khung'],['ngoai','Trùm ngoài']],s=>s.cap!=='none']]],
+ ['Xương dưỡng',[['rib','Tạo xương','b'],['ribGap','Khoảng cách xương','n',s=>s.rib],['ribT','Độ dày xương (0 = Auto)','n',s=>s.rib],['ribW','Bề rộng khung xương (0 = đặc)','n',s=>s.rib],['ribD','Độ sâu xương (nét hở)','n',s=>s.rib&&VU.mode==='net']]]];
+function vuUI(){let P=$('#vuPanel'),Mb=$('#vuModes');const on=tool==='vanuon';if(!on){if(P)P.remove();if(Mb)Mb.remove();return}const host=$('#view');
+ if(!P){P=document.createElement('div');P.id='vuPanel';P.className='vup';host.appendChild(P)}if(!Mb){Mb=document.createElement('div');Mb.id='vuModes';Mb.className='vum';host.appendChild(Mb)}
+ const pr=Object.keys(VUP);
+ Mb.innerHTML=`<span class="seg">${[['khung','Theo khung'],['net','Theo nét vẽ'],['khoi','Theo khối']].map(([k,n])=>`<button class="btn ${VU.mode===k?'on':''}" data-vum="${k}">${n}</button>`).join('')}</span>`+
+  `<button class="btn" id="vuApply" title="Chọn cụm ván uốn cong đã dựng rồi bấm để dựng lại theo thông số hiện tại">Gán thông số vào ván uốn cong</button>`+
+  `<select id="vuPre" aria-label="Kiểu cài đặt đã lưu"><option value="">Kiểu đã lưu…</option>${pr.map(n=>`<option>${esc(n)}</option>`).join('')}</select><button class="btn" id="vuSaveP">Lưu kiểu cài đặt</button>`;
+ let h=`<div class="vuh"><b>Ván uốn cong</b><button class="btn" id="vuFold" aria-label="Thu gọn bảng">${VU.fold?'▸':'▾'}</button></div>`;
+ if(!VU.fold)for(const [sec,rows] of VUF){h+=`<h4>${sec}</h4>`;for(const [k,lb,ty,show] of rows){if(show&&!show(VU))continue;
+  if(ty==='n')h+=`<label class="r"><span>${lb}</span><input type="number" step="any" data-vuk="${k}" value="${VU[k]}"></label>`;
+  else if(ty==='b')h+=`<label class="r"><span>${lb}</span><input type="checkbox" data-vuk="${k}" ${VU[k]?'checked':''}></label>`;
+  else h+=`<label class="r"><span>${lb}</span><select data-vuk="${k}">${ty.map(([v,t])=>`<option value="${v}" ${VU[k]===v?'selected':''}>${t}</option>`).join('')}</select></label>`}}
+ P.innerHTML=h;
+ P.querySelectorAll('[data-vuk]').forEach(el=>el.onchange=()=>{const k=el.dataset.vuk;VU[k]=el.type==='checkbox'?el.checked:el.type==='number'?(+el.value||0):el.value;vuSave();vuUI();if(TS.vuE)TOOLS.vanuon.hover(TS.vuE)});
+ $('#vuFold').onclick=()=>{VU.fold=!VU.fold;vuSave();vuUI()};
+ Mb.querySelectorAll('[data-vum]').forEach(b=>b.onclick=()=>{VU.mode=b.dataset.vum;vuSave();TS.vu=null;TS.vuBuf='';clearTemp();hideInf();vuUI()});
+ $('#vuApply').onclick=vuApply;
+ $('#vuPre').onchange=e=>{const v=VUP[e.target.value];if(v){Object.assign(VU,v);vuSave();vuUI();toast('Đã nạp kiểu '+e.target.value)}};
+ $('#vuSaveP').onclick=async()=>{const v=await UIAPI.inputbox(['Tên kiểu cài đặt'],['Kiểu '+(pr.length+1)],'Lưu kiểu cài đặt');if(!v||!String(v[0]).trim())return;VUP[String(v[0]).trim()]=vuSet();try{localStorage.setItem('mmn.vup',JSON.stringify(VUP))}catch(er){}vuUI();toast('Đã lưu kiểu cài đặt')};
+ for(const el of[P,Mb])for(const ev of['pointerdown','wheel','dblclick'])el.addEventListener(ev,x=>x.stopPropagation())}
+const _setToolVU=setTool;setTool=function(t){_setToolVU(t);try{vuUI()}catch(e){console.error(e)}};
+/* sửa: chọn cụm ván uốn → mở công cụ với thông số của cụm */
+function vuEditSel(){const W=walk(),ins=W.g.i.find(i=>sel.i.has(i.id)&&M.defs[i.def]&&M.defs[i.def].vu);if(!ins)return false;const d=M.defs[ins.def];Object.assign(VU,d.vu.st);vuSave();setTool('vanuon');toast('Đổi thông số ở bảng bên trái rồi bấm "Gán thông số vào ván uốn cong"');return true}
 
 function miniOpts(){const sel2=(id,cur,opts)=>`<select id="${id}">${opts.map(([v,t])=>`<option value="${v}" ${String(cur)===String(v)?'selected':''}>${t}</option>`).join('')}</select>`;let h='';
  if(['qpanel','vancong'].includes(tool))h+=`<label>Dày <input id="o2T" type="number" value="${MT.t}"></label>`;if(tool==='vancong')h+=`<span class="vcseg"><button class="btn ${VC.mode==='line'?'pri':''}" data-vcm="line" title="Đoạn thẳng (Tab)">╱ Thẳng</button><button class="btn ${VC.mode==='arc'?'pri':''}" data-vcm="arc" title="Đoạn cung (Tab)">◠ Cung</button></span><label>Cao <input id="o2H" type="number" value="${MT2.ch}"></label><label>Dày <input id="o2VT" type="number" value="${MT.t}"></label><label>Phía dày ${sel2('o2VS',VC.side,[['trai','Trái đường'],['giua','Giữa'],['phai','Phải đường']])}</label><label>Bo góc R <input id="o2VR" type="number" value="${VC.R}" style="width:52px"></label><label>Uốn ${sel2('o2VM',VC.met,[['xe','Xẻ rãnh (CNC)'],['uon','Ván uốn sẵn']])}</label>${VC.met==='xe'?`<label>Chừa da <input id="o2VK" type="number" step="0.5" value="${VC.skin}" style="width:46px"></label><label>Rãnh <input id="o2VW" type="number" step="0.5" value="${VC.kw}" style="width:46px"></label>`:''}`;
@@ -4962,10 +5186,10 @@ function routeFiles(fs){const L=[...fs];const pl=L.filter(f=>/\.(js|rb|rbz)$/i.t
 addEventListener('dragover',e=>{e.preventDefault()});addEventListener('drop',e=>{e.preventDefault();if(e.dataTransfer&&e.dataTransfer.files.length)routeFiles(e.dataTransfer.files)});
 document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&(e.key==='PageDown'||e.key==='PageUp')){e.preventDefault();switchDoc((DI+(e.key==='PageDown'?1:DOCS.length-1))%DOCS.length)}if(e.altKey&&/^[1-9]$/.test(e.key)){e.preventDefault();switchDoc(+e.key-1)}});
 addEventListener('beforeunload',()=>{stash();saveLocal()});
-window.MMN={roundCorners,corners2,ebInfo,ebArcFill,openEBS,ebTypes:()=>ebTypes(),temHTML,runLK,lkStats,get LKL(){return LKL},LKG,hingeRun,LKS,moiRay,moiRayDel,openLKS,openCNC,openSim,TSg:()=>TS,vcCreate,vcMeta,vcEdit,VC,temPDF,temCanvas,openRename,RNV,rnApply,rnQuote,openTemDes,temHTML,lapRapHTML,QRM,C128,TEMS:()=>TEMS,skpImport,skpOpen,daeTree,skpPanel,openLedSet,LEDLIB:()=>LEDLIB,led2Plan,openTuLib,tuCreate,tuFit,tuDims,tuPlaceMy,tuSaveSel,MYL:()=>MYL,tuRegen,tuPlan,KC,simParse,SIM,nestSmart,dogGeom,cncTools,LS,ledSimToggle,exportCNC,get world(){return world},hingeDel,hingePlan,ebPanel,openNest,runNest,gcSheet,prodParts,get NEST(){return NEST},nestDXF,zipStore,temHTML,CNC,BLO,ebTotals,applyHole,PN,MT2,MGROUPS,gopTam,catTheo,mongCai,ngamAmDuong,khuDao,boTatCa,nepOffset,taoMat,fixTam,lamMem,loBan,duoiTam,khoaTruc,stretchDo,makeCompUI,MT,gapAt,panelsIn,collectParts,faceToPanel,checkOverlap,PLUG,addPluginCode,SAMPLES,newDoc,switchDoc,closeDoc,get DOCS(){return DOCS},get DI(){return DI},openMenu,menuFor,pasteClip,copySel,flipSel,get M(){return M},get sel(){return sel},get TS(){return TS},get ctx(){return ctx},get cache(){return cache},runLienKet,runDanNep,ganTemUI,findJoints,lkScope,trimKnife,dimTongThe,magicDim,noiNetHo,timCanhHo,khauMenu,toggleSmart,spStart,hitLeaf,cutLeafLine,holeLeaf,rotAx,alignSel,mirCopy,smartThick:()=>smartThick(),cutLeaf,isoToggle,openRAI,raiPrompt,raiCapture,raiMats,mlPlan,LIBM,libDef,lopt,toggleMLib,serSel,placeMine,polysOfData,hwPlan,exportCNC,drillCsv,cutList,leavesOf,deepHit,setTool,rebuild,proj,walk,setView,fit,undo,intersectSel,openImport,makeGroup,C,placeCam};
+window.MMN={roundCorners,corners2,ebInfo,ebArcFill,openEBS,ebTypes:()=>ebTypes(),temHTML,runLK,lkStats,get LKL(){return LKL},LKG,hingeRun,LKS,moiRay,moiRayDel,openLKS,openCNC,openSim,VU,vuMake,vuFillet,vuOff,vuKhung,vuProfile,vuSolid,vuCommit,vuApply,vuNetSpec,vuChain,TSg:()=>TS,vcCreate,vcMeta,vcEdit,VC,temPDF,temCanvas,openRename,RNV,rnApply,rnQuote,openTemDes,temHTML,lapRapHTML,QRM,C128,TEMS:()=>TEMS,skpImport,skpOpen,daeTree,skpPanel,openLedSet,LEDLIB:()=>LEDLIB,led2Plan,openTuLib,tuCreate,tuFit,tuDims,tuPlaceMy,tuSaveSel,MYL:()=>MYL,tuRegen,tuPlan,KC,simParse,SIM,nestSmart,dogGeom,cncTools,LS,ledSimToggle,exportCNC,get world(){return world},hingeDel,hingePlan,ebPanel,openNest,runNest,gcSheet,prodParts,get NEST(){return NEST},nestDXF,zipStore,temHTML,CNC,BLO,ebTotals,applyHole,PN,MT2,MGROUPS,gopTam,catTheo,mongCai,ngamAmDuong,khuDao,boTatCa,nepOffset,taoMat,fixTam,lamMem,loBan,duoiTam,khoaTruc,stretchDo,makeCompUI,MT,gapAt,panelsIn,collectParts,faceToPanel,checkOverlap,PLUG,addPluginCode,SAMPLES,newDoc,switchDoc,closeDoc,get DOCS(){return DOCS},get DI(){return DI},openMenu,menuFor,pasteClip,copySel,flipSel,get M(){return M},get sel(){return sel},get TS(){return TS},get ctx(){return ctx},get cache(){return cache},runLienKet,runDanNep,ganTemUI,findJoints,lkScope,trimKnife,dimTongThe,magicDim,noiNetHo,timCanhHo,khauMenu,toggleSmart,spStart,hitLeaf,cutLeafLine,holeLeaf,rotAx,alignSel,mirCopy,smartThick:()=>smartThick(),cutLeaf,isoToggle,openRAI,raiPrompt,raiCapture,raiMats,mlPlan,LIBM,libDef,lopt,toggleMLib,serSel,placeMine,polysOfData,hwPlan,exportCNC,drillCsv,cutList,leavesOf,deepHit,setTool,rebuild,proj,walk,setView,fit,undo,intersectSel,openImport,makeGroup,C,placeCam};
 }
 
-setTimeout(()=>{try{const t=document.querySelector("#toast");t.textContent="MMN Vẽ 3D – bản 4.49";t.classList.add("show");setTimeout(()=>t.classList.remove("show"),3000)}catch(e){}},600);
+setTimeout(()=>{try{const t=document.querySelector("#toast");t.textContent="MMN Vẽ 3D – bản 4.50";t.classList.add("show");setTimeout(()=>t.classList.remove("show"),3000)}catch(e){}},600);
 </script>
 </body>
 </html>

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="google" content="notranslate">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>MMN Vẽ 3D – bản 4.66</title>
+<title>MMN Vẽ 3D – bản 4.67</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -487,7 +487,7 @@ body.rbon #updBtn .lb{display:none}body.rbon #updBtn{width:34px;justify-content:
 <body>
 <div class="app">
  <div class="top">
-  <div class="logo"><b>MMN</b><span>Vẽ 3D</span><small>Bản 4.66</small></div>
+  <div class="logo"><b>MMN</b><span>Vẽ 3D</span><small>Bản 4.67</small></div>
   <input id="fname" aria-label="Tên bản vẽ">
   <button class="tb" data-a="new" title="Bản vẽ mới trong tab mới">＋<span class="lb">Mới</span></button>
   <button class="tb" data-a="open" title="Mở bản vẽ .json, hoặc nhập .dae/.obj xuất từ SketchUp">📂<span class="lb">Mở / Nhập</span></button>
@@ -835,7 +835,7 @@ root.MMNGeo={offsetPts,bool2d,polyArea,circle2,rect2,panelGeo,boxToPanel,regionT
 
 </script>
 <script>
-window.MMN_VER="4.66";
+window.MMN_VER="4.67";
 /* MMN Vẽ 3D – giao diện & bộ công cụ kiểu SketchUp */
 {
 'use strict';
@@ -6051,6 +6051,21 @@ function laserSheet(S){const dp=Math.max(0,Math.min(3,+CNC.dec||2)),F=x=>(+x).to
  p.querySelectorAll('[data-lz]').forEach(i=>i.onchange=()=>{const k=i.dataset.lz;CNC[k]=i.type==='number'?+i.value:i.value;cncSave()});p.querySelector('[data-saw]').onclick=()=>openSaw()}}
 {const rs10=rbSpecial;rbSpecial=function(){return rs10().concat([{id:'r:saw',n:'Sơ đồ cắt máy cưa panel / bàn trượt – cắt suốt, thứ tự nhát cưa, danh sách cắt CSV',g:'Gia công',k:'',fn:()=>openSaw(),tip:'Cho xưởng cắt bằng máy cưa (không CNC)'}])};Object.assign(RBSL,{'r:saw':'Máy cưa'});Object.assign(RBIC,{'r:saw':'🪚'});
  const tc=RBTABS.find(x=>x[0]==='cnc');if(tc&&!Array.isArray(tc[2])){const g=(tc[2].pre||[]).find(g=>g[0]==='Layer & DXF');if(g)g[1].push('!r:saw')}try{rbRender()}catch(e){}}
+/* ===== Hoàn thiện mẫu máy + chế độ Đơn giản / Nâng cao ===== */
+Object.assign(DIAL,{
+ syntec1:['Syntec – 1 đầu, đổi dao tay (dừng M0)',{ext:'nc',cmt:'(',tcf:'T{n} M6',mtc:'M5|M0',pct:true,atc:false,split:false,g43:false,head:'G90 G17 G21 G40 G49 G80',foot:'M5|G91 G28 Z0|G90|M30'}],
+ ncatc:['NcStudio / Weihong – thay dao tự động (ATC)',{ext:'nc',cmt:'(',tcf:'T{n} M6',pct:false,atc:true,split:false,g43:false,head:'G21 G90 G17 G40 G49 G80',foot:'M5|G0 X0 Y0|M30'}],
+ mach3tay:['Mach3 / Mach4 – đổi dao tay, mỗi dao 1 file',{ext:'tap',cmt:'(',tcf:'T{n} M6',pct:false,atc:false,split:true,g43:false,head:'G21 G90 G40 G49 G80',foot:'M5|G0 X0 Y0|M30'}]});
+{const DEF={ext:'nc',cmt:'(',tcf:'T{n} M6',mtc:'M0',pct:false,atc:true,split:false,g43:false,ln:false,head:'G21 G90 G17 G40 G49 G80',foot:'M5|G0 X0 Y0|M30',mt:'router',dec:3};
+ for(const k in DIAL){const o=DIAL[k][1];for(const kk in DEF)if(o[kk]==null)o[kk]=DEF[kk];o.pt={...PT0,...(o.pt||{})}}
+ Object.assign(DIAL.dsp[1],{dec:3});Object.assign(DIAL.grbl[1],{dec:3});Object.assign(DIAL.laser[1],{dec:2})}
+/* chọn mẫu máy → nạp đủ mọi thông số của mẫu (kể cả lệnh G-code tuỳ chỉnh) */
+{const oc4=openCNC;openCNC=function(){oc4.apply(this,arguments);const p=document.querySelector('#cncp');if(!p)return;
+ const sel=p.querySelector('select[data-c="dial"]');if(sel){sel.onchange=()=>{const d=DIAL[sel.value];if(!d)return;CNC.dial=sel.value;Object.assign(CNC,JSON.parse(JSON.stringify(d[1])));cncTools().forEach(T=>T.tc='');CNC.tcmap='';cncSave();openCNC();toast('Đã nạp mẫu máy: '+d[0])}}
+ const adv=!!CNC.adv,isAdv=c=>/Hậu xử lý|Lệnh G-code|Khoét lẹm|laser/i.test(c.querySelector('h4')?.textContent||'');
+ p.querySelectorAll('.lkc').forEach(c=>{if(isAdv(c))c.style.display=adv?'':'none'});
+ const av=[...p.querySelectorAll('.lkc')].find(c=>/Chống văng/.test(c.querySelector('h4')?.textContent||''));if(av){let hide=false;[...av.children].forEach(ch=>{if(/Thứ tự & đường dao/.test(ch.textContent)&&ch.tagName==='DIV')hide=true;if(hide&&ch.tagName!=='P')ch.style.display=adv?'':'none'})}
+ const nh=p.querySelector('.nh');if(nh&&!nh.querySelector('[data-advt]')){const b=document.createElement('button');b.className='btn';b.dataset.advt=1;b.textContent=adv?'◧ Đơn giản':'◨ Nâng cao';b.title=adv?'Ẩn bớt cài đặt ít dùng':'Hiện thêm: thứ tự & hướng cắt, lệnh G-code, dây chuyền, khoan 6 mặt, laser, máy cưa';b.onclick=()=>{CNC.adv=!adv;cncSave();openCNC()};nh.insertBefore(b,nh.querySelector('[data-exp]'))}}}
 
 /* ===== Ván uốn cong v3 – vẽ theo khung / theo nét vẽ / theo khối, kèm xương dưỡng & tấm bịt ===== */
 const VU0={mode:'khung',R:150,t:17,H:720,two:false,tIn:6,gap:0,off:0,nE:1,pos:'trong',met:'xe',skinAuto:true,skin:2.5,kwNest:false,kw:3,ks:0,ext:0.3,cap:'none',capPos:'trong',rib:true,ribGap:400,ribTAuto:true,ribT:17,ribW:80,ribD:100,slot:true,slotX:0.2,ribMat:'go',ribAl:5,ribR:10,fold:false,dark:false};
@@ -6338,7 +6353,7 @@ addEventListener('beforeunload',()=>{stash();saveLocal()});
 window.MMN={roundCorners,corners2,ebInfo,ebArcFill,openEBS,ebTypes:()=>ebTypes(),temHTML,runLK,lkStats,get LKL(){return LKL},LKG,hingeRun,LKS,moiRay,moiRayDel,openLKS,openCNC,openSim,xdAuto,xdLatMake,xdMaiMake,lyName,lyParse,lyEdit,sixMPR,sixCIX,ptG,ptPreview,ppOrder,tpDXF,sawPlan,sawHTML,sawCSV,openSaw,laserSheet,sixFiles,sixExport,ppSheetFiles,ppName,gcSheet:S=>gcSheet(S),prodParts2:()=>prodParts(),nestDXF:()=>nestDXF(),skpImport:(a,b)=>skpImport(a,b),ttLayout,ttCount,ttReport,TTK,UIAPI,TOOLS,tagsOf,XDH,xdG,xdDoorsInRoom,snap:()=>snap(),endOp:m=>endOp(m),xdChainRebuild,xdLvCopy,xdLvShow,xdSweep,PHAO,OPK,xdSlabRegen,xdTreeGeo,xdRailMake,xdGateGeo,xdStairMake,TREES,xdRect,xdRects,xdTube,PIPES,xdHouseAt,xdRoomAny,xdColGeo,xdDevGeo,DV,NGOI,impDXF,impPDF,impVote,impNum,XD,xdWallMake,xdRooms,xdSlabCreate,xdQty,xdWallGeo,xdOpModel,xdRegen,VU,vuMake,vuFillet,vuOff,vuKhung,vuProfile,vuSolid,vuCommit,vuApply,vuNetSpec,vuChain,TSg:()=>TS,vcCreate,vcMeta,vcEdit,VC,temPDF,temCanvas,openRename,RNV,rnApply,rnQuote,openTemDes,temHTML,lapRapHTML,QRM,C128,TEMS:()=>TEMS,skpImport,skpOpen,daeTree,skpPanel,openLedSet,LEDLIB:()=>LEDLIB,led2Plan,openTuLib,tuCreate,tuFit,tuDims,tuPlaceMy,tuSaveSel,MYL:()=>MYL,tuRegen,tuPlan,KC,simParse,SIM,nestSmart,dogGeom,cncTools,LS,ledSimToggle,exportCNC,get world(){return world},hingeDel,hingePlan,ebPanel,openNest,runNest,gcSheet,prodParts,get NEST(){return NEST},nestDXF,zipStore,temHTML,CNC,BLO,ebTotals,applyHole,PN,MT2,MGROUPS,gopTam,catTheo,mongCai,ngamAmDuong,khuDao,boTatCa,nepOffset,taoMat,fixTam,lamMem,loBan,duoiTam,khoaTruc,stretchDo,makeCompUI,MT,gapAt,panelsIn,collectParts,faceToPanel,checkOverlap,PLUG,addPluginCode,SAMPLES,newDoc,switchDoc,closeDoc,get DOCS(){return DOCS},get DI(){return DI},openMenu,menuFor,pasteClip,copySel,flipSel,get M(){return M},get sel(){return sel},get TS(){return TS},get ctx(){return ctx},get cache(){return cache},runLienKet,runDanNep,ganTemUI,findJoints,lkScope,trimKnife,dimTongThe,magicDim,noiNetHo,timCanhHo,khauMenu,toggleSmart,spStart,hitLeaf,cutLeafLine,holeLeaf,rotAx,alignSel,mirCopy,smartThick:()=>smartThick(),cutLeaf,isoToggle,openRAI,raiPrompt,raiCapture,raiMats,mlPlan,LIBM,libDef,lopt,toggleMLib,serSel,placeMine,polysOfData,hwPlan,exportCNC,drillCsv,cutList,leavesOf,deepHit,setTool,rebuild,proj,walk,setView,fit,undo,intersectSel,openImport,makeGroup,C,placeCam};
 }
 
-setTimeout(()=>{try{const t=document.querySelector("#toast");t.textContent="MMN Vẽ 3D – bản 4.66";t.classList.add("show");setTimeout(()=>t.classList.remove("show"),3000)}catch(e){}},600);
+setTimeout(()=>{try{const t=document.querySelector("#toast");t.textContent="MMN Vẽ 3D – bản 4.67";t.classList.add("show");setTimeout(()=>t.classList.remove("show"),3000)}catch(e){}},600);
 </script>
 </body>
 </html>

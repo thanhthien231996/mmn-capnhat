@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="google" content="notranslate">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>MMN Vẽ 3D – bản 4.54</title>
+<title>MMN Vẽ 3D – bản 4.55</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -487,7 +487,7 @@ body.rbon #updBtn .lb{display:none}body.rbon #updBtn{width:34px;justify-content:
 <body>
 <div class="app">
  <div class="top">
-  <div class="logo"><b>MMN</b><span>Vẽ 3D</span><small>Bản 4.54</small></div>
+  <div class="logo"><b>MMN</b><span>Vẽ 3D</span><small>Bản 4.55</small></div>
   <input id="fname" aria-label="Tên bản vẽ">
   <button class="tb" data-a="new" title="Bản vẽ mới trong tab mới">＋<span class="lb">Mới</span></button>
   <button class="tb" data-a="open" title="Mở bản vẽ .json, hoặc nhập .dae/.obj xuất từ SketchUp">📂<span class="lb">Mở / Nhập</span></button>
@@ -835,7 +835,7 @@ root.MMNGeo={offsetPts,bool2d,polyArea,circle2,rect2,panelGeo,boxToPanel,regionT
 
 </script>
 <script>
-window.MMN_VER="4.54";
+window.MMN_VER="4.55";
 /* MMN Vẽ 3D – giao diện & bộ công cụ kiểu SketchUp */
 {
 'use strict';
@@ -4983,7 +4983,7 @@ function xdBox(B,O,du,dn,x0,x1,y0,y1,z0,z1){const p=(x,y,z)=>[O[0]+du[0]*x+dn[0]
 function xdOpModel(x,o0){const o={...o0,x1:o0.x0+o0.w},nL=[-x.d[1],x.d[0]],O=[x.A[0],x.A[1]],th=x.oL+x.oR,yl=x.oL,yr=-x.oR,z0=x.z+Math.max(0,o.s),z1=z0+o.h,fr=50;
  const BF=xdG(),BL=xdG();let nm;
  if(o.typ==='di'){xdBox(BF,O,x.d,nL,o.x0,o.x0+fr,yr,yl,z0,z1);xdBox(BF,O,x.d,nL,o.x1-fr,o.x1,yr,yl,z0,z1);xdBox(BF,O,x.d,nL,o.x0+fr,o.x1-fr,yr,yl,z1-fr,z1);
-  const ym=(yl+yr)/2;xdBox(BL,O,x.d,nL,o.x0+fr+2,o.x1-fr-2,ym-20,ym+20,z0+8,z1-fr-2);nm=`Cửa đi ${o.w}×${o.h}`}
+  const ym=(yl+yr)/2;if(o.w>=1100){const xm=(o.x0+o.x1)/2;xdBox(BL,O,x.d,nL,o.x0+fr+2,xm-1,ym-20,ym+20,z0+8,z1-fr-2);xdBox(BL,O,x.d,nL,xm+1,o.x1-fr-2,ym-20,ym+20,z0+8,z1-fr-2)}else xdBox(BL,O,x.d,nL,o.x0+fr+2,o.x1-fr-2,ym-20,ym+20,z0+8,z1-fr-2);nm=`Cửa đi ${o.w}×${o.h}`}
  else if(o.typ==='so'){const ym=(yl+yr)/2,dp=Math.min(80,th);xdBox(BF,O,x.d,nL,o.x0,o.x0+fr,ym-dp/2,ym+dp/2,z0,z1);xdBox(BF,O,x.d,nL,o.x1-fr,o.x1,ym-dp/2,ym+dp/2,z0,z1);
   xdBox(BF,O,x.d,nL,o.x0+fr,o.x1-fr,ym-dp/2,ym+dp/2,z1-fr,z1);xdBox(BF,O,x.d,nL,o.x0+fr,o.x1-fr,ym-dp/2,ym+dp/2,z0,z0+fr);if(o.w>1000)xdBox(BF,O,x.d,nL,(o.x0+o.x1)/2-20,(o.x0+o.x1)/2+20,ym-dp/2,ym+dp/2,z0+fr,z1-fr);
   xdBox(BL,O,x.d,nL,o.x0+fr,o.x1-fr,ym-4,ym+4,z0+fr,z1-fr);nm=`Cửa sổ ${o.w}×${o.h}`}
@@ -5096,10 +5096,10 @@ function impVote(segs,texts,extra){const votes=[...(extra||[])];if(texts.length&
  if(!votes.length)return null;const lg=votes.map(o=>({...o,l:Math.log(o.r)}));let top=null;for(const a of lg){const grp=lg.filter(b=>Math.abs(b.l-a.l)<.006),w=grp.reduce((s,b)=>s+b.w,0);if(!top||w>top.w)top={w,grp}}
  const rs=top.grp.map(b=>b.r).sort((a,b)=>a-b),r=rs[Math.floor(rs.length/2)],vs=top.grp.map(b=>b.v).sort((a,b)=>a-b),vm=vs[Math.floor(vs.length/2)];
  return{r:vm<30?r*1000:r,n:top.grp.length,of:votes.length,ex:vs[vs.length-1],m:vm<30}}
-function impMake(name,segs,scale,src){const W=walk(),g=G.newGeo(),vm=new Map();let mnx=1e18,mny=1e18;for(const s of segs)for(const p of s){mnx=Math.min(mnx,p[0]);mny=Math.min(mny,p[1])}
+function impMake(name,segs,scale,src){const W=walk(),g=G.newGeo(),vm=new Map();let mnx=1e18,mny=1e18;for(const s of segs)for(const p of[s[0],s[1]]){mnx=Math.min(mnx,p[0]);mny=Math.min(mny,p[1])}
  const v=p=>{const x=(p[0]-mnx)*scale,y=(p[1]-mny)*scale,k=Math.round(x*5)+','+Math.round(y*5);let id=vm.get(k);if(id==null){id=g.n++;g.v[id]=[x,y,0];vm.set(k,id)}return id};let ne=0;
- for(const [a,b] of segs){const i=v(a),j=v(b);if(i===j)continue;const k=G.ek(i,j);if(!g.e[k]){g.e[k]={};ne++}}if(!ne)return null;
- const id='d'+nid();M.defs[id]={name:'Mặt bằng – '+name,comp:false,type:'Mô hình',g,xd:{k:'matbang',src,scale}};const ins={id:nid(),def:id,m:new T.Matrix4().toArray()};W.g.i.push(ins);clearSel();sel.i.add(ins.id);return{ins,ne}}
+ const raw=[];for(const [a,b,f] of segs){const i=v(a),j=v(b);if(i===j)continue;const k=G.ek(i,j);if(!g.e[k]){g.e[k]={};ne++}raw.push([...g.v[i].slice(0,2),...g.v[j].slice(0,2),f&&f.arc?1:0,f&&f.dim?1:0,f&&f.ly||''])}if(!ne)return null;
+ const id='d'+nid();M.defs[id]={name:'Mặt bằng – '+name,comp:false,type:'Mô hình',g,xd:{k:'matbang',src,scale,raw}};const ins={id:nid(),def:id,m:new T.Matrix4().toArray()};W.g.i.push(ins);clearSel();sel.i.add(ins.id);return{ins,ne}}
 function impDone(name,segs,texts,extra,unitMM,src){if(!segs.length)return toast('Không tìm thấy nét vẽ trong file (file scan / ảnh chưa hỗ trợ đọc kích thước)');
  const vt=impVote(segs,texts,extra);let sc=unitMM||1,how;if(vt&&vt.n>=Math.min(2,vt.of)){sc=+vt.r.toPrecision(5);how=`tự đọc từ ${vt.n}/${vt.of} số ghi kích thước${vt.m?' (ghi theo mét)':''}`}else how=unitMM&&src==='dxf'?'theo đơn vị bản vẽ':'chưa đọc được số ghi – dùng "Chỉnh tỉ lệ" bấm 2 điểm nhập kích thước thật';
  snap();const r=impMake(name,segs,sc,src);if(!r){hist.pop();return toast('Không có nét vẽ hợp lệ')}const b=insBox(r.ins);try{setView('top');fit()}catch(e){}
@@ -5115,11 +5115,11 @@ function impDXF(name,txt){const L=txt.split(/\r?\n/),P=[];for(let i=0;i+1<L.leng
   if(sec==='HEADER'&&c===9&&v==='$INSUNITS'){const n=P[i+1];if(n)ins=+n[1]}
   if(cur){cur.g.push([c,v]);if(cur.t==='BLOCKHDR'&&curBlk){if(c===2)curBlk.n=v;if(c===10)curBlk.x=+v;if(c===20)curBlk.y=+v}
    if(cur.t==='LAYER'&&c===2)cur.nm=v;if(cur.t==='LAYER'&&c===62&&+v<0)lay[cur.nm]='off';if(cur.t==='LAYER'&&c===70&&(+v&1))lay[cur.nm]='off'}}
- flush();const segs=[],texts=[],extra=[];const arc=(cx,cy,r,a0,a1,T)=>{let sw=a1-a0;while(sw<=0)sw+=360;const k=Math.max(2,Math.ceil(sw/10));let p=T(cx+r*Math.cos(a0*Math.PI/180),cy+r*Math.sin(a0*Math.PI/180));for(let j=1;j<=k;j++){const a=(a0+sw*j/k)*Math.PI/180,q=T(cx+r*Math.cos(a),cy+r*Math.sin(a));segs.push([p,q]);p=q}};
+ flush();const segs=[],texts=[],extra=[];const arc=(cx,cy,r,a0,a1,T)=>{let sw=a1-a0;while(sw<=0)sw+=360;const k=Math.max(2,Math.ceil(sw/10));let p=T(cx+r*Math.cos(a0*Math.PI/180),cy+r*Math.sin(a0*Math.PI/180));for(let j=1;j<=k;j++){const a=(a0+sw*j/k)*Math.PI/180,q=T(cx+r*Math.cos(a),cy+r*Math.sin(a));segs.push([p,q,{arc:1}]);p=q}};
  const bulgeSeg=(p,q,bg,T)=>{if(!bg){segs.push([T(p[0],p[1]),T(q[0],q[1])]);return}const d=Math.hypot(q[0]-p[0],q[1]-p[1]);if(d<1e-9)return;const th=4*Math.atan(bg),h=d/(2*Math.tan(th/2)),nx=-(q[1]-p[1])/d,ny=(q[0]-p[0])/d,cx=(p[0]+q[0])/2+nx*h,cy=(p[1]+q[1])/2+ny*h,r=Math.hypot(p[0]-cx,p[1]-cy);
-  const a0=Math.atan2(p[1]-cy,p[0]-cx),k=Math.max(2,Math.ceil(Math.abs(th)/(10*Math.PI/180)));let pp=T(p[0],p[1]);for(let j=1;j<=k;j++){const a=a0+th*j/k,qq=j===k?T(q[0],q[1]):T(cx+r*Math.cos(a),cy+r*Math.sin(a));segs.push([pp,qq]);pp=qq}};
+  const a0=Math.atan2(p[1]-cy,p[0]-cx),k=Math.max(2,Math.ceil(Math.abs(th)/(10*Math.PI/180)));let pp=T(p[0],p[1]);for(let j=1;j<=k;j++){const a=a0+th*j/k,qq=j===k?T(q[0],q[1]):T(cx+r*Math.cos(a),cy+r*Math.sin(a));segs.push([pp,qq,{arc:1}]);pp=qq}};
  const G1=(e,c)=>{const r=e.g.find(x=>x[0]===c);return r?r[1]:null},N=(e,c,d=0)=>{const v=G1(e,c);return v==null?d:+v};
- const run=(list,T,TS,depth,inVert)=>{let poly=null;for(const e of list){if(+G1(e,67)===1)continue;const ly=G1(e,8);if(ly&&lay[ly]==='off')continue;const t=e.t;
+ const run=(list,T,TS,depth,inDim,pLy)=>{let poly=null;for(const e of list){if(+G1(e,67)===1)continue;let ly=G1(e,8);if(ly==='0'&&pLy)ly=pLy;if(ly&&lay[ly]==='off')continue;const t=e.t,n0=segs.length;
   if(t==='LINE')segs.push([T(N(e,10),N(e,20)),T(N(e,11),N(e,21))]);
   else if(t==='LWPOLYLINE'){const pts=[];let bl=[];for(const [c,v] of e.g){if(c===10)pts.push([+v,0]);if(c===20&&pts.length)pts[pts.length-1][1]=+v;if(c===42&&pts.length)bl[pts.length-1]=+v}const cl=N(e,70)&1;for(let j=0;j<pts.length-(cl?0:1);j++)bulgeSeg(pts[j],pts[(j+1)%pts.length],bl[j]||0,T)}
   else if(t==='POLYLINE'){poly={pts:[],bl:[],cl:N(e,70)&1}}else if(t==='VERTEX'&&poly){poly.pts.push([N(e,10),N(e,20)]);poly.bl.push(N(e,42))}else if(t==='SEQEND'&&poly){const p=poly;for(let j=0;j<p.pts.length-(p.cl?0:1);j++)bulgeSeg(p.pts[j],p.pts[(j+1)%p.pts.length],p.bl[j]||0,T);poly=null}
@@ -5128,20 +5128,21 @@ function impDXF(name,txt){const L=txt.split(/\r?\n/),P=[];for(let i=0;i+1<L.leng
   else if(t==='TEXT'||t==='MTEXT'){let s=e.g.filter(x=>x[0]===1||x[0]===3).map(x=>x[1]).join('');s=s.replace(/\\[A-Za-z][^;\\]*;/g,'').replace(/\\P/g,' ').replace(/[{}]/g,'').trim();const v=impNum(s);if(v==null)continue;
    const h=N(e,40,1),a=N(e,50)*Math.PI/180,x0=N(e,10),y0=N(e,20),j72=N(e,72),hasA=e.g.some(x=>x[0]===11);let cx=x0,cy=y0;if(t==='TEXT'){if(hasA&&(j72||N(e,73))){cx=N(e,11);cy=N(e,21)}else{cx=x0+Math.cos(a)*s.length*h*.35;cy=y0+Math.sin(a)*s.length*h*.35}}
    const p=T(cx,cy),p2=T(cx+Math.cos(a),cy+Math.sin(a)),ph=T(cx,cy+h);texts.push({v,x:p[0],y:p[1],a:Math.atan2(p2[1]-p[1],p2[0]-p[0]),h:Math.hypot(ph[0]-p[0],ph[1]-p[1])})}
-  else if(t==='DIMENSION'){const bn=G1(e,2),ov=impNum(G1(e,1)),ms=N(e,42);if(ov&&ms>0)extra.push({r:ov/ms,v:ov,w:2});if(bn&&blocks[bn]&&depth<8)run(blocks[bn].e,T,TS,depth+1)}
+  else if(t==='DIMENSION'){const bn=G1(e,2),ov=impNum(G1(e,1)),ms=N(e,42);if(ov&&ms>0)extra.push({r:ov/ms,v:ov,w:2});if(bn&&blocks[bn]&&depth<8)run(blocks[bn].e,T,TS,depth+1,true,ly)}
   else if(t==='INSERT'&&depth<8){const b=blocks[G1(e,2)];if(!b)continue;const sx=N(e,41,1),sy=N(e,42,1),ra=N(e,50)*Math.PI/180,ix=N(e,10),iy=N(e,20),ca=Math.cos(ra),sa=Math.sin(ra);
-   const T2=(x,y)=>{const u=(x-b.x)*sx,w=(y-b.y)*sy;return T(ix+u*ca-w*sa,iy+u*sa+w*ca)};run(b.e,T2,TS,depth+1)}}};
- run(ents,(x,y)=>[x,y],null,0);const U={1:25.4,2:304.8,4:1,5:10,6:1000}[ins]||1;impDone(name,segs,texts,extra,U,'dxf')}
+   const T2=(x,y)=>{const u=(x-b.x)*sx,w=(y-b.y)*sy;return T(ix+u*ca-w*sa,iy+u*sa+w*ca)};run(b.e,T2,TS,depth+1,inDim,ly)}
+  for(let k=n0;k<segs.length;k++){const f=segs[k][2]||(segs[k][2]={});if(f.ly==null)f.ly=ly||'';if(inDim||t==='DIMENSION')f.dim=1}}};
+ run(ents,(x,y)=>[x,y],null,0,false,'');const U={1:25.4,2:304.8,4:1,5:10,6:1000}[ins]||1;impDone(name,segs,texts,extra,U,'dxf')}
 /* ---- PDF (vector) qua pdf.js ---- */
 const PDFJS_V='6.2.108';let PDFJS=null;
 async function impPdfLib(){if(PDFJS)return PDFJS;const base=`https://cdn.jsdelivr.net/npm/pdfjs-dist@${PDFJS_V}/legacy/build/`;PDFJS=await import(base+'pdf.min.mjs');PDFJS.GlobalWorkerOptions.workerSrc=base+'pdf.worker.min.mjs';return PDFJS}
 async function impPDF(name,buf){toast('Đang đọc PDF…');let lib;try{lib=await impPdfLib()}catch(e){return toast('Không tải được bộ đọc PDF (cần mạng lần đầu): '+e.message)}
  const doc=await lib.getDocument({data:new Uint8Array(buf)}).promise;let pn=1;if(doc.numPages>1){const v=await UIAPI.inputbox([`Trang mặt bằng (1–${doc.numPages})`],[1],'Nhập mặt bằng PDF');if(!v)return;pn=Math.max(1,Math.min(doc.numPages,Math.round(+v[0]||1)))}
  const page=await doc.getPage(pn),vp=page.getViewport({scale:1}),cv2=document.createElement('canvas');cv2.width=Math.ceil(vp.width);cv2.height=Math.ceil(vp.height);const ctx=cv2.getContext('2d');
- const segs=[],seen=new Set();const add=(a,b)=>{if(Math.hypot(b[0]-a[0],b[1]-a[1])<.05)return;const k=[a,b].map(p=>Math.round(p[0]*20)+','+Math.round(p[1]*20)).sort().join('|');if(seen.has(k))return;seen.add(k);segs.push([[a[0],-a[1]],[b[0],-b[1]]])};
+ const segs=[],seen=new Set();const add=(a,b,arc)=>{if(Math.hypot(b[0]-a[0],b[1]-a[1])<.05)return;const k=[a,b].map(p=>Math.round(p[0]*20)+','+Math.round(p[1]*20)).sort().join('|');if(seen.has(k))return;seen.add(k);segs.push([[a[0],-a[1]],[b[0],-b[1]],arc?{arc:1}:null])};
  const play=(cmds,m)=>{const T2=(x,y)=>[m.a*x+m.c*y+m.e,m.b*x+m.d*y+m.f];let st=null,p=null;for(const c of cmds){const k=c[0];
    if(k==='M'){p=T2(c[1],c[2]);st=p}else if(k==='L'){const q=T2(c[1],c[2]);if(p)add(p,q);p=q}else if(k==='C'){const q0=p,c1=[c[1],c[2]],c2=[c[3],c[4]],e=[c[5],c[6]];if(!q0){p=T2(...e);continue}
-    const im=(()=>{const d=m.a*m.d-m.b*m.c;return d?[ (m.d*(q0[0]-m.e)-m.c*(q0[1]-m.f))/d,(-m.b*(q0[0]-m.e)+m.a*(q0[1]-m.f))/d]:[0,0]})();let pr=q0;for(let j=1;j<=8;j++){const t=j/8,u=1-t,x=u*u*u*im[0]+3*u*u*t*c1[0]+3*u*t*t*c2[0]+t*t*t*e[0],y=u*u*u*im[1]+3*u*u*t*c1[1]+3*u*t*t*c2[1]+t*t*t*e[1],q=T2(x,y);add(pr,q);pr=q}p=pr}
+    const im=(()=>{const d=m.a*m.d-m.b*m.c;return d?[ (m.d*(q0[0]-m.e)-m.c*(q0[1]-m.f))/d,(-m.b*(q0[0]-m.e)+m.a*(q0[1]-m.f))/d]:[0,0]})();let pr=q0;for(let j=1;j<=8;j++){const t=j/8,u=1-t,x=u*u*u*im[0]+3*u*u*t*c1[0]+3*u*t*t*c2[0]+t*t*t*e[0],y=u*u*u*im[1]+3*u*u*t*c1[1]+3*u*t*t*c2[1]+t*t*t*e[1],q=T2(x,y);add(pr,q,1);pr=q}p=pr}
    else if(k==='Q'){const q=T2(c[3],c[4]);if(p)add(p,q);p=q}else if(k==='R'){const [x,y,w,h]=c.slice(1),A=T2(x,y),B=T2(x+w,y),C=T2(x+w,y+h),D=T2(x,y+h);add(A,B);add(B,C);add(C,D);add(D,A);p=A;st=A}else if(k==='Z'){if(p&&st)add(p,st);p=st}}};
  const RP0=window.Path2D;class RP extends RP0{constructor(a){super(a);this._c=a&&a._c?a._c.slice():[]}moveTo(x,y){this._c.push(['M',x,y]);super.moveTo(x,y)}lineTo(x,y){this._c.push(['L',x,y]);super.lineTo(x,y)}
   bezierCurveTo(a,b,c,d,e,f){this._c.push(['C',a,b,c,d,e,f]);super.bezierCurveTo(a,b,c,d,e,f)}quadraticCurveTo(a,b,c,d){this._c.push(['Q',a,b,c,d]);super.quadraticCurveTo(a,b,c,d)}rect(x,y,w,h){this._c.push(['R',x,y,w,h]);super.rect(x,y,w,h)}closePath(){this._c.push(['Z']);super.closePath()}}
@@ -5172,6 +5173,62 @@ async function impFile(f){if(/\.dwg$/i.test(f.name))return toast('File DWG: mở
  {id:'r:xdcal',n:'Chỉnh tỉ lệ mặt bằng bằng 2 điểm + kích thước thật',g:'Xây dựng',k:'',fn:()=>setTool('xdcal'),tip:'Bấm 2 đầu một kích thước đã biết, nhập số đo thật'}])};
  Object.assign(RBSL,{'r:imp':'Nhập CAD / PDF','r:xdcal':'Chỉnh tỉ lệ'});Object.assign(RBIC,{'r:imp':'⇩','r:xdcal':'⤡'});
  const t=RBTABS.find(x=>x[0]==='xd');if(t)t[2].unshift(['Mặt bằng',['!r:imp','r:xdcal']]);try{rbRender()}catch(e){}}
+
+/* ===== Tự dựng tường, cột, cửa từ mặt bằng ===== */
+function xdAuto(){const W=walk();let pl=W.g.i.filter(i=>sel.i.has(i.id)&&M.defs[i.def]&&M.defs[i.def].xd&&M.defs[i.def].xd.k==='matbang');if(!pl.length)pl=W.g.i.filter(i=>!i.h&&M.defs[i.def]&&M.defs[i.def].xd&&M.defs[i.def].xd.k==='matbang').slice(-1);
+ if(!pl.length)return toast('Nhập mặt bằng CAD / PDF trước (tab Xây dựng → Nhập CAD / PDF)');const pins=pl[0],raw=M.defs[pins.def].xd.raw;if(!raw)return toast('Mặt bằng này nhập từ bản cũ – hãy nhập lại file');
+ const mP=new T.Matrix4().fromArray(pins.m),skipL=/dim|kich|kthuoc|text|chu|hatch|truc|axis|grid|ghi|note|furn|noi ?that|thiet ?bi|tbvs|sanit|cay|tree|title|khung ten/i,z0=V(0,0,0).applyMatrix4(mP).z;
+ const S0=[];for(const r of raw){if(r[5])continue;if(r[6]&&skipL.test(r[6]))continue;const a=V(r[0],r[1],0).applyMatrix4(mP),b=V(r[2],r[3],0).applyMatrix4(mP);if(Math.hypot(b.x-a.x,b.y-a.y)<5)continue;S0.push({a:[a.x,a.y],b:[b.x,b.y],arc:!!r[4]})}
+ if(!S0.length)return toast('Mặt bằng không có nét dùng được');const H=+XD.wh||3300;
+ /* 1. cột: hình chữ nhật kín 150–800 */
+ const key=p=>Math.round(p[0])+','+Math.round(p[1]),ep=new Map();S0.forEach((s,i)=>{if(s.arc)return;for(const p of[s.a,s.b])(ep.get(key(p))||ep.set(key(p),[]).get(key(p))).push(i)});
+ const oth=(s,p)=>key(s.a)===key(p)?s.b:s.a,len=s=>Math.hypot(s.b[0]-s.a[0],s.b[1]-s.a[1]),rects=[],rk=new Set(),inRect=new Set();
+ S0.forEach((s,i)=>{const L1=len(s);if(s.arc||L1<150||L1>800)return;for(const [A,B] of[[s.a,s.b],[s.b,s.a]]){const u=[(B[0]-A[0])/L1,(B[1]-A[1])/L1];for(const j of ep.get(key(B))||[]){if(j===i)continue;const s2=S0[j],C=oth(s2,B),L2=Math.hypot(C[0]-B[0],C[1]-B[1]);if(L2<150||L2>800||Math.max(L1,L2)/Math.min(L1,L2)>3)continue;
+   if(Math.abs(((C[0]-B[0])*u[0]+(C[1]-B[1])*u[1])/L2)>.03)continue;const D=[A[0]+C[0]-B[0],A[1]+C[1]-B[1]];const k3=(ep.get(key(C))||[]).find(x=>key(oth(S0[x],C))===key(D)),k4=(ep.get(key(D))||[]).find(x=>key(oth(S0[x],D))===key(A));if(k3==null||k4==null)continue;
+   const kk=[A,B,C,D].map(key).sort().join('|');if(rk.has(kk))continue;rk.add(kk);rects.push({P:[A,B,C,D],ids:[i,j,k3,k4],w:L1,h:L2,c:[(A[0]+C[0])/2,(A[1]+C[1])/2]})}}});
+ for(const r of rects)for(const i of r.ids)inRect.add(i);
+ /* 2. gộp nét thẳng hàng */
+ const lines=new Map();S0.forEach((s,i)=>{if(s.arc||inRect.has(i))return;let d=[s.b[0]-s.a[0],s.b[1]-s.a[1]];const l=Math.hypot(...d);d=[d[0]/l,d[1]/l];if(d[0]<-1e-9||(Math.abs(d[0])<1e-9&&d[1]<0))d=[-d[0],-d[1]];
+  const th=Math.atan2(d[1],d[0]),c=-d[1]*s.a[0]+d[0]*s.a[1],t0=d[0]*s.a[0]+d[1]*s.a[1],t1=d[0]*s.b[0]+d[1]*s.b[1],k=Math.round(th/.003)+'|'+Math.round(c);(lines.get(k)||lines.set(k,{u:d,th,c,iv:[]}).get(k)).iv.push([Math.min(t0,t1),Math.max(t0,t1)])});
+ const SEG=[];for(const Lg of lines.values()){Lg.iv.sort((a,b)=>a[0]-b[0]);let cur=null;for(const iv of Lg.iv){if(cur&&iv[0]<=cur[1]+2)cur[1]=Math.max(cur[1],iv[1]);else{if(cur)SEG.push({u:Lg.u,th:Lg.th,c:Lg.c,t0:cur[0],t1:cur[1],used:[]});cur=iv.slice()}}if(cur)SEG.push({u:Lg.u,th:Lg.th,c:Lg.c,t0:cur[0],t1:cur[1],used:[]})}
+ /* 3. ghép cặp nét song song → tường */
+ const byA=new Map();SEG.forEach((s,i)=>{const k=Math.round(s.th/.006);for(const kk of[k-1,k,k+1])(byA.get(kk)||byA.set(kk,[]).get(kk)).push(i)});const pairs=[],ps=new Set();
+ SEG.forEach((s,i)=>{for(const j of byA.get(Math.round(s.th/.006))||[]){if(j<=i)continue;const q=SEG[j];if(Math.abs(Math.sin(s.th-q.th))>.006)continue;const d=Math.abs(s.c-q.c);if(d<90||d>460)continue;const lo=Math.max(s.t0,q.t0),hi=Math.min(s.t1,q.t1);if(hi-lo<Math.max(400,1.5*d))continue;const kk=i+'_'+j;if(ps.has(kk))continue;ps.add(kk);pairs.push({i,j,d,lo,hi})}});
+ pairs.sort((a,b)=>a.d-b.d||(b.hi-b.lo)-(a.hi-a.lo));const freeIv=(s,lo,hi)=>{let iv=[[lo,hi]];for(const [a,b] of s.used)iv=iv.flatMap(([x,y])=>b<=x||a>=y?[[x,y]]:[[x,Math.min(y,a)],[Math.max(x,b),y]].filter(([p,q])=>q-p>1));return iv};
+ const pieces=[];for(const p of pairs){const s=SEG[p.i],q=SEG[p.j];const fa=freeIv(s,p.lo,p.hi);for(const [a,b] of fa)for(const best of freeIv(q,a,b)){if(best[1]-best[0]<Math.max(300,1.2*p.d))continue;
+  s.used.push(best);q.used.push(best);pieces.push({u:s.u,th:s.th,c:(s.c+q.c)/2,t:Math.round(p.d),s0:best[0],s1:best[1]})}}
+ /* 4. dải tường cùng tim → nối qua khe, nhận cửa / cửa sổ */
+ const arcs=S0.filter(s=>s.arc),bands=[];for(const p of pieces){const b=bands.find(b=>Math.abs(Math.sin(b.th-p.th))<.006&&Math.abs(b.c-p.c)<12&&Math.abs(b.t-p.t)<12);if(b)b.P.push(p);else bands.push({th:p.th,u:p.u,c:p.c,t:p.t,P:[p]})}
+ const runs=[];let nD=0,nD2=0,nW=0,nO=0;const thin=new Set();
+ for(const b of bands){b.P.sort((x,y)=>x.s0-y.s0);let r=null;for(const p of b.P){if(thin.has(p))continue;if(!r){r={b,s0:p.s0,s1:p.s1,ops:[]};continue}const g0=r.s1,g1=p.s0,gl=g1-g0;
+   if(gl<=420){r.s1=Math.max(r.s1,p.s1);continue}
+   if(gl<=4500){const nl=[-b.u[1],b.u[0]],cen=[b.u[0]*(g0+g1)/2+nl[0]*b.c,b.u[1]*(g0+g1)/2+nl[1]*b.c];
+    const win=SEG.filter(q=>Math.abs(Math.sin(q.th-b.th))<.006&&Math.abs(q.c-b.c)<=b.t/2+6&&Math.min(q.t1,g1)-Math.max(q.t0,g0)>=.7*gl).length;
+    const ar=arcs.filter(a=>[a.a,a.b].some(pp=>Math.hypot(pp[0]-cen[0],pp[1]-cen[1])<=gl*1.15));
+    let typ=null;if(win>=2&&ar.length<2){typ='so';nW++}else if(ar.length){const side=new Set(ar.map(a=>Math.sign(((a.a[0]+a.b[0])/2-cen[0])*b.u[0]+((a.a[1]+a.b[1])/2-cen[1])*b.u[1])));const two=side.size>1&&gl>=1000;typ='di';if(gl>=1100||two){nD2++}else nD++}
+    else if(gl<=2600){typ='lo';nO++}
+    if(typ){const main=typ==='di'&&(gl>=1100);r.ops.push({x0:g0,w:Math.round(gl),typ,h:typ==='so'?+XD.sh:typ==='di'?(main?Math.max(+XD.dh,2400):+XD.dh):Math.min(+XD.oh,H-100),s:typ==='so'?+XD.ss:0,main});
+     for(const q of b.P)if(q!==p&&q.s0>=g0-1&&q.s1<=g1+1)thin.add(q);r.s1=Math.max(r.s1,p.s1);continue}}
+   runs.push(r);r={b,s0:p.s0,s1:p.s1,ops:[]}}if(r)runs.push(r)}
+ /* tường mỏng nằm trong lòng cửa sổ của tường dày → bỏ */
+ const inGap=(p)=>runs.some(r=>r.b!==p.b&&Math.abs(Math.sin(r.b.th-p.b.th))<.006&&r.b.t>p.b.t&&Math.abs(r.b.c-p.b.c)<=r.b.t/2&&r.ops.some(o=>p.s0>=o.x0-5&&p.s1<=o.x0+o.w+5));
+ const RU=runs.filter(r=>!inGap(r)&&r.s1-r.s0>=250);
+ /* 5. nối góc: kéo đầu tường tới tim tường vuông góc */
+ const pt=(r,s)=>{const nl=[-r.b.u[1],r.b.u[0]];return[r.b.u[0]*s+nl[0]*r.b.c,r.b.u[1]*s+nl[1]*r.b.c]};
+ for(const r of RU)for(const end of[0,1]){const s=end?r.s1:r.s0,P0=pt(r,s);let best=null;for(const q of RU){if(q===r||Math.abs(Math.sin(q.b.th-r.b.th))<.2)continue;const A=pt(q,q.s0),B=pt(q,q.s1),u=r.b.u,v=[B[0]-A[0],B[1]-A[1]],den=u[0]*v[1]-u[1]*v[0];if(Math.abs(den)<1e-9)continue;
+   const w=[A[0]-P0[0],A[1]-P0[1]],tt=(w[0]*v[1]-w[1]*v[0])/den,uu=(w[0]*u[1]-w[1]*u[0])/den,lim=q.b.t/2+r.b.t/2+80,Lq=Math.hypot(...v);if(Math.abs(tt)>lim)continue;if(uu*Lq<-(r.b.t/2+80)||uu*Lq>Lq+r.b.t/2+80)continue;if(!best||Math.abs(tt)<Math.abs(best))best=tt}
+  if(best!=null){if(end)r.s1+=best;else{r.s0+=best;for(const o of r.ops)o.x0-=0}}}
+ /* 6. dựng */
+ snap();let nWall=0,nCol=0;const made=[];
+ for(const r of RU){const A=pt(r,r.s0),B=pt(r,r.s1);const ins=xdWallMake([A,B],false,z0,r.b.t,H,'giua');if(!ins)continue;nWall++;made.push(ins);const gd=M.defs[ins.def],si=gd.g.i[0],sd=M.defs[si.def];
+  for(const o of r.ops){const op={id:nid(),x0:+(o.x0-r.s0).toFixed(1),w:o.w,h:Math.min(o.h,H-50),s:o.s,typ:o.typ};if(op.x0<0||op.x0+op.w>sd.xd.L)continue;const mid=xdOpModel(sd.xd,op);if(mid){const mi={id:nid(),def:mid,m:si.m.slice()};gd.g.i.push(mi);op.mi=mi.id;if(o.main)M.defs[mid].name=M.defs[mid].name.replace('Cửa đi','Cửa chính')}sd.xd.ops.push(op)}
+  if(sd.xd.ops.length){sd.name+=` · ${sd.xd.ops.length} lỗ`;xdRegen(sd)}}
+ const colMat=xdMat('Cột bê tông','#b9b4ab');for(const c of rects){const near=RU.some(r=>{const nl=[-r.b.u[1],r.b.u[0]],off=Math.abs(nl[0]*c.c[0]+nl[1]*c.c[1]-r.b.c),al=r.b.u[0]*c.c[0]+r.b.u[1]*c.c[1];return off<=r.b.t/2+Math.max(c.w,c.h)/2+60&&al>=r.s0-Math.max(c.w,c.h)&&al<=r.s1+Math.max(c.w,c.h)});if(!near)continue;
+  const B2=xdG();xdSlab(B2,c.P,[],z0,z0+H);const id='d'+nid();M.defs[id]={name:`Cột ${Math.round(Math.min(c.w,c.h))}×${Math.round(Math.max(c.w,c.h))}`,comp:false,type:'Mô hình',g:B2.g,xd:{k:'cot'}};W.g.i.push({id:nid(),def:id,m:new T.Matrix4().toArray(),mat:colMat});nCol++}
+ if(!nWall&&!nCol){hist.pop();return toast('Không nhận ra tường nào (cần tường vẽ bằng 2 nét song song, dày 90–460 mm)')}
+ endOp(`Đã tự dựng: ${nWall} đoạn tường · ${nCol} cột · ${nD2} cửa chính · ${nD} cửa phòng · ${nW} cửa sổ · ${nO} lỗ mở – kiểm tra lại, chỗ sai xoá / vẽ bù bằng lệnh Tường, Cửa`)}
+{const rs2=rbSpecial;rbSpecial=function(){return rs2().concat([{id:'r:xdauto',n:'Tự dựng tường, cột, cửa chính, cửa sổ, cửa phòng từ mặt bằng đã nhập',g:'Xây dựng',k:'',fn:()=>xdAuto(),tip:'Đọc nét đôi song song thành tường, ô chữ nhật nhỏ thành cột, khe tường có cung mở thành cửa, khe có nét song song thành cửa sổ'}])};
+ Object.assign(RBSL,{'r:xdauto':'Tự dựng nhà'});Object.assign(RBIC,{'r:xdauto':'⚡'});const t=RBTABS.find(x=>x[0]==='xd');if(t){const g=t[2].find(x=>x[0]==='Mặt bằng');if(g)g[1].splice(1,0,'!r:xdauto')}try{rbRender()}catch(e){}}
 
 /* ===== Ván uốn cong v3 – vẽ theo khung / theo nét vẽ / theo khối, kèm xương dưỡng & tấm bịt ===== */
 const VU0={mode:'khung',R:150,t:17,H:720,two:false,tIn:6,gap:0,off:0,nE:1,pos:'trong',met:'xe',skinAuto:true,skin:2.5,kwNest:false,kw:3,ks:0,ext:0.3,cap:'none',capPos:'trong',rib:true,ribGap:400,ribTAuto:true,ribT:17,ribW:80,ribD:100,slot:true,slotX:0.2,ribMat:'go',ribAl:5,ribR:10,fold:false,dark:false};
@@ -5456,10 +5513,10 @@ function routeFiles(fs){const L=[...fs];const cad=L.find(f=>/\.(dxf|pdf|dwg)$/i.
 addEventListener('dragover',e=>{e.preventDefault()});addEventListener('drop',e=>{e.preventDefault();if(e.dataTransfer&&e.dataTransfer.files.length)routeFiles(e.dataTransfer.files)});
 document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&(e.key==='PageDown'||e.key==='PageUp')){e.preventDefault();switchDoc((DI+(e.key==='PageDown'?1:DOCS.length-1))%DOCS.length)}if(e.altKey&&/^[1-9]$/.test(e.key)){e.preventDefault();switchDoc(+e.key-1)}});
 addEventListener('beforeunload',()=>{stash();saveLocal()});
-window.MMN={roundCorners,corners2,ebInfo,ebArcFill,openEBS,ebTypes:()=>ebTypes(),temHTML,runLK,lkStats,get LKL(){return LKL},LKG,hingeRun,LKS,moiRay,moiRayDel,openLKS,openCNC,openSim,impDXF,impPDF,impVote,impNum,XD,xdWallMake,xdRooms,xdSlabCreate,xdQty,xdWallGeo,xdOpModel,xdRegen,VU,vuMake,vuFillet,vuOff,vuKhung,vuProfile,vuSolid,vuCommit,vuApply,vuNetSpec,vuChain,TSg:()=>TS,vcCreate,vcMeta,vcEdit,VC,temPDF,temCanvas,openRename,RNV,rnApply,rnQuote,openTemDes,temHTML,lapRapHTML,QRM,C128,TEMS:()=>TEMS,skpImport,skpOpen,daeTree,skpPanel,openLedSet,LEDLIB:()=>LEDLIB,led2Plan,openTuLib,tuCreate,tuFit,tuDims,tuPlaceMy,tuSaveSel,MYL:()=>MYL,tuRegen,tuPlan,KC,simParse,SIM,nestSmart,dogGeom,cncTools,LS,ledSimToggle,exportCNC,get world(){return world},hingeDel,hingePlan,ebPanel,openNest,runNest,gcSheet,prodParts,get NEST(){return NEST},nestDXF,zipStore,temHTML,CNC,BLO,ebTotals,applyHole,PN,MT2,MGROUPS,gopTam,catTheo,mongCai,ngamAmDuong,khuDao,boTatCa,nepOffset,taoMat,fixTam,lamMem,loBan,duoiTam,khoaTruc,stretchDo,makeCompUI,MT,gapAt,panelsIn,collectParts,faceToPanel,checkOverlap,PLUG,addPluginCode,SAMPLES,newDoc,switchDoc,closeDoc,get DOCS(){return DOCS},get DI(){return DI},openMenu,menuFor,pasteClip,copySel,flipSel,get M(){return M},get sel(){return sel},get TS(){return TS},get ctx(){return ctx},get cache(){return cache},runLienKet,runDanNep,ganTemUI,findJoints,lkScope,trimKnife,dimTongThe,magicDim,noiNetHo,timCanhHo,khauMenu,toggleSmart,spStart,hitLeaf,cutLeafLine,holeLeaf,rotAx,alignSel,mirCopy,smartThick:()=>smartThick(),cutLeaf,isoToggle,openRAI,raiPrompt,raiCapture,raiMats,mlPlan,LIBM,libDef,lopt,toggleMLib,serSel,placeMine,polysOfData,hwPlan,exportCNC,drillCsv,cutList,leavesOf,deepHit,setTool,rebuild,proj,walk,setView,fit,undo,intersectSel,openImport,makeGroup,C,placeCam};
+window.MMN={roundCorners,corners2,ebInfo,ebArcFill,openEBS,ebTypes:()=>ebTypes(),temHTML,runLK,lkStats,get LKL(){return LKL},LKG,hingeRun,LKS,moiRay,moiRayDel,openLKS,openCNC,openSim,xdAuto,impDXF,impPDF,impVote,impNum,XD,xdWallMake,xdRooms,xdSlabCreate,xdQty,xdWallGeo,xdOpModel,xdRegen,VU,vuMake,vuFillet,vuOff,vuKhung,vuProfile,vuSolid,vuCommit,vuApply,vuNetSpec,vuChain,TSg:()=>TS,vcCreate,vcMeta,vcEdit,VC,temPDF,temCanvas,openRename,RNV,rnApply,rnQuote,openTemDes,temHTML,lapRapHTML,QRM,C128,TEMS:()=>TEMS,skpImport,skpOpen,daeTree,skpPanel,openLedSet,LEDLIB:()=>LEDLIB,led2Plan,openTuLib,tuCreate,tuFit,tuDims,tuPlaceMy,tuSaveSel,MYL:()=>MYL,tuRegen,tuPlan,KC,simParse,SIM,nestSmart,dogGeom,cncTools,LS,ledSimToggle,exportCNC,get world(){return world},hingeDel,hingePlan,ebPanel,openNest,runNest,gcSheet,prodParts,get NEST(){return NEST},nestDXF,zipStore,temHTML,CNC,BLO,ebTotals,applyHole,PN,MT2,MGROUPS,gopTam,catTheo,mongCai,ngamAmDuong,khuDao,boTatCa,nepOffset,taoMat,fixTam,lamMem,loBan,duoiTam,khoaTruc,stretchDo,makeCompUI,MT,gapAt,panelsIn,collectParts,faceToPanel,checkOverlap,PLUG,addPluginCode,SAMPLES,newDoc,switchDoc,closeDoc,get DOCS(){return DOCS},get DI(){return DI},openMenu,menuFor,pasteClip,copySel,flipSel,get M(){return M},get sel(){return sel},get TS(){return TS},get ctx(){return ctx},get cache(){return cache},runLienKet,runDanNep,ganTemUI,findJoints,lkScope,trimKnife,dimTongThe,magicDim,noiNetHo,timCanhHo,khauMenu,toggleSmart,spStart,hitLeaf,cutLeafLine,holeLeaf,rotAx,alignSel,mirCopy,smartThick:()=>smartThick(),cutLeaf,isoToggle,openRAI,raiPrompt,raiCapture,raiMats,mlPlan,LIBM,libDef,lopt,toggleMLib,serSel,placeMine,polysOfData,hwPlan,exportCNC,drillCsv,cutList,leavesOf,deepHit,setTool,rebuild,proj,walk,setView,fit,undo,intersectSel,openImport,makeGroup,C,placeCam};
 }
 
-setTimeout(()=>{try{const t=document.querySelector("#toast");t.textContent="MMN Vẽ 3D – bản 4.54";t.classList.add("show");setTimeout(()=>t.classList.remove("show"),3000)}catch(e){}},600);
+setTimeout(()=>{try{const t=document.querySelector("#toast");t.textContent="MMN Vẽ 3D – bản 4.55";t.classList.add("show");setTimeout(()=>t.classList.remove("show"),3000)}catch(e){}},600);
 </script>
 </body>
 </html>

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="google" content="notranslate">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>MMN Vẽ 3D – bản 4.40</title>
+<title>MMN Vẽ 3D – bản 4.41</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -428,12 +428,13 @@ body.rbon #updBtn .lb{display:none}body.rbon #updBtn{width:34px;justify-content:
 .lsw{flex:1;overflow:auto;padding:12px}.lst{border-collapse:collapse;font-size:13px;width:100%}.lst th{text-align:left;font-size:11px;color:var(--mute);padding:4px;border-bottom:1px solid var(--line)}.lst td{padding:3px 4px;border-bottom:1px solid var(--line)}
 .lst input{width:64px}.lst input[data-f=n]{width:220px}.lst tr.on{background:rgba(245,159,0,.08)}.lsc{display:inline-block;width:12px;height:12px;border-radius:50%;border:1px solid #999;vertical-align:middle}
 .chipd{background:#fff4e6;color:#d9480f;border-radius:10px;padding:2px 8px;font-size:12px;font-weight:600}
+.kgseg{display:inline-flex;gap:2px}.kgseg .btn{padding:3px 10px;font-size:12px}
 </style>
 </head>
 <body>
 <div class="app">
  <div class="top">
-  <div class="logo"><b>MMN</b><span>Vẽ 3D</span><small>Bản 4.40</small></div>
+  <div class="logo"><b>MMN</b><span>Vẽ 3D</span><small>Bản 4.41</small></div>
   <input id="fname" aria-label="Tên bản vẽ">
   <button class="tb" data-a="new" title="Bản vẽ mới trong tab mới">＋<span class="lb">Mới</span></button>
   <button class="tb" data-a="open" title="Mở bản vẽ .json, hoặc nhập .dae/.obj xuất từ SketchUp">📂<span class="lb">Mở / Nhập</span></button>
@@ -781,7 +782,7 @@ root.MMNGeo={offsetPts,bool2d,polyArea,circle2,rect2,panelGeo,boxToPanel,regionT
 
 </script>
 <script>
-window.MMN_VER="4.40";
+window.MMN_VER="4.41";
 /* MMN Vẽ 3D – giao diện & bộ công cụ kiểu SketchUp */
 {
 'use strict';
@@ -2414,10 +2415,10 @@ TOOLS.kgdn={
   if(n.length>=3)TS.D=new T.Vector3(n[0],n[1],n[2]);else TS.D=dir.multiplyScalar(n[0]);kgCommit();return true}};
 function kgCommit(){if(!TS.S||!TS.D){return}kgApply(TS.D);const S=TS.S,d=TS.D.length(),full=S.pn.filter(x=>x.sel.every(a=>a.every(Boolean))).length;TS.cancel=null;endOp(`Kéo giãn ${fmt(d)} mm: dời ${S.mv.length+full+(S.vids.length?1:0)}, giãn ${S.pn.length-full} tấm`)}
 HINT.kgdn='Kéo giãn đa năng: kéo khung quét qua phần cần giãn → bấm điểm gốc → bấm điểm đến hoặc gõ khoảng cách · Tab: đổi chế độ quét khối / tấm / điểm';
-function updKgBar(){let el=$('#kgbar');if(!el){el=document.createElement('div');el.id='kgbar';el.setAttribute('role','toolbar');el.setAttribute('aria-label','Chế độ kéo giãn');view.appendChild(el)}
+function updKgBar(){const e0=$('#kgbar');if(e0)e0.style.display='none';return;let el=$('#kgbar');if(!el){el=document.createElement('div');el.id='kgbar';el.setAttribute('role','toolbar');el.setAttribute('aria-label','Chế độ kéo giãn');view.appendChild(el)}
  if(tool!=='kgdn'){el.style.display='none';return}const key=MT2.kgm;if(el.dataset.k!==key){el.dataset.k=key;el.innerHTML=KGM.map(([k,n,tp])=>`<button class="${k===key?'on':''}" data-kg="${k}" title="${esc(tp)}">${esc(n)}</button>`).join('')+'<span class="kgt">Tab: đổi</span>';
   el.querySelectorAll('[data-kg]').forEach(b=>b.onclick=()=>{MT2.kgm=b.dataset.kg;kgModeChanged()})}el.style.display='flex'}
-function kgModeChanged(){if(TS.S&&TS.rect){}const cancel=!!TS.S;if(TS.cancel)TS.cancel();if(cancel){TS={};clearTemp();toast(kgName()+' – quét lại khung')}else toast(kgName());const el=$('#kgbar');if(el)el.dataset.k='';updKgBar();req()}
+function kgModeChanged(){if(TS.S&&TS.rect){}const cancel=!!TS.S;if(TS.cancel)TS.cancel();if(cancel){TS={};clearTemp();toast(kgName()+' – quét lại khung')}else toast(kgName());const el=$('#kgbar');if(el)el.dataset.k='';updKgBar();try{renderOpts()}catch(er){}req()}
 document.addEventListener('keydown',e=>{if(tool!=='kgdn'||e.key!=='Tab'||e.ctrlKey||e.altKey)return;const tg=e.target;if(tg&&tg.matches&&tg.matches('input,select,textarea')&&tg.id!=='vcb')return;e.preventDefault();e.stopPropagation();const i=KGM.findIndex(x=>x[0]===MT2.kgm);MT2.kgm=KGM[(i+(e.shiftKey?2:1))%3][0];kgModeChanged()},true);
 /* ================= BẢN 4.6: BỘ LIÊN KẾT & CNC ================= */
 Object.assign(MT2,{lkT:'camchot',lkO:50,lkMax:400,camD:34,ebT:1,ebMin:8,ledW:10,ledD:8,temP:'T'});
@@ -3604,7 +3605,7 @@ function ledSimAdd(){if(!LS.on)return;const SG={};const grp=k=>{const key=(k.lt&
  if(glows.length){const tx=ledTex();const mg=new T.Mesh(mk(glows,1),new T.MeshBasicMaterial({color:col,map:tx,transparent:true,opacity:.38,depthWrite:false,side:T.DoubleSide,blending:T.AdditiveBlending}));mg.userData.led=1;mg.renderOrder=5;world.add(mg)}}}
 {const rb0=rebuild;rebuild=function(){const r=rb0.apply(this,arguments);try{ledSimAdd()}catch(e){console.error(e)}return r}}
 function ledSimToggle(v){LS.on=v==null?!LS.on:!!v;lsSave();rebuild();req();toast(LS.on?'Đã bật mô phỏng LED ('+(LEDK[LS.k]||LEDK['3000'])[0]+')':'Đã tắt mô phỏng LED');try{rbRefresh()}catch(e){}}
-document.addEventListener('click',e=>{if(e.target&&e.target.id==='o2LSet')openLedSet()});document.addEventListener('change',e=>{const t=e.target;if(t.id==='o2LT'){LED2.cur=t.value;try{localStorage.setItem('mmn.ledcur',LED2.cur)}catch(er){}t.blur();if(TS.ledE)TOOLS.led.hover(TS.ledE)}if(t.id==='o2LS')ledSimToggle(t.checked);if(t.id==='o2LC'){LS.k=t.value;lsSave();if(!LS.on)LS.on=true;lsSave();rebuild();req();try{rbRefresh()}catch(er){}}});
+document.addEventListener('click',e=>{if(e.target&&e.target.id==='o2LSet')openLedSet();const kb=e.target&&e.target.closest&&e.target.closest('[data-kgo]');if(kb){MT2.kgm=kb.dataset.kgo;kgModeChanged()}});document.addEventListener('change',e=>{const t=e.target;if(t.id==='o2LT'){LED2.cur=t.value;try{localStorage.setItem('mmn.ledcur',LED2.cur)}catch(er){}t.blur();if(TS.ledE)TOOLS.led.hover(TS.ledE)}if(t.id==='o2LS')ledSimToggle(t.checked);if(t.id==='o2LC'){LS.k=t.value;lsSave();if(!LS.on)LS.on=true;lsSave();rebuild();req();try{rbRefresh()}catch(er){}}});
 
 /* ====== Cài đặt liên kết: cam · chốt · vít · vít mồi · mồi ray · dogbone ====== */
 const LKS0={camD:15,camS:12.5,bolD:8,bolX:8,bolFD:5,bolFS:12,dowD:8,dowE:25,dowF:12,dowO:32,vitED:5,vitES:45,vitFD:7,vmED:3,vmES:30,vmFD:4,vmFS:0,
@@ -4519,6 +4520,7 @@ function miniOpts(){const sel2=(id,cur,opts)=>`<select id="${id}">${opts.map(([v
  if(tool==='canh')h+=`<label>Số cánh ${sel2('o2N',MT2.dn,[[0,'Tự động'],[1,'1'],[2,'2'],[3,'3'],[4,'4']])}</label><label>Kiểu cánh ${sel2('o2S',MT2.ds,[['phang','Phẳng'],['kinh','Khung kính'],['shaker','Huỳnh (shaker)'],['pano','Pano tân cổ điển']])}</label>`;
  if(tool==='catdoi')h+=`<label>Hướng ${sel2('o2CM',MT2.cm,[['u','Theo chiều 1'],['v','Theo chiều 2'],['free','Tự do 2 điểm']])}</label><span class="mute">Tab đổi · Ctrl+bấm: cắt bỏ phía chuột · gõ 300 = cách mép 300 · /3 = chia đều 3</span>`;
  if(tool==='tcanh')h+=`<label>Dày cánh <input id="o2DT" type="number" value="${MT2.dt||MT.t}"></label><label title="Khe biên trái">A <input id="o2GA" type="number" value="${MT2.gA}" style="width:46px"></label><label title="Khe biên phải">B <input id="o2GB" type="number" value="${MT2.gB}" style="width:46px"></label><label title="Khe biên trên">C <input id="o2GC" type="number" value="${MT2.gC}" style="width:46px"></label><label title="Khe biên dưới">D <input id="o2GD" type="number" value="${MT2.gD}" style="width:46px"></label><label>Khe giữa <input id="o2GM" type="number" value="${MT2.gm}" style="width:46px"></label>`;
+ if(tool==='kgdn')h+=`<span class="kgseg" role="group" aria-label="Chế độ quét">${KGM.map(([k,n,tp])=>`<button class="btn ${k===MT2.kgm?'pri':''}" data-kgo="${k}" title="${esc(tp)}">${esc(n.replace('Chế độ q','Q'))}</button>`).join('')}</span><span class="mute">Tab: đổi chế độ</span>`;
  if(tool==='led')h+=`<label>Loại LED <select id="o2LT">${LEDLIB.map(t=>`<option value="${t.id}" ${t.id===LED2.cur?'selected':''}>${esc(t.n)} (${t.w}×${t.d})</option>`).join('')}</select></label><button class="btn" id="o2LSet" title="Cài đặt các loại LED">⚙ Cài đặt LED</button><span class="chipd">${TS.ldMode?'✎ Vẽ dây':TS.ledDir==='v'?'↕ Dọc':'↔ Ngang'}</span><label><input id="o2LS" type="checkbox" ${LS.on?'checked':''}> Mô phỏng đèn</label><select id="o2LC" aria-label="Màu ánh sáng LED">${Object.entries(LEDK).map(([k,v])=>`<option value="${k}" ${LS.k===k?'selected':''}>${v[0]}</option>`).join('')}</select><span class="mute">Gõ số = cách mép · /2 = giữa tim · Tab ngang/dọc · Ctrl xuyên khoang · D vẽ dây</span>`;
  if(tool==='scale')h+=`<label>Kiểu ${sel2('o2SC',MT2.scm,[['smart','Thông minh – giữ độ dày, bản nẹp'],['plain','Tỉ lệ thường']])}</label><label title="Kích thước nhỏ hơn hoặc bằng giá trị này (độ dày, bản nẹp) được giữ nguyên khi co giãn thông minh">Giữ nguyên ≤ <input id="o2KP" type="number" value="${MT2.keep}"> mm</label><span class="mute">Gõ: 1.5 tỉ lệ · 1200 kích thước mm · 800,600 theo 2 trục</span>`;
  if(tool==='nk')h+=`<label>Số ngăn <input id="o2DN" type="number" min="1" value="${MT2.drn}"></label><label>Ray ${sel2('o2RT',MT2.rt,[['bi3','Bi 3 tầng'],['am','Ray âm'],['none','Không ray']])}</label><label>Dài ${sel2('o2RL',MT2.rL,[['auto','Tự theo tủ'],...RAILSTD.map(v=>[v,v])])}</label><label>Khe ray <input id="o2R" type="number" value="${MT2.rail}"></label><label>Lỗ Ø <input id="o2HD" type="number" step="0.5" value="${MT2.hd}"></label><label>sâu <input id="o2HZ" type="number" value="${MT2.hz}"></label>`;
@@ -4567,7 +4569,7 @@ addEventListener('beforeunload',()=>{stash();saveLocal()});
 window.MMN={roundCorners,corners2,ebInfo,ebArcFill,openEBS,ebTypes:()=>ebTypes(),temHTML,runLK,lkStats,get LKL(){return LKL},LKG,hingeRun,LKS,moiRay,moiRayDel,openLKS,openCNC,openSim,skpImport,skpOpen,daeTree,skpPanel,openLedSet,LEDLIB:()=>LEDLIB,led2Plan,openTuLib,tuCreate,tuFit,tuDims,tuPlaceMy,tuSaveSel,MYL:()=>MYL,tuRegen,tuPlan,KC,simParse,SIM,nestSmart,dogGeom,cncTools,LS,ledSimToggle,exportCNC,get world(){return world},hingeDel,hingePlan,ebPanel,openNest,runNest,gcSheet,prodParts,get NEST(){return NEST},nestDXF,zipStore,temHTML,CNC,BLO,ebTotals,applyHole,PN,MT2,MGROUPS,gopTam,catTheo,mongCai,ngamAmDuong,khuDao,boTatCa,nepOffset,taoMat,fixTam,lamMem,loBan,duoiTam,khoaTruc,stretchDo,makeCompUI,MT,gapAt,panelsIn,collectParts,faceToPanel,checkOverlap,PLUG,addPluginCode,SAMPLES,newDoc,switchDoc,closeDoc,get DOCS(){return DOCS},get DI(){return DI},openMenu,menuFor,pasteClip,copySel,flipSel,get M(){return M},get sel(){return sel},get TS(){return TS},get ctx(){return ctx},get cache(){return cache},runLienKet,runDanNep,ganTemUI,findJoints,lkScope,trimKnife,dimTongThe,magicDim,noiNetHo,timCanhHo,khauMenu,toggleSmart,spStart,hitLeaf,cutLeafLine,holeLeaf,rotAx,alignSel,mirCopy,smartThick:()=>smartThick(),cutLeaf,isoToggle,openRAI,raiPrompt,raiCapture,raiMats,mlPlan,LIBM,libDef,lopt,toggleMLib,serSel,placeMine,polysOfData,hwPlan,exportCNC,drillCsv,cutList,leavesOf,deepHit,setTool,rebuild,proj,walk,setView,fit,undo,intersectSel,openImport,makeGroup,C,placeCam};
 }
 
-setTimeout(()=>{try{const t=document.querySelector("#toast");t.textContent="MMN Vẽ 3D – bản 4.40";t.classList.add("show");setTimeout(()=>t.classList.remove("show"),3000)}catch(e){}},600);
+setTimeout(()=>{try{const t=document.querySelector("#toast");t.textContent="MMN Vẽ 3D – bản 4.41";t.classList.add("show");setTimeout(()=>t.classList.remove("show"),3000)}catch(e){}},600);
 </script>
 </body>
 </html>

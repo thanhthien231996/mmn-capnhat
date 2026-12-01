@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="google" content="notranslate">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>MMN Vẽ 3D – bản 4.48</title>
+<title>MMN Vẽ 3D – bản 4.49</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -462,7 +462,7 @@ body.rbon #updBtn .lb{display:none}body.rbon #updBtn{width:34px;justify-content:
 <body>
 <div class="app">
  <div class="top">
-  <div class="logo"><b>MMN</b><span>Vẽ 3D</span><small>Bản 4.48</small></div>
+  <div class="logo"><b>MMN</b><span>Vẽ 3D</span><small>Bản 4.49</small></div>
   <input id="fname" aria-label="Tên bản vẽ">
   <button class="tb" data-a="new" title="Bản vẽ mới trong tab mới">＋<span class="lb">Mới</span></button>
   <button class="tb" data-a="open" title="Mở bản vẽ .json, hoặc nhập .dae/.obj xuất từ SketchUp">📂<span class="lb">Mở / Nhập</span></button>
@@ -810,7 +810,7 @@ root.MMNGeo={offsetPts,bool2d,polyArea,circle2,rect2,panelGeo,boxToPanel,regionT
 
 </script>
 <script>
-window.MMN_VER="4.48";
+window.MMN_VER="4.49";
 /* MMN Vẽ 3D – giao diện & bộ công cụ kiểu SketchUp */
 {
 'use strict';
@@ -3217,7 +3217,7 @@ function rbLayout(){const L=cmdList();RBC=new Map(L.map(c=>[c.id,c]));RBPATH={};
  RBTABS.forEach(([,,s])=>{if(Array.isArray(s))s.forEach(([,ids])=>ids.forEach(x=>used.add(x.replace('!',''))))});
  for(const [tid,tn,s] of RBTABS){let groups=[];
   if(Array.isArray(s))groups=s.map(([gn,ids])=>[gn,ids]);
-  else if(s.mg){if(s.pre)s.pre.forEach(([gn,ids])=>{groups.push([gn,ids]);ids.forEach(x=>used.add(x.replace('!','')))});s.mg.forEach(i=>{const g=MGROUPS[i];if(!g)return;const ids=g[1].map(x=>'m:'+x[0]).filter(x=>!used.has(x));ids.forEach((x,j)=>{used.add(x)});groups.push([g[0],ids.map((x,j)=>j<2?'!'+x:x)])})}
+  else if(s.mg){if(s.pre)s.pre.forEach(([gn,ids])=>{groups.push([gn,ids]);ids.forEach(x=>used.add(x.replace('!','')))});s.mg.forEach(i=>{const g=MGROUPS[i];if(!g)return;const ids=g[1].map(x=>'m:'+x[0]).filter(x=>!used.has(x)||x==='m:vancong');ids.forEach((x,j)=>{used.add(x)});groups.push([g[0],ids.map((x,j)=>j<2?'!'+x:x)])})}
   else if(s.plug){groups.push(['Tiện ích',['!a:plug','!a:help']]);const p=L.filter(c=>/^pb?:/.test(c.id)).map(c=>c.id);if(p.length)groups.push(['Plugin đã nạp',p]);
    const left=L.filter(c=>/^[mt]:/.test(c.id)&&!used.has(c.id)).map(c=>c.id);if(left.length)groups.push(['Khác',left])}
   else if(s.my){groups.push(['Nút đã ghim',RB.pins.map(x=>'!'+x)]);const rc=RECENT.filter(x=>RBC.has(x)).slice(0,8);if(rc.length)groups.push(['Dùng gần đây',rc])}
@@ -4965,7 +4965,7 @@ addEventListener('beforeunload',()=>{stash();saveLocal()});
 window.MMN={roundCorners,corners2,ebInfo,ebArcFill,openEBS,ebTypes:()=>ebTypes(),temHTML,runLK,lkStats,get LKL(){return LKL},LKG,hingeRun,LKS,moiRay,moiRayDel,openLKS,openCNC,openSim,TSg:()=>TS,vcCreate,vcMeta,vcEdit,VC,temPDF,temCanvas,openRename,RNV,rnApply,rnQuote,openTemDes,temHTML,lapRapHTML,QRM,C128,TEMS:()=>TEMS,skpImport,skpOpen,daeTree,skpPanel,openLedSet,LEDLIB:()=>LEDLIB,led2Plan,openTuLib,tuCreate,tuFit,tuDims,tuPlaceMy,tuSaveSel,MYL:()=>MYL,tuRegen,tuPlan,KC,simParse,SIM,nestSmart,dogGeom,cncTools,LS,ledSimToggle,exportCNC,get world(){return world},hingeDel,hingePlan,ebPanel,openNest,runNest,gcSheet,prodParts,get NEST(){return NEST},nestDXF,zipStore,temHTML,CNC,BLO,ebTotals,applyHole,PN,MT2,MGROUPS,gopTam,catTheo,mongCai,ngamAmDuong,khuDao,boTatCa,nepOffset,taoMat,fixTam,lamMem,loBan,duoiTam,khoaTruc,stretchDo,makeCompUI,MT,gapAt,panelsIn,collectParts,faceToPanel,checkOverlap,PLUG,addPluginCode,SAMPLES,newDoc,switchDoc,closeDoc,get DOCS(){return DOCS},get DI(){return DI},openMenu,menuFor,pasteClip,copySel,flipSel,get M(){return M},get sel(){return sel},get TS(){return TS},get ctx(){return ctx},get cache(){return cache},runLienKet,runDanNep,ganTemUI,findJoints,lkScope,trimKnife,dimTongThe,magicDim,noiNetHo,timCanhHo,khauMenu,toggleSmart,spStart,hitLeaf,cutLeafLine,holeLeaf,rotAx,alignSel,mirCopy,smartThick:()=>smartThick(),cutLeaf,isoToggle,openRAI,raiPrompt,raiCapture,raiMats,mlPlan,LIBM,libDef,lopt,toggleMLib,serSel,placeMine,polysOfData,hwPlan,exportCNC,drillCsv,cutList,leavesOf,deepHit,setTool,rebuild,proj,walk,setView,fit,undo,intersectSel,openImport,makeGroup,C,placeCam};
 }
 
-setTimeout(()=>{try{const t=document.querySelector("#toast");t.textContent="MMN Vẽ 3D – bản 4.48";t.classList.add("show");setTimeout(()=>t.classList.remove("show"),3000)}catch(e){}},600);
+setTimeout(()=>{try{const t=document.querySelector("#toast");t.textContent="MMN Vẽ 3D – bản 4.49";t.classList.add("show");setTimeout(()=>t.classList.remove("show"),3000)}catch(e){}},600);
 </script>
 </body>
 </html>

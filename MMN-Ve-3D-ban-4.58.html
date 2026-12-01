@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="google" content="notranslate">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>MMN Vẽ 3D – bản 4.57</title>
+<title>MMN Vẽ 3D – bản 4.58</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -487,7 +487,7 @@ body.rbon #updBtn .lb{display:none}body.rbon #updBtn{width:34px;justify-content:
 <body>
 <div class="app">
  <div class="top">
-  <div class="logo"><b>MMN</b><span>Vẽ 3D</span><small>Bản 4.57</small></div>
+  <div class="logo"><b>MMN</b><span>Vẽ 3D</span><small>Bản 4.58</small></div>
   <input id="fname" aria-label="Tên bản vẽ">
   <button class="tb" data-a="new" title="Bản vẽ mới trong tab mới">＋<span class="lb">Mới</span></button>
   <button class="tb" data-a="open" title="Mở bản vẽ .json, hoặc nhập .dae/.obj xuất từ SketchUp">📂<span class="lb">Mở / Nhập</span></button>
@@ -835,7 +835,7 @@ root.MMNGeo={offsetPts,bool2d,polyArea,circle2,rect2,panelGeo,boxToPanel,regionT
 
 </script>
 <script>
-window.MMN_VER="4.57";
+window.MMN_VER="4.58";
 /* MMN Vẽ 3D – giao diện & bộ công cụ kiểu SketchUp */
 {
 'use strict';
@@ -5472,6 +5472,137 @@ Object.assign(XDF,{xdong:['Đi ống / luồn dây',[['ot','Loại ống',()=>PI
  {id:'r:xdopedit',n:'Sửa / xoá cửa, cửa sổ, lỗ mở đã đặt',g:'Xây dựng',k:'',fn:()=>setTool('xdopedit'),tip:'Bấm vào cửa trên tường'}])};
  Object.assign(RBSL,{'r:xdnuoc':'Thiết bị nước','r:xdong':'Đi ống / dây','r:xdopedit':'Sửa cửa'});Object.assign(RBIC,{'r:xdnuoc':'🚿','r:xdong':'⌇','r:xdopedit':'✎'});
  const t=RBTABS.find(x=>x[0]==='xd');if(t){const g1=t[2].find(x=>x[0]==='Tường & cửa');if(g1)g1[1].push('r:xdopedit');const g2=t[2].find(x=>x[0]==='Điện');if(g2){g2[0]='Điện & nước';g2[1].push('!r:xdnuoc','!r:xdong')}}try{rbRender()}catch(e){}}
+/* ===== Đợt 4: sân vườn (cây, lát sân, cỏ), cổng, lan can – hàng rào, cầu thang, cao độ tầng ===== */
+Object.assign(XD0,{lvz:0,tt:'tan',tH:0,tRand:true,ct2:'2canh',cH:2000,cP:400,cPat:'dung',rt:'nan',rh:1000,sT:'thang',sH:3300,sW:1000,sR:170,sG:270,sTurn:'trai',sRail:true});
+for(const k in XD0)if(XD[k]===undefined)XD[k]=XD0[k];
+LATSZ.san=['400x400','300x300','500x500','600x600','600x300','200x100','220x110','co'];LATBOX['400x400']=LATBOX['400x400']||6;
+{const p0=xdPt;xdPt=function(e,from){const r=p0(e,from);if(r&&Math.abs(r.z)<1&&+XD.lvz&&['xdwall','xdfloor','xdceil','xdlat','xdthang'].includes(tool))r.z+=+XD.lvz;return r}}
+/* lát xương cá + cỏ cho lát sân */
+{const lm0=xdLatMake;xdLatMake=function(poly,z){if(XD.lt==='san'&&XD.lsz==='co'){const B=xdG();xdSlab(B,poly,[],z,z+30);const A=Math.abs(vuA2(poly))/1e6,id='d'+nid();M.defs[id]={name:'Thảm cỏ',comp:false,type:'Mô hình',g:B.g,xd:{k:'lat',lt:'co',sz:'co',A,N:0,Nf:0,box:null,per:0}};
+   walk().g.i.push({id:nid(),def:id,m:new T.Matrix4().toArray(),mat:xdMat('Cỏ','#6aa84f')});return`Thảm cỏ ${A.toFixed(2)} m²`}
+  if(XD.lp!=='xuongca')return lm0(poly,z);const [tw,th]=xdLatSize(),r=+XD.lr||0,l=tw+r,w=th+r,ang=XD.la==='auto'?Math.PI/4:(+XD.la||0)*Math.PI/180,cu=Math.cos(ang),su=Math.sin(ang);
+  const toF=p=>[p[0]*cu+p[1]*su,-p[0]*su+p[1]*cu],toW=q=>[q[0]*cu-q[1]*su,q[0]*su+q[1]*cu],PF=poly.map(toF);let mnx=1e18,mny=1e18,mxx=-1e18,mxy=-1e18;for(const p of PF){mnx=Math.min(mnx,p[0]);mny=Math.min(mny,p[1]);mxx=Math.max(mxx,p[0]);mxy=Math.max(mxy,p[1])}
+  const ox=(mnx+mxx)/2,oy=(mny+mxy)/2,span=(mxx-mnx+mxy-mny)/w+8,lines=[];let N=0,Nf=0;
+  const mm=Math.ceil(span*w/l)+4;for(let m=-mm;m<=mm;m++)for(let k=-Math.ceil(span);k<=Math.ceil(span);k++){const bx=ox+m*l+k*w,by=oy-m*l+k*w;
+   for(const [x0,x1,y0,y1] of[[bx,bx+tw,by,by+th],[bx,bx+th,by+w,by+w+tw]]){if(x1<mnx-l||x0>mxx+l||y1<mny-l||y0>mxy+l)continue;const cs=[[x0,y0],[x1,y0],[x1,y1],[x0,y1]],inn=cs.filter(c=>vuIn(c,PF)).length;let hit=inn>0||vuIn([(x0+x1)/2,(y0+y1)/2],PF);const segs=[];
+    for(let e=0;e<4;e++){const sg=xdClip(cs[e],cs[(e+1)%4],PF);if(sg.length)hit=true;segs.push(...sg)}if(!hit)continue;N++;if(inn===4)Nf++;lines.push(...segs)}}
+  const B=xdG(),zt=z+(+XD.lk||10);xdSlab(B,poly,[],z,zt);xdAddLines(B.g,lines.map(([a,b])=>[[...toW(a),zt+.4],[...toW(b),zt+.4]]));
+  const A=Math.abs(vuA2(poly))/1e6,Nb=Math.ceil(N*(1+(+XD.lwst||0)/100)),nm=`Gạch xương cá ${tw}×${th}`,id='d'+nid();M.defs[id]={name:nm,comp:false,type:'Mô hình',g:B.g,xd:{k:'lat',lt:XD.lt,sz:tw+'x'+th,A,N:Nb,Nf,box:null,per:0}};
+  walk().g.i.push({id:nid(),def:id,m:new T.Matrix4().toArray(),mat:XD.lt==='san'?xdMat('Gạch sân vườn','#b5654a'):xdMat('Gạch lát','#e9e4da')});return`${nm}: ${A.toFixed(2)} m² · ${Nb} viên (${Nf} nguyên, +${XD.lwst}% hao hụt)`}}
+/* ---- CÂY ---- */
+const TREES=[['tan','Cây tán tròn (bàng, xoài, sấu)',5000],['cau','Cây cau / dừa',6000],['thong','Cây thông / tùng',4500],['bui','Bụi cây, cây bụi thấp',900],['chau','Cây kiểng trong chậu',1200],['tre','Khóm tre / trúc',5000],['chuoi','Cây chuối / lá lớn',3000]];
+function xdSphere(B,cx,cy,cz,r,n){n=n||10;const pr=[];for(let i=0;i<=n/2;i++){const a=-Math.PI/2+Math.PI*i/(n/2);pr.push([r*Math.cos(a),r*Math.sin(a)])}xdLathe(B,pr.map(([rr,z])=>[Math.max(0,rr),z]),cx,cy,n,cz)}
+function xdTreeGeo(tp,H,seed){let s=seed||1;const rnd=()=>{s=(s*16807)%2147483647;return s/2147483647};const T1=xdG(),L1=xdG();
+ if(tp==='tan'){xdLathe(T1,[[0,0],[H*.06,0],[H*.04,H*.5],[0,H*.5]],0,0,10);const R=H*.3;xdSphere(L1,0,0,H*.62,R,12);for(let i=0;i<3;i++){const a=rnd()*6.28,d=R*.55;xdSphere(L1,Math.cos(a)*d,Math.sin(a)*d,H*.55+rnd()*H*.15,R*(.55+rnd()*.2),10)}}
+ else if(tp==='cau'){const n=5;let x=0,y=0,lean=(rnd()-.5)*.08;for(let i=0;i<n;i++){const z0=H*.85*i/n,z1=H*.85*(i+1)/n,r0=H*.025*(1-i/n*.3),r1=H*.025*(1-(i+1)/n*.3);const x1=x+lean*(z1-z0)*(i+1)/n;xdTube(T1,[x,y,z0],[x1,y,z1],(r0+r1)/2,8);x=x1}
+  const top=[x,y,H*.85];for(let k=0;k<9;k++){const a=k*2*Math.PI/9+rnd()*.3,ex=[Math.cos(a),Math.sin(a),0],ey=[-Math.sin(a),Math.cos(a),0];const L=H*.28;
+   xdOBox(L1,top,[ex[0]*.85,ex[1]*.85,.5],ey,[0,0,1],0,L*.5,-H*.03,H*.03,-5,5);const mid=[top[0]+ex[0]*L*.43,top[1]+ex[1]*L*.43,top[2]+L*.25];xdOBox(L1,mid,[ex[0]*.8,ex[1]*.8,-.6],ey,[0,0,1],0,L*.55,-H*.025,H*.025,-5,5)}}
+ else if(tp==='thong'){xdLathe(T1,[[0,0],[H*.04,0],[H*.03,H*.3],[0,H*.3]],0,0,8);for(const [z,r,h] of[[.2,.26,.4],[.42,.2,.35],[.62,.13,.38]])xdLathe(L1,[[0,0],[H*r,0],[0,H*h]],0,0,12,H*z)}
+ else if(tp==='bui'){for(let i=0;i<4;i++){const a=rnd()*6.28,d=H*.35*rnd();xdSphere(L1,Math.cos(a)*d,Math.sin(a)*d,H*.45,H*(.4+rnd()*.15),10)}}
+ else if(tp==='chau'){xdLathe(T1,[[0,0],[H*.14,0],[H*.18,H*.32],[H*.17,H*.34],[0,H*.34]],0,0,16);xdSphere(L1,0,0,H*.66,H*.3,12)}
+ else if(tp==='tre'){for(let i=0;i<9;i++){const a=rnd()*6.28,d=H*.06*rnd(),x=Math.cos(a)*d,y=Math.sin(a)*d,hh=H*(.75+rnd()*.25),lx=x+(rnd()-.5)*H*.15,ly=y+(rnd()-.5)*H*.15;xdTube(T1,[x,y,0],[lx,ly,hh],H*.008,6);xdSphere(L1,lx,ly,hh*.92,H*.1,8)}}
+ else if(tp==='chuoi'){xdLathe(T1,[[0,0],[H*.07,0],[H*.05,H*.55],[0,H*.55]],0,0,10);for(let k=0;k<6;k++){const a=k*Math.PI/3+rnd()*.4,ex=[Math.cos(a),Math.sin(a),0],ey=[-Math.sin(a),Math.cos(a),0];xdOBox(L1,[0,0,H*.55],[ex[0]*.6,ex[1]*.6,.8],ey,[0,0,1],0,H*.5,-H*.1,H*.1,-4,4)}}
+ const gg=G.newGeo(),mk=(g,mat)=>{if(!Object.keys(g.f).length)return;const id='d'+nid();M.defs[id]={name:'·',comp:false,type:'Mô hình',g};gg.i.push({id:nid(),def:id,m:new T.Matrix4().toArray(),mat})};
+ mk(T1.g,tp==='chau'?xdMat('Chậu đất nung','#b5532f'):tp==='tre'?xdMat('Thân tre','#8aa05a'):xdMat('Thân cây','#6b4a2b'));mk(L1.g,tp==='thong'?xdMat('Lá thông','#2f6b3a'):tp==='cau'||tp==='chuoi'?xdMat('Lá cau / chuối','#6aa84f'):xdMat('Tán lá','#4f8a3c'));return gg}
+TOOLS.xdcay={down(e){const r=infer(e,{});if(!r)return;const W=walk(),p=r.p.clone().applyMatrix4(W.inv),t=TREES.find(x=>x[0]===XD.tt)||TREES[0],H0=+XD.tH||t[2],k=XD.tRand?.85+Math.random()*.3:1,H=Math.round(H0*k);snap();
+  const id='d'+nid();M.defs[id]={name:`${t[1].split(' (')[0]} cao ${H}`,comp:false,type:'Mô hình',g:xdTreeGeo(t[0],H,Math.floor(Math.random()*1e6)+1),xd:{k:'cay',tt:t[0]}};W.g.i.push({id:nid(),def:id,m:new T.Matrix4().makeRotationZ(XD.tRand?Math.random()*6.28:0).setPosition(p.x,p.y,p.z).toArray()});endOp(`Đã trồng ${t[1].split(' (')[0].toLowerCase()} cao ${H}`)},
+ up(){},hover(e){TS.xdE=e;clearTemp();const r=infer(e,{});if(!r){hideInf();return}const W=walk(),p=r.p.clone().applyMatrix4(W.inv),t=TREES.find(x=>x[0]===XD.tt)||TREES[0],H=+XD.tH||t[2],R=t[0]==='cau'?H*.25:t[0]==='thong'?H*.26:t[0]==='bui'?H*.6:t[0]==='chau'?H*.3:H*.32;
+  tLine([...Array(24).keys()].map(i=>V(p.x+R*Math.cos(i*Math.PI/12),p.y+R*Math.sin(i*Math.PI/12),p.z).applyMatrix4(W.m)),0x2f9e44,false,true);showInf(e,r,`${t[1]} · cao ≈ ${H} · bấm để trồng (bấm liên tục để trồng nhiều cây)`)}};
+/* ---- LAN CAN / HÀNG RÀO ---- */
+const RAILS=[['nan','Lan can sắt nan đứng'],['ovuong','Lan can sắt ô vuông'],['kinh','Lan can kính cường lực, trụ inox'],['inox','Lan can inox ống ngang'],['tuongrao','Tường rào xây + song sắt'],['cay','Hàng rào cây xanh']];
+function xdRailGeo(pts,tp,H){const F=xdG(),G2=xdG(),S=xdG(),iron=tp==='nan'||tp==='ovuong'||tp==='tuongrao';let nPost=0,nBar=0,L=0;const add=(a,s)=>[a[0],a[1],a[2]+s];
+ for(let i=0;i+1<pts.length;i++){const a=pts[i],b=pts[i+1],d=[b[0]-a[0],b[1]-a[1],b[2]-a[2]],Lh=Math.hypot(d[0],d[1]),len=Math.hypot(...d);if(Lh<1)continue;L+=len;const ex=[d[0]/Lh,d[1]/Lh,0],ey=[-ex[1],ex[0],0],P=(t,z)=>[a[0]+d[0]*t,a[1]+d[1]*t,a[2]+d[2]*t+z];
+  if(tp==='cay'){xdPrism3(G2,[P(0,0),P(1,0),P(1,H),P(0,H)].map(p=>[p[0]-ey[0]*250,p[1]-ey[1]*250,p[2]]),ey,500);continue}
+  if(tp==='tuongrao'){xdPrism3(S,[P(0,0),P(1,0),P(1,600),P(0,600)].map(p=>[p[0]-ey[0]*100,p[1]-ey[1]*100,p[2]]),ey,200);const nP=Math.max(1,Math.ceil(Lh/3000));for(let k=0;k<=nP;k++){if(k===0&&i>0)continue;const c=P(k/nP,0);xdOBox(S,c,ex,ey,[0,0,1],-150,150,-150,150,0,H+150);xdOBox(S,c,ex,ey,[0,0,1],-180,180,-180,180,H+150,H+220);nPost++}
+   const n=Math.floor(Lh/130);for(let k=1;k<n;k++){const t=k/n;if(Math.abs((t*Lh)%(Lh/nP))<170||Math.abs((t*Lh)%(Lh/nP)-Lh/nP)<170)continue;xdOBox(F,P(t,600),ex,ey,[0,0,1],-8,8,-8,8,0,H-600);nBar++}xdTube(F,P(0,H-20),P(1,H-20),20,6);xdTube(F,P(0,700),P(1,700),12,6);continue}
+  const sp=tp==='kinh'?1200:1500,nP=Math.max(1,Math.ceil(Lh/sp));for(let k=0;k<=nP;k++){if(k===0&&i>0)continue;const c=P(k/nP,0);if(tp==='kinh'||tp==='inox')xdTube(F,c,add(c,H),tp==='kinh'?25:21,10);else xdOBox(F,c,ex,ey,[0,0,1],-20,20,-20,20,0,H);nPost++}
+  if(tp==='kinh'||tp==='inox')xdTube(F,P(0,H),P(1,H),25,10);else{const A=P(0,H),B2=P(1,H);xdOBox(F,A,[d[0]/len,d[1]/len,d[2]/len],ey,[0,0,1],0,len,-25,25,-30,0);const A2=P(0,100);xdOBox(F,A2,[d[0]/len,d[1]/len,d[2]/len],ey,[0,0,1],0,len,-15,15,0,20)}
+  if(tp==='kinh'){for(let k=0;k<nP;k++){const c0=P(k/nP+30/Lh,100),c1=P((k+1)/nP-30/Lh,100);xdPrism3(G2,[c0,c1,add(c1,H-180),add(c0,H-180)].map(p=>[p[0]-ey[0]*5,p[1]-ey[1]*5,p[2]]),ey,10)}}
+  else if(tp==='inox'){for(const z of[H*.3,H*.55,H*.8])xdTube(F,P(0,z),P(1,z),10,8)}
+  else{const n=Math.max(1,Math.round(Lh/124));for(let k=1;k<n;k++){const t=k/n,c=P(t,120);xdOBox(F,c,ex,ey,[0,0,1],-7,7,-7,7,0,H-150);nBar++}if(tp==='ovuong')for(const z of[H*.4,H*.7]){const A=P(0,z);xdOBox(F,A,[d[0]/len,d[1]/len,d[2]/len],ey,[0,0,1],0,len,-7,7,-7,7)}}}
+ const gg=G.newGeo(),mk=(g,mat)=>{if(!Object.keys(g.f).length)return;const id='d'+nid();M.defs[id]={name:'·',comp:false,type:'Mô hình',g};gg.i.push({id:nid(),def:id,m:new T.Matrix4().toArray(),mat})};
+ mk(F.g,iron?xdMat('Sắt sơn đen','#2b2b2b'):xdMat('Inox','#c3c8cd'));mk(G2.g,tp==='cay'?xdMat('Hàng rào cây','#3f7a34'):xdMat('Kính','#9fd3e6',.35));mk(S.g,xdMat('Tường rào','#ece8e1'));return{g:gg,L,nPost,nBar}}
+function xdRailMake(pts,tp,H,name){const r=xdRailGeo(pts,tp,H);const t=RAILS.find(x=>x[0]===tp)||RAILS[0],id='d'+nid();M.defs[id]={name:(name||t[1])+` – ${(r.L/1000).toFixed(2)} m`,comp:false,type:'Mô hình',g:r.g,xd:{k:'lancan',rt:tp,L:r.L,nPost:r.nPost,nBar:r.nBar,H}};walk().g.i.push({id:nid(),def:id,m:new T.Matrix4().toArray()});return r}
+function xdLcDone(){const s=TS.xd;TS.xd=null;TS.p1=null;if(!s||s.pts.length<2){clearTemp();return}snap();const pts=s.pts.map(p=>[p.x,p.y,p.z]);if(s.close)pts.push(pts[0]);const H=+XD.rh||1000,r=xdRailMake(pts,XD.rt,H);
+ endOp(`Đã làm ${(RAILS.find(x=>x[0]===XD.rt)||RAILS[0])[1].toLowerCase()} dài ${(r.L/1000).toFixed(2)} m · cao ${H}${r.nPost?' · '+r.nPost+' trụ':''}${r.nBar?' · '+r.nBar+' nan':''}`)}
+TOOLS.xdlc={down(e){const q=xdPipePt(e);if(!q)return;if(!TS.xd){TS.xd={pts:[q.p]};TS.p1=1;return}const s=TS.xd;if(s.pts.length>=3&&s.pts[0].distanceTo(q.p)<20){s.close=1;return xdLcDone()}if(s.pts[s.pts.length-1].distanceTo(q.p)<1)return;s.pts.push(q.p);TS.xdBuf=''},
+ up(){},dbl(){xdLcDone()},hover(e){TS.xdE=e;clearTemp();const q=xdPipePt(e);if(!q){hideInf();return}const W=walk(),s=TS.xd,H=+XD.rh||1000;if(!s){showInf(e,q.r,'Bấm điểm đầu tuyến lan can / hàng rào');return}
+  const pts=[...s.pts,q.p];tLine(pts.map(p=>p.clone().applyMatrix4(W.m)),0x2b2b2b);tLine(pts.map(p=>p.clone().add(V(0,0,H)).applyMatrix4(W.m)),0x2b2b2b,true);let L=0;for(let i=0;i+1<pts.length;i++)L+=pts[i].distanceTo(pts[i+1]);
+  showInf(e,q.r,`${TS.xdBuf?'⌨ '+TS.xdBuf+' ↵ · ':''}tổng ${(L/1000).toFixed(2)} m · cao ${H} · gõ số = dài đoạn · nhấp đúp / Enter = xong · bấm điểm đầu = khép kín`)}};
+/* ---- CỔNG ---- */
+const GATES=[['2canh','Cổng 2 cánh mở quay'],['1canh','Cổng 1 cánh'],['lua','Cổng lùa (trượt)'],['4canh','Cổng 4 cánh xếp']];
+function xdGateGeo(a,b,st){const d=[b[0]-a[0],b[1]-a[1]],Lw=Math.hypot(...d);const ex=[d[0]/Lw,d[1]/Lw,0],ey=[-ex[1],ex[0],0],ez=[0,0,1],z0=a[2]||0,H=+st.cH||2000,P=+st.cP||400,F=xdG(),Pl=xdG();
+ const O=(t)=>[a[0]+ex[0]*t,a[1]+ex[1]*t,z0];for(const t of[-P/2,Lw+P/2]){xdOBox(Pl,O(t),ex,ey,ez,-P/2,P/2,-P/2,P/2,0,H+300);xdOBox(Pl,O(t),ex,ey,ez,-P/2-40,P/2+40,-P/2-40,P/2+40,H+300,H+380);xdOBox(Pl,O(t),ex,ey,ez,-P/4,P/4,-P/4,P/4,H+380,H+480)}
+ const n=st.ct2==='1canh'||st.ct2==='lua'?1:st.ct2==='4canh'?4:2,gap=10,lw=(Lw-gap*(n+1))/n,fr=50;
+ for(let i=0;i<n;i++){const x0=gap+i*(lw+gap),x1=x0+lw,Bx=(u0,u1,v0,v1,w0,w1)=>xdOBox(F,O(0),ex,ey,ez,u0,u1,v0,v1,w0,w1),z1=60,z2=H;
+  Bx(x0,x0+fr,-25,25,z1,z2);Bx(x1-fr,x1,-25,25,z1,z2);Bx(x0+fr,x1-fr,-25,25,z2-fr,z2);Bx(x0+fr,x1-fr,-25,25,z1,z1+fr);Bx(x0+fr,x1-fr,-25,25,(z1+z2)/2-20,(z1+z2)/2+20);
+  if(st.cPat==='ngang'){for(let z=z1+fr+60;z<z2-fr-30;z+=110)Bx(x0+fr,x1-fr,-15,15,z,z+80)}
+  else if(st.cPat==='kin'){Bx(x0+fr,x1-fr,-5,5,z1+fr,(z1+z2)/2-20);const m=Math.max(1,Math.round((lw-2*fr)/120));for(let k=1;k<m;k++){const x=x0+fr+k*(lw-2*fr)/m;Bx(x-8,x+8,-8,8,(z1+z2)/2+20,z2-fr)}}
+  else{const m=Math.max(1,Math.round((lw-2*fr)/120));for(let k=1;k<m;k++){const x=x0+fr+k*(lw-2*fr)/m;Bx(x-9,x+9,-9,9,z1+fr,z2-fr)}}}
+ if(st.ct2==='lua')xdOBox(F,O(0),ex,ey,ez,-P,Lw*2,-15,15,0,8);
+ const gg=G.newGeo(),mk=(g,mat)=>{if(!Object.keys(g.f).length)return;const id='d'+nid();M.defs[id]={name:'·',comp:false,type:'Mô hình',g};gg.i.push({id:nid(),def:id,m:new T.Matrix4().toArray(),mat})};
+ mk(F.g,xdMat('Sắt sơn đen','#2b2b2b'));mk(Pl.g,xdMat('Trụ cổng','#d9d3c7'));return{g:gg,Lw}}
+TOOLS.xdcong={down(e){const q=xdPipePt(e);if(!q)return;if(!TS.xd){TS.xd={pts:[q.p]};TS.p1=1;return}const a=TS.xd.pts[0],b=q.p;TS.xd=null;TS.p1=null;if(a.distanceTo(b)<300)return toast('Cổng quá hẹp');snap();
+  const r=xdGateGeo([a.x,a.y,a.z],[b.x,b.y,b.z],XD),t=GATES.find(x=>x[0]===XD.ct2)||GATES[0],id='d'+nid();M.defs[id]={name:`${t[1]} ${Math.round(r.Lw)}×${XD.cH}`,comp:false,type:'Mô hình',g:r.g,xd:{k:'cong',w:r.Lw}};walk().g.i.push({id:nid(),def:id,m:new T.Matrix4().toArray()});
+  endOp(`Đã làm ${t[1].toLowerCase()} lọt lòng ${Math.round(r.Lw)} × cao ${XD.cH}, trụ ${XD.cP}`)},
+ up(){},hover(e){TS.xdE=e;clearTemp();const q=xdPipePt(e);if(!q){hideInf();return}const W=walk();if(!TS.xd){showInf(e,q.r,'Bấm mép trong trụ cổng thứ nhất');return}const a=TS.xd.pts[0];tLine([a,q.p].map(p=>p.clone().applyMatrix4(W.m)),0xe8590c);tLine([a,q.p].map(p=>p.clone().add(V(0,0,+XD.cH)).applyMatrix4(W.m)),0xe8590c,true);
+  showInf(e,q.r,`${TS.xdBuf?'⌨ '+TS.xdBuf+' ↵ · ':''}lọt lòng cổng ${fmt(a.distanceTo(q.p))} · bấm mép trong trụ thứ hai`)}};
+/* ---- CẦU THANG ---- */
+function xdStairMake(a,dir,st){const H=+st.sH||3300,W=+st.sW||1000,n=Math.max(2,Math.round(H/(+st.sR||170))),rh=H/n,g=+st.sG||270,B=xdG(),z0=a[2],ex=[dir[0],dir[1],0],ey=[-dir[1],dir[0],0],ez=[0,0,1];let railL=[],railR=[];
+ const turn=st.sT==='thang'?0:st.sTurn==='phai'?-1:1,legs=st.sT==='thang'?[n]:[Math.ceil(n/2),n-Math.ceil(n/2)];let O=[a[0],a[1],z0],e1=ex,e2=ey,k=0;
+ for(let li=0;li<legs.length;li++){const m=legs[li];for(let j=0;j<m;j++){const zt=z0+(k+1)*rh;xdOBox(B,O,e1,e2,ez,j*g,(j+1)*g,-W/2,W/2,Math.max(z0,zt-rh-150),zt);
+   railL.push([O[0]+e1[0]*(j+.5)*g+e2[0]*(W/2-40),O[1]+e1[1]*(j+.5)*g+e2[1]*(W/2-40),zt]);railR.push([O[0]+e1[0]*(j+.5)*g-e2[0]*(W/2-40),O[1]+e1[1]*(j+.5)*g-e2[1]*(W/2-40),zt]);k++}
+  if(li<legs.length-1){const zt=z0+k*rh,run=m*g;const LO=[O[0]+e1[0]*run,O[1]+e1[1]*run,0];const LD=st.sT==='U'?2*W+100:W;xdOBox(B,[LO[0],LO[1],0],e1,e2,ez,0,W,turn>0?-W/2:-(LD-W/2),turn>0?LD-W/2:W/2,zt-150,zt);
+   const ne1=st.sT==='U'?[-e1[0],-e1[1],0]:[e2[0]*turn,e2[1]*turn,0],ne2=st.sT==='U'?[-e2[0],-e2[1],0]:[-e1[0]*turn,-e1[1]*turn,0];
+   O=st.sT==='U'?[LO[0]+e2[0]*turn*(W+100),LO[1]+e2[1]*turn*(W+100),zt]:[LO[0]+e1[0]*W/2+e2[0]*turn*W/2,LO[1]+e1[1]*W/2+e2[1]*turn*W/2,zt];if(st.sT==='U')O=[O[0],O[1],zt];
+   railL.push([LO[0]+e2[0]*(W/2-40),LO[1]+e2[1]*(W/2-40),zt]);railR.push([LO[0]-e2[0]*(W/2-40),LO[1]-e2[1]*(W/2-40),zt]);e1=ne1;e2=ne2;O=[O[0],O[1],z0]}}
+ const gg=G.newGeo(),id0='d'+nid();M.defs[id0]={name:'Bậc thang',comp:false,type:'Mô hình',g:B.g};gg.i.push({id:nid(),def:id0,m:new T.Matrix4().toArray(),mat:xdMat('Bậc thang đá','#d6d0c4')});
+ if(st.sRail){for(const rl of[railL,railR]){if(rl.length<2)continue;const r=xdRailGeo(rl,'nan',900);const id='d'+nid();M.defs[id]={name:'Lan can cầu thang',comp:false,type:'Mô hình',g:r.g,xd:{k:'lancan',rt:'nan',L:r.L,nPost:r.nPost,nBar:r.nBar,H:900}};gg.i.push({id:nid(),def:id,m:new T.Matrix4().toArray()})}}
+ return{g:gg,n,rh,g:gg,run:n*g}}
+TOOLS.xdthang={down(e){const r=xdPt(e,TS.xd?TS.xd.pts[0]:null);if(!r)return;if(!TS.xd){TS.xd={pts:[r.q],z:r.z};TS.p1=1;return}const a=TS.xd.pts[0],z=TS.xd.z,d=[r.q[0]-a[0],r.q[1]-a[1]],l=Math.hypot(...d);TS.xd=null;TS.p1=null;if(l<10)return;snap();
+  const s=xdStairMake([a[0],a[1],z],[d[0]/l,d[1]/l],XD),id='d'+nid();M.defs[id]={name:`Cầu thang ${XD.sT==='thang'?'thẳng':'chữ '+XD.sT} ${s.n} bậc`,comp:false,type:'Mô hình',g:s.g,xd:{k:'thang',n:s.n}};walk().g.i.push({id:nid(),def:id,m:new T.Matrix4().toArray()});
+  endOp(`Đã dựng cầu thang ${s.n} bậc · cao bậc ${s.rh.toFixed(0)} · mặt bậc ${XD.sG} · rộng ${XD.sW}${XD.sRail?' · có lan can':''}`)},
+ up(){},hover(e){TS.xdE=e;clearTemp();const r=xdPt(e,TS.xd?TS.xd.pts[0]:null);if(!r){hideInf();return}const n=Math.max(2,Math.round((+XD.sH||3300)/(+XD.sR||170)));if(!TS.xd){showInf(e,r.r,`Cầu thang ${n} bậc · bấm điểm chân bậc đầu (giữa bề rộng)`);return}
+  const a=TS.xd.pts[0],d=[r.q[0]-a[0],r.q[1]-a[1]],l=Math.hypot(...d)||1,u=[d[0]/l,d[1]/l],v=[-u[1],u[0]],W2=(+XD.sW||1000)/2,run=(XD.sT==='thang'?n:Math.ceil(n/2))*(+XD.sG||270);
+  tLine([[a[0]+v[0]*W2,a[1]+v[1]*W2],[a[0]+v[0]*W2+u[0]*run,a[1]+v[1]*W2+u[1]*run],[a[0]-v[0]*W2+u[0]*run,a[1]-v[1]*W2+u[1]*run],[a[0]-v[0]*W2,a[1]-v[1]*W2]].map(q=>xdW(q,TS.xd.z)),0xe8590c,false,true);showInf(e,r.r,`Bấm hướng đi lên · vế 1 dài ${fmt(run)}`)}};
+/* ---- đèn sân vườn ---- */
+DV.push(['dentru','Đèn trụ sân vườn','g',0,'post',[200,2500,200],'dien'],['dennam','Đèn nấm sân vườn','g',0,'mush',[250,600,250],'dien'],['ghe','Ghế đá sân vườn','g',0,'bench',[1500,450,450],'nuoc']);
+{const dg0=xdDevGeo;xdDevGeo=function(k){const d=DV.find(x=>x[0]===k);if(!d||!['post','mush','bench'].includes(d[4]))return dg0(k);const B=xdG(),K=xdG(),[w,h,dp]=d[5];
+  if(d[4]==='post'){xdLathe(B,[[0,0],[90,0],[90,60],[40,80],[35,h-300],[0,h-300]],0,0,16);xdLathe(K,[[0,h-300],[110,h-280],[110,h-80],[130,h-60],[0,h]],0,0,16)}
+  else if(d[4]==='mush'){xdLathe(B,[[0,0],[60,0],[35,40],[35,h-120],[0,h-120]],0,0,16);xdLathe(K,[[0,h-130],[w/2,h-90],[w/2*.6,h-30],[0,h]],0,0,20)}
+  else{xdBx(B,-w/2,w/2,-dp/2,dp/2,h-80,h);for(const x of[-w/2+150,w/2-150])xdBx(B,x-60,x+60,-dp/2+40,dp/2-40,0,h-80)}
+  const gg=G.newGeo(),mk=(g,mat)=>{if(!Object.keys(g.f).length)return;const id='d'+nid();M.defs[id]={name:'·',comp:false,type:'Mô hình',g};gg.i.push({id:nid(),def:id,m:new T.Matrix4().toArray(),mat})};
+  mk(B.g,d[4]==='bench'?xdMat('Đá granite','#9a9a96'):xdMat('Sắt sơn đen','#2b2b2b'));mk(K.g,xdMat('Chụp đèn','#fffbe6'));const id='d'+nid();M.defs[id]={name:d[1],comp:true,type:'Mô hình',g:gg,xd:{k:'dien',dv:k}};return id}}
+/* ---- bảng, khối lượng, ribbon ---- */
+XDTOOLS.push('xdcay','xdlc','xdcong','xdthang');
+const lvRow=['lvz','Cao độ tầng làm việc (mm)','n'];XDF.xdwall[1].push(lvRow);XDF.xdfloor[1].push(lvRow);XDF.xdceil[1].push(lvRow);
+{const lr=XDF.xdlat[1].find(r=>r[0]==='lt');lr[2]=[['gach','Gạch trong nhà'],['go','Sàn gỗ'],['san','Gạch / đá sân vườn, cỏ']];const lp=XDF.xdlat[1].find(r=>r[0]==='lp');lp[2]=[['thang','Thẳng hàng'],['sole2','So le 1/2'],['sole3','So le 1/3'],['cheo','Chéo 45°'],['xuongca','Xương cá']];
+ const ls=XDF.xdlat[1].find(r=>r[0]==='lsz');ls[2]=()=>[...LATSZ[XD.lt].map(s=>[s,s==='co'?'Thảm cỏ (không ron)':s.replace('x','×')]),['tuy','Tuỳ chỉnh…']];XDF.xdlat[1].push(lvRow)}
+Object.assign(XDF,{xdcay:['Cây xanh',[['tt','Loại cây',()=>TREES.map(t=>[t[0],t[1]])],['tH','Cao cây (0 = mặc định)','n'],['tRand','Ngẫu nhiên cao / xoay','sel']]],
+ xdlc:['Lan can / hàng rào',[['rt','Kiểu',()=>RAILS.map(r=>[r[0],r[1]])],['rh','Chiều cao','n']]],
+ xdcong:['Cổng',[['ct2','Kiểu cổng',()=>GATES.map(g=>[g[0],g[1]])],['cPat','Kiểu nan',[['dung','Nan đứng'],['ngang','Lam ngang (hiện đại)'],['kin','Nửa kín – nửa nan']]],['cH','Cao cánh cổng','n'],['cP','Cạnh trụ cổng','n']]],
+ xdthang:['Cầu thang',[['sT','Kiểu',[['thang','Thẳng 1 vế'],['L','Chữ L (chiếu nghỉ giữa)'],['U','Chữ U (quay đầu)']]],['sTurn','Rẽ',[['trai','Rẽ trái'],['phai','Rẽ phải']],()=>XD.sT!=='thang'],['sH','Cao tầng (sàn – sàn)','n'],['sW','Rộng vế thang','n'],['sR','Cao bậc mong muốn','n'],['sG','Mặt bậc','n'],['sRail','Lan can 2 bên','sel'],lvRow]]});
+if(XDF.xdlat[1].findIndex(r=>r[0]==='lt')>=0&&XD.lt==='san'&&!LATSZ.san.includes(XD.lsz))XD.lsz='400x400';
+HINT.xdcay='Cây: chọn loại ở bảng trái, bấm để trồng (bấm liên tục để trồng nhiều cây)';HINT.xdlc='Lan can / hàng rào: bấm các điểm tuyến · gõ số = dài · nhấp đúp = xong';HINT.xdcong='Cổng: bấm mép trong 2 trụ cổng';HINT.xdthang='Cầu thang: bấm chân bậc đầu, rồi bấm hướng đi lên';
+document.addEventListener('keydown',e=>{if(!['xdlc','xdcong'].includes(tool)||e.ctrlKey||e.metaKey||e.altKey)return;const tg=e.target;if(tg&&tg.matches&&tg.matches('input,textarea,select'))return;const k=e.key,b=TS.xdBuf||'';let h=false;
+ if(/^[0-9.,]$/.test(k)&&TS.xd){TS.xdBuf=b+k;h=true}else if(k==='Backspace'&&b){TS.xdBuf=b.slice(0,-1);h=true}else if(k==='Backspace'&&TS.xd&&TS.xd.pts){TS.xd.pts.pop();if(!TS.xd.pts.length){TS.xd=null;TS.p1=null}h=true}
+ else if(k==='Enter'){h=true;if(b&&TS.xdE&&TS.xd){if(tool==='xdcong')TOOLS.xdcong.down(TS.xdE);else{const q=xdPipePt(TS.xdE);if(q)TS.xd.pts.push(q.p)}TS.xdBuf=''}else if(tool==='xdlc')xdLcDone()}else if(k==='Escape'){if(b)TS.xdBuf='';else{TS.xd=null;TS.p1=null;clearTemp()}h=true}
+ if(!h)return;e.preventDefault();e.stopPropagation();if(TS.xdE)TOOLS[tool].hover(TS.xdE)},true);
+{const q2=xdQty;xdQty=function(){const W=walk(),lc={},cay={},cong=[],thang=[];const go=g=>{for(const ins of g.i){if(ins.h)continue;const d=M.defs[ins.def];if(!d)continue;const x=d.xd;
+  if(x&&x.k==='lancan'){const t=(RAILS.find(r=>r[0]===x.rt)||RAILS[0])[1];const o=lc[t]||(lc[t]={L:0,p:0,b:0});o.L+=x.L;o.p+=x.nPost;o.b+=x.nBar}else if(x&&x.k==='cay'){const t=(TREES.find(r=>r[0]===x.tt)||TREES[0])[1];cay[t]=(cay[t]||0)+1}else if(x&&x.k==='cong')cong.push(d.name);else if(x&&x.k==='thang')thang.push(d.name);
+  if(d.g&&d.g.i&&d.g.i.length&&!(x&&['dien','mai','ong','lancan','cay','cong'].includes(x.k)))go(d.g)}};go(W.g);
+ const add=[...Object.entries(lc).map(([k,o])=>[k,`${(o.L/1000).toFixed(2)} m${o.p?' · '+o.p+' trụ':''}${o.b?' · '+o.b+' nan':''}`]),...Object.entries(cay).map(([k,n])=>[k,n+' cây']),...cong.map(c=>[c,'1 bộ']),...thang.map(c=>[c,'1 cầu thang'])];
+ const ib=UIAPI.inputbox;UIAPI.inputbox=(P,D,T,L)=>{UIAPI.inputbox=ib;return ib(P.concat(add.map(a=>a[0])),D.concat(add.map(a=>a[1])),T,L)};q2()}}
+{const rs5=rbSpecial;rbSpecial=function(){return rs5().concat([
+ {id:'r:xdcay',n:'Trồng cây – tán tròn, cau dừa, thông, bụi, cây chậu, tre, chuối',g:'Sân vườn',k:'',fn:()=>setTool('xdcay'),tip:'Bấm để trồng cây, tự đổi cao / xoay ngẫu nhiên cho tự nhiên'},
+ {id:'r:xdsan2',n:'Lát sân vườn – gạch Terrazzo, gạch tàu, đá, gạch block xương cá, thảm cỏ',g:'Sân vườn',k:'',fn:()=>{XD.lt='san';if(!LATSZ.san.includes(XD.lsz))XD.lsz='400x400';xdSave();setTool('xdlat')},tip:'Bấm các điểm vẽ vùng sân rồi nhấp đúp'},
+ {id:'r:xdcong',n:'Cổng sắt – 1, 2, 4 cánh, cổng lùa, trụ cổng',g:'Sân vườn',k:'',fn:()=>setTool('xdcong'),tip:'Bấm mép trong 2 trụ cổng'},
+ {id:'r:xdlc',n:'Lan can sắt, kính, inox – tường rào, hàng rào cây',g:'Sân vườn',k:'',fn:()=>setTool('xdlc'),tip:'Bấm các điểm tuyến lan can / hàng rào'},
+ {id:'r:xdthang',n:'Cầu thang – thẳng, chữ L, chữ U, có lan can',g:'Xây dựng',k:'',fn:()=>setTool('xdthang'),tip:'Bấm chân bậc đầu rồi hướng đi lên'},
+ {id:'r:xddensv',n:'Đèn sân vườn, ghế đá',g:'Sân vườn',k:'',fn:()=>{XD.dcat='dien';XD.dv='dentru';xdSave();setTool('xddien')},tip:'Đèn trụ, đèn nấm, ghế đá'}])};
+ Object.assign(RBSL,{'r:xdcay':'Cây xanh','r:xdsan2':'Lát sân / cỏ','r:xdcong':'Cổng','r:xdlc':'Lan can / rào','r:xdthang':'Cầu thang','r:xddensv':'Đèn sân vườn'});Object.assign(RBIC,{'r:xdcay':'🌳','r:xdsan2':'▦','r:xdcong':'⛩','r:xdlc':'┼','r:xdthang':'▟','r:xddensv':'💡'});
+ const ti=RBTABS.findIndex(t=>t[0]==='xd');RBTABS.splice(ti+1,0,['sv','Sân vườn',[['Cây & sân',['!r:xdcay','!r:xdsan2']],['Cổng & rào',['!r:xdcong','!r:xdlc']],['Tiện ích',['!r:xddensv']]]]);
+ const t=RBTABS[ti];const g=t[2].find(x=>x[0]==='Cột & lát');if(g)g[1].push('!r:xdthang');try{rbRender()}catch(e){}}
 
 /* ===== Ván uốn cong v3 – vẽ theo khung / theo nét vẽ / theo khối, kèm xương dưỡng & tấm bịt ===== */
 const VU0={mode:'khung',R:150,t:17,H:720,two:false,tIn:6,gap:0,off:0,nE:1,pos:'trong',met:'xe',skinAuto:true,skin:2.5,kwNest:false,kw:3,ks:0,ext:0.3,cap:'none',capPos:'trong',rib:true,ribGap:400,ribTAuto:true,ribT:17,ribW:80,ribD:100,slot:true,slotX:0.2,ribMat:'go',ribAl:5,ribR:10,fold:false,dark:false};
@@ -5756,10 +5887,10 @@ function routeFiles(fs){const L=[...fs];const cad=L.find(f=>/\.(dxf|pdf|dwg)$/i.
 addEventListener('dragover',e=>{e.preventDefault()});addEventListener('drop',e=>{e.preventDefault();if(e.dataTransfer&&e.dataTransfer.files.length)routeFiles(e.dataTransfer.files)});
 document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&(e.key==='PageDown'||e.key==='PageUp')){e.preventDefault();switchDoc((DI+(e.key==='PageDown'?1:DOCS.length-1))%DOCS.length)}if(e.altKey&&/^[1-9]$/.test(e.key)){e.preventDefault();switchDoc(+e.key-1)}});
 addEventListener('beforeunload',()=>{stash();saveLocal()});
-window.MMN={roundCorners,corners2,ebInfo,ebArcFill,openEBS,ebTypes:()=>ebTypes(),temHTML,runLK,lkStats,get LKL(){return LKL},LKG,hingeRun,LKS,moiRay,moiRayDel,openLKS,openCNC,openSim,xdAuto,xdLatMake,xdMaiMake,xdRect,xdRects,xdTube,PIPES,xdHouseAt,xdRoomAny,xdColGeo,xdDevGeo,DV,NGOI,impDXF,impPDF,impVote,impNum,XD,xdWallMake,xdRooms,xdSlabCreate,xdQty,xdWallGeo,xdOpModel,xdRegen,VU,vuMake,vuFillet,vuOff,vuKhung,vuProfile,vuSolid,vuCommit,vuApply,vuNetSpec,vuChain,TSg:()=>TS,vcCreate,vcMeta,vcEdit,VC,temPDF,temCanvas,openRename,RNV,rnApply,rnQuote,openTemDes,temHTML,lapRapHTML,QRM,C128,TEMS:()=>TEMS,skpImport,skpOpen,daeTree,skpPanel,openLedSet,LEDLIB:()=>LEDLIB,led2Plan,openTuLib,tuCreate,tuFit,tuDims,tuPlaceMy,tuSaveSel,MYL:()=>MYL,tuRegen,tuPlan,KC,simParse,SIM,nestSmart,dogGeom,cncTools,LS,ledSimToggle,exportCNC,get world(){return world},hingeDel,hingePlan,ebPanel,openNest,runNest,gcSheet,prodParts,get NEST(){return NEST},nestDXF,zipStore,temHTML,CNC,BLO,ebTotals,applyHole,PN,MT2,MGROUPS,gopTam,catTheo,mongCai,ngamAmDuong,khuDao,boTatCa,nepOffset,taoMat,fixTam,lamMem,loBan,duoiTam,khoaTruc,stretchDo,makeCompUI,MT,gapAt,panelsIn,collectParts,faceToPanel,checkOverlap,PLUG,addPluginCode,SAMPLES,newDoc,switchDoc,closeDoc,get DOCS(){return DOCS},get DI(){return DI},openMenu,menuFor,pasteClip,copySel,flipSel,get M(){return M},get sel(){return sel},get TS(){return TS},get ctx(){return ctx},get cache(){return cache},runLienKet,runDanNep,ganTemUI,findJoints,lkScope,trimKnife,dimTongThe,magicDim,noiNetHo,timCanhHo,khauMenu,toggleSmart,spStart,hitLeaf,cutLeafLine,holeLeaf,rotAx,alignSel,mirCopy,smartThick:()=>smartThick(),cutLeaf,isoToggle,openRAI,raiPrompt,raiCapture,raiMats,mlPlan,LIBM,libDef,lopt,toggleMLib,serSel,placeMine,polysOfData,hwPlan,exportCNC,drillCsv,cutList,leavesOf,deepHit,setTool,rebuild,proj,walk,setView,fit,undo,intersectSel,openImport,makeGroup,C,placeCam};
+window.MMN={roundCorners,corners2,ebInfo,ebArcFill,openEBS,ebTypes:()=>ebTypes(),temHTML,runLK,lkStats,get LKL(){return LKL},LKG,hingeRun,LKS,moiRay,moiRayDel,openLKS,openCNC,openSim,xdAuto,xdLatMake,xdMaiMake,xdTreeGeo,xdRailMake,xdGateGeo,xdStairMake,TREES,xdRect,xdRects,xdTube,PIPES,xdHouseAt,xdRoomAny,xdColGeo,xdDevGeo,DV,NGOI,impDXF,impPDF,impVote,impNum,XD,xdWallMake,xdRooms,xdSlabCreate,xdQty,xdWallGeo,xdOpModel,xdRegen,VU,vuMake,vuFillet,vuOff,vuKhung,vuProfile,vuSolid,vuCommit,vuApply,vuNetSpec,vuChain,TSg:()=>TS,vcCreate,vcMeta,vcEdit,VC,temPDF,temCanvas,openRename,RNV,rnApply,rnQuote,openTemDes,temHTML,lapRapHTML,QRM,C128,TEMS:()=>TEMS,skpImport,skpOpen,daeTree,skpPanel,openLedSet,LEDLIB:()=>LEDLIB,led2Plan,openTuLib,tuCreate,tuFit,tuDims,tuPlaceMy,tuSaveSel,MYL:()=>MYL,tuRegen,tuPlan,KC,simParse,SIM,nestSmart,dogGeom,cncTools,LS,ledSimToggle,exportCNC,get world(){return world},hingeDel,hingePlan,ebPanel,openNest,runNest,gcSheet,prodParts,get NEST(){return NEST},nestDXF,zipStore,temHTML,CNC,BLO,ebTotals,applyHole,PN,MT2,MGROUPS,gopTam,catTheo,mongCai,ngamAmDuong,khuDao,boTatCa,nepOffset,taoMat,fixTam,lamMem,loBan,duoiTam,khoaTruc,stretchDo,makeCompUI,MT,gapAt,panelsIn,collectParts,faceToPanel,checkOverlap,PLUG,addPluginCode,SAMPLES,newDoc,switchDoc,closeDoc,get DOCS(){return DOCS},get DI(){return DI},openMenu,menuFor,pasteClip,copySel,flipSel,get M(){return M},get sel(){return sel},get TS(){return TS},get ctx(){return ctx},get cache(){return cache},runLienKet,runDanNep,ganTemUI,findJoints,lkScope,trimKnife,dimTongThe,magicDim,noiNetHo,timCanhHo,khauMenu,toggleSmart,spStart,hitLeaf,cutLeafLine,holeLeaf,rotAx,alignSel,mirCopy,smartThick:()=>smartThick(),cutLeaf,isoToggle,openRAI,raiPrompt,raiCapture,raiMats,mlPlan,LIBM,libDef,lopt,toggleMLib,serSel,placeMine,polysOfData,hwPlan,exportCNC,drillCsv,cutList,leavesOf,deepHit,setTool,rebuild,proj,walk,setView,fit,undo,intersectSel,openImport,makeGroup,C,placeCam};
 }
 
-setTimeout(()=>{try{const t=document.querySelector("#toast");t.textContent="MMN Vẽ 3D – bản 4.57";t.classList.add("show");setTimeout(()=>t.classList.remove("show"),3000)}catch(e){}},600);
+setTimeout(()=>{try{const t=document.querySelector("#toast");t.textContent="MMN Vẽ 3D – bản 4.58";t.classList.add("show");setTimeout(()=>t.classList.remove("show"),3000)}catch(e){}},600);
 </script>
 </body>
 </html>

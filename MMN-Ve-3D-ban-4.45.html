@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="google" content="notranslate">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>MMN Vẽ 3D – bản 4.44</title>
+<title>MMN Vẽ 3D – bản 4.45</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -445,7 +445,7 @@ body.rbon #updBtn .lb{display:none}body.rbon #updBtn{width:34px;justify-content:
 <body>
 <div class="app">
  <div class="top">
-  <div class="logo"><b>MMN</b><span>Vẽ 3D</span><small>Bản 4.44</small></div>
+  <div class="logo"><b>MMN</b><span>Vẽ 3D</span><small>Bản 4.45</small></div>
   <input id="fname" aria-label="Tên bản vẽ">
   <button class="tb" data-a="new" title="Bản vẽ mới trong tab mới">＋<span class="lb">Mới</span></button>
   <button class="tb" data-a="open" title="Mở bản vẽ .json, hoặc nhập .dae/.obj xuất từ SketchUp">📂<span class="lb">Mở / Nhập</span></button>
@@ -793,7 +793,7 @@ root.MMNGeo={offsetPts,bool2d,polyArea,circle2,rect2,panelGeo,boxToPanel,regionT
 
 </script>
 <script>
-window.MMN_VER="4.44";
+window.MMN_VER="4.45";
 /* MMN Vẽ 3D – giao diện & bộ công cụ kiểu SketchUp */
 {
 'use strict';
@@ -3461,7 +3461,7 @@ TOOLS.ebpaint={
 HINT.ebpaint='Dán cạnh: bấm vào cạnh tấm để dán loại nẹp đang chọn · Shift+bấm bỏ nẹp · Ctrl+bấm dán cả 4 cạnh · Alt+bấm hút loại nẹp · chọn loại nẹp ở bảng Dán cạnh';
 
 /* ====== XẾP TẤM (nesting) · G-code · DXF xếp sẵn · in tem ====== */
-const CNC={rapid:12000,sw:2440,sh:1220,m:10,gap:12,rot:true,dao:6,feed:9000,plg:2500,rpm:18000,step:9,over:.3,safe:15,z0:'top',tabs:true,tabA:.08,tabH:2,tabL:10,atc:true,drills:'5,8,15,35',feedD:3000,rpmD:6000,ramp:40,flip:true,tem:'70x50'};
+const CNC={rapid:12000,sw:2440,sh:1220,m:10,gap:12,rot:true,dao:6,feed:9000,plg:2500,rpm:18000,step:9,over:.3,safe:15,z0:'top',tabs:true,tabA:.08,tabH:2,tabL:10,atc:true,drills:'5,8,15,35',feedD:3000,rpmD:6000,ramp:40,flip:true,tem:'60x40'};
 try{Object.assign(CNC,JSON.parse(localStorage.getItem('mmn.cnc')||'{}'))}catch(e){}if(CNC.cmtv!==2){CNC.cmt='none';CNC.cmtv=2}
 const cncSave=()=>{try{localStorage.setItem('mmn.cnc',JSON.stringify(CNC))}catch(e){}};
 /* ---- hình học 2D ---- */
@@ -4587,7 +4587,12 @@ const temDef=()=>{const[w,h]=String(CNC.tem||'80x50').split('x').map(Number);con
  {k:'t',x:2,y:1.5,w:TW,h:7,fs:6,b:1,t:'{ma}'},{k:'t',x:2,y:8.5,w:TW,h:4.5,fs:3.2,b:1,t:'{ten}'},{k:'t',x:2,y:13,w:TW,h:5,fs:3.9,b:1,t:'{kt}'},{k:'t',x:2,y:18.2,w:TW,h:3.4,fs:2.5,t:'{vl} {mavl}'},
  {k:'t',x:2,y:21.6,w:TW,h:3.4,fs:2.4,t:'Nẹp: {canh} {macanh}'},{k:'t',x:2,y:25,w:TW,h:3.4,fs:2.4,t:'{phong} › {tu}'},{k:'s',x:W-32,y:1.5,w:30,h:H*.48},
  {k:'q',x:2,y:H-20.5,s:16,t:'{qr}'},{k:'b',x:20,y:H-19,w:W-22,h:10,t:'{ma}',hr:1},{k:'t',x:20,y:H-8.5,w:W-22,h:3.4,fs:2.4,b:1,t:'{matb} {ngang}'},{k:'l',x:2,y:H-4.2,w:W-4,h:.2},{k:'t',x:2,y:H-3.8,w:W-4,h:3.2,fs:2.2,t:'{ct} · Tờ {to} · {stt}'}]}};
-let TEMS=null;try{TEMS=JSON.parse(localStorage.getItem('mmn.tems')||'null')}catch(e){}if(!TEMS||!TEMS.list||!TEMS.list.length){const d=temDef();TEMS={cur:d.id,list:[d]}}
+const temDef60=()=>({id:'t60'+Date.now(),std60:1,n:'Tem chuẩn 60×40',w:60,h:40,el:[
+ {k:'t',x:1.5,y:1,w:34.5,h:5.5,fs:4.8,b:1,t:'{ma}'},{k:'t',x:1.5,y:6.5,w:34.5,h:3.6,fs:2.8,b:1,t:'{ten}'},{k:'t',x:1.5,y:10.2,w:34.5,h:4,fs:3.2,b:1,t:'{kt}'},
+ {k:'t',x:1.5,y:14.3,w:34.5,h:3,fs:2.2,t:'{vl} {mavl}'},{k:'t',x:1.5,y:17.3,w:34.5,h:3,fs:2.1,t:'Nẹp: {canh} {macanh}'},{k:'t',x:1.5,y:20.3,w:34.5,h:3,fs:2.1,t:'{phong} › {tu}'},
+ {k:'s',x:37,y:1.5,w:21.5,h:18},{k:'q',x:1.5,y:23.6,s:13,t:'{qr}'},{k:'b',x:16,y:24,w:42.5,h:8.5,t:'{ma}',hr:1},{k:'t',x:16,y:32.7,w:42.5,h:2.8,fs:2,b:1,t:'{matb} {ngang}'},
+ {k:'l',x:1.5,y:36.6,w:57,h:.2},{k:'t',x:1.5,y:36.9,w:57,h:2.8,fs:1.9,t:'{ct} · Tờ {to} · {stt}'}]});
+let TEMS=null;try{TEMS=JSON.parse(localStorage.getItem('mmn.tems')||'null')}catch(e){}if(!TEMS||!TEMS.list||!TEMS.list.length){const d=temDef60();TEMS={cur:d.id,list:[d]}}else if(!TEMS.list.some(t=>t.std60)){const d=temDef60();TEMS.list.unshift(d);TEMS.cur=d.id;try{localStorage.setItem('mmn.tems',JSON.stringify(TEMS))}catch(e){}}
 const temSave=()=>{try{localStorage.setItem('mmn.tems',JSON.stringify(TEMS));localStorage.setItem('mmn.temi',JSON.stringify(TEMI))}catch(e){}};
 const temCur=()=>TEMS.list.find(t=>t.id===TEMS.cur)||TEMS.list[0];
 function temParts(){const N=NEST||runNest();const out=[];if(!N)return out;let tot=0;for(const g of N.G)for(const S of g.sheets)tot+=S.pl.length;for(const g of N.G)for(const S of g.sheets)S.pl.forEach((pl,k)=>out.push({p:pl.p,S,k,n:S.pl.length,tot}));return out}
@@ -4682,7 +4687,7 @@ function openTemDes(){let el=$('#temdes');if(!el){el=document.createElement('div
     <div class="ng" style="margin-top:8px">Mã vật liệu</div>${(M.mats||[]).filter(m=>xs.some(x=>x.p.mat===m.n)).map(m=>`<label class="nf"><span>${esc(m.n)}</span><input data-mc="${m.id}" value="${esc(m.code||'')}" style="width:120px"><em></em></label>`).join('')||'<p class="mute" style="font-size:12px">—</p>'}
    </details></aside></div>`;
   const T2=temCur();$('#tdX').onclick=close;$('#tdT').onchange=e2=>{TEMS.cur=e2.target.value;si=null;temSave();render()};
-  $('#tdNew').onclick=()=>{const d=temDef();TEMS.list.push(d);TEMS.cur=d.id;si=null;temSave();render()};$('#tdDup').onclick=()=>{const d=clone(T2);d.id='t'+Date.now();d.n+=' (bản sao)';TEMS.list.push(d);TEMS.cur=d.id;temSave();render()};
+  $('#tdNew').onclick=()=>{const d=temCur().w===60&&temCur().h===40?temDef60():temDef();TEMS.list.push(d);TEMS.cur=d.id;si=null;temSave();render()};$('#tdDup').onclick=()=>{const d=clone(T2);d.id='t'+Date.now();d.n+=' (bản sao)';TEMS.list.push(d);TEMS.cur=d.id;temSave();render()};
   $('#tdRen').onclick=async()=>{const v=await UIAPI.inputbox(['Tên mẫu tem'],[T2.n],'Đổi tên');if(v&&v[0]){T2.n=String(v[0]);temSave();render()}};const dl=$('#tdDel');if(dl)dl.onclick=()=>{if(!confirm('Xoá mẫu tem "'+T2.n+'"?'))return;TEMS.list=TEMS.list.filter(t=>t!==T2);TEMS.cur=TEMS.list[0].id;si=null;temSave();render()};
   $('#tdW').onchange=e2=>{T2.w=Math.max(20,+e2.target.value||T2.w);temSave();render()};$('#tdH').onchange=e2=>{T2.h=Math.max(15,+e2.target.value||T2.h);temSave();render()};
   $('#tdPart').onchange=e2=>{pi=+e2.target.value||0;render()};$('#tdZ').oninput=e2=>{zoom=+e2.target.value;try{localStorage.setItem('mmn.temz',zoom)}catch(er){}$('#tdStage').style.transform=`scale(${zoom/3.78})`};
@@ -4762,7 +4767,7 @@ addEventListener('beforeunload',()=>{stash();saveLocal()});
 window.MMN={roundCorners,corners2,ebInfo,ebArcFill,openEBS,ebTypes:()=>ebTypes(),temHTML,runLK,lkStats,get LKL(){return LKL},LKG,hingeRun,LKS,moiRay,moiRayDel,openLKS,openCNC,openSim,openTemDes,temHTML,lapRapHTML,QRM,C128,TEMS:()=>TEMS,skpImport,skpOpen,daeTree,skpPanel,openLedSet,LEDLIB:()=>LEDLIB,led2Plan,openTuLib,tuCreate,tuFit,tuDims,tuPlaceMy,tuSaveSel,MYL:()=>MYL,tuRegen,tuPlan,KC,simParse,SIM,nestSmart,dogGeom,cncTools,LS,ledSimToggle,exportCNC,get world(){return world},hingeDel,hingePlan,ebPanel,openNest,runNest,gcSheet,prodParts,get NEST(){return NEST},nestDXF,zipStore,temHTML,CNC,BLO,ebTotals,applyHole,PN,MT2,MGROUPS,gopTam,catTheo,mongCai,ngamAmDuong,khuDao,boTatCa,nepOffset,taoMat,fixTam,lamMem,loBan,duoiTam,khoaTruc,stretchDo,makeCompUI,MT,gapAt,panelsIn,collectParts,faceToPanel,checkOverlap,PLUG,addPluginCode,SAMPLES,newDoc,switchDoc,closeDoc,get DOCS(){return DOCS},get DI(){return DI},openMenu,menuFor,pasteClip,copySel,flipSel,get M(){return M},get sel(){return sel},get TS(){return TS},get ctx(){return ctx},get cache(){return cache},runLienKet,runDanNep,ganTemUI,findJoints,lkScope,trimKnife,dimTongThe,magicDim,noiNetHo,timCanhHo,khauMenu,toggleSmart,spStart,hitLeaf,cutLeafLine,holeLeaf,rotAx,alignSel,mirCopy,smartThick:()=>smartThick(),cutLeaf,isoToggle,openRAI,raiPrompt,raiCapture,raiMats,mlPlan,LIBM,libDef,lopt,toggleMLib,serSel,placeMine,polysOfData,hwPlan,exportCNC,drillCsv,cutList,leavesOf,deepHit,setTool,rebuild,proj,walk,setView,fit,undo,intersectSel,openImport,makeGroup,C,placeCam};
 }
 
-setTimeout(()=>{try{const t=document.querySelector("#toast");t.textContent="MMN Vẽ 3D – bản 4.44";t.classList.add("show");setTimeout(()=>t.classList.remove("show"),3000)}catch(e){}},600);
+setTimeout(()=>{try{const t=document.querySelector("#toast");t.textContent="MMN Vẽ 3D – bản 4.45";t.classList.add("show");setTimeout(()=>t.classList.remove("show"),3000)}catch(e){}},600);
 </script>
 </body>
 </html>

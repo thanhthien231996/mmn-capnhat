@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="google" content="notranslate">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>MMN Vẽ 3D – bản 4.46</title>
+<title>MMN Vẽ 3D – bản 4.47</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -455,12 +455,13 @@ body.rbon #updBtn .lb{display:none}body.rbon #updBtn{width:34px;justify-content:
 .rnq{width:100%;border-collapse:collapse;margin-top:6px;font-size:12px}.rnq th{text-align:left;color:var(--mute);font-weight:600;border-bottom:1px solid var(--line);padding:4px 3px}.rnq td{padding:4px 3px;border-bottom:1px dashed var(--line);vertical-align:middle}.rnq input[type=number]{width:70px}.rnr{text-align:right;white-space:nowrap}.rnt input:not([type]){width:120px}.rnta{white-space:nowrap}
 .rnft{font-size:11px;color:var(--mute);text-align:center;padding:5px;border-top:1px solid var(--line)}
 @media(max-width:700px){#rnm{left:8px;right:8px;width:auto;top:70px}}
+.tdpdf{display:inline-flex;gap:4px;align-items:center;margin-left:4px;padding-left:6px;border-left:1px solid var(--line)}
 </style>
 </head>
 <body>
 <div class="app">
  <div class="top">
-  <div class="logo"><b>MMN</b><span>Vẽ 3D</span><small>Bản 4.46</small></div>
+  <div class="logo"><b>MMN</b><span>Vẽ 3D</span><small>Bản 4.47</small></div>
   <input id="fname" aria-label="Tên bản vẽ">
   <button class="tb" data-a="new" title="Bản vẽ mới trong tab mới">＋<span class="lb">Mới</span></button>
   <button class="tb" data-a="open" title="Mở bản vẽ .json, hoặc nhập .dae/.obj xuất từ SketchUp">📂<span class="lb">Mở / Nhập</span></button>
@@ -808,7 +809,7 @@ root.MMNGeo={offsetPts,bool2d,polyArea,circle2,rect2,panelGeo,boxToPanel,regionT
 
 </script>
 <script>
-window.MMN_VER="4.46";
+window.MMN_VER="4.47";
 /* MMN Vẽ 3D – giao diện & bộ công cụ kiểu SketchUp */
 {
 'use strict';
@@ -4593,7 +4594,7 @@ const C128=(()=>{const P='212222 222122 222221 121223 121322 131222 122213 12231
   let sum=out[0];for(let i=1;i<out.length;i++)sum+=out[i]*i;out.push(sum%103);out.push(106);return out}
  function svg(text,wMm,hMm,human){const cs=codes(text);let x=10,bars='';const mods=cs.reduce((s,c)=>s+P[c].split('').reduce((a,b)=>a+ +b,0),0)+20;for(const c of cs){const p=P[c];for(let i=0;i<p.length;i++){const w=+p[i];if(i%2===0)bars+=`M${x} 0h${w}v100h-${w}z`;x+=w}}
   const th=human?16:0;return`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${mods} ${100+th}" width="${wMm}mm" height="${hMm}mm" preserveAspectRatio="none" shape-rendering="crispEdges"><rect width="${mods}" height="${100+th}" fill="#fff"/><path d="${bars}" fill="#000"/>${human?`<text x="${mods/2}" y="${100+th-2}" font-size="14" text-anchor="middle" font-family="Arial" textLength="${Math.min(mods-20,String(text).length*8)}">${String(text).replace(/[<&]/g,'')}</text>`:''}</svg>`}
- return{svg,codes}})();
+ return{svg,codes,P}})();
 
 /* ==== THIẾT KẾ TEM NHÃN: tự kéo thả, QR, mã vạch máy khoan ngang, trang xem lắp ráp trên điện thoại ==== */
 const TEMF=[['ma','Mã tấm'],['ten','Tên tấm'],['kt','Kích thước D×R×Dày'],['dai','Dài'],['rong','Rộng'],['day','Dày'],['catdai','Dài cắt'],['catrong','Rộng cắt'],['vl','Vật liệu'],['mavl','Mã vật liệu'],['canh','Dán cạnh'],['macanh','Ký hiệu nẹp'],
@@ -4682,7 +4683,7 @@ function openTemDes(){let el=$('#temdes');if(!el){el=document.createElement('div
  const KN={t:'Chữ / trường',q:'Mã QR',b:'Mã vạch',s:'Hình tấm + dán cạnh',l:'Đường kẻ',r:'Khung viền'};
  const render=()=>{const T=temCur(),e=si!=null?T.el[si]:null,x=xs[pi];
   el.innerHTML=`<div class="nh"><b>🏷 Thiết kế tem nhãn</b><select id="tdT">${TEMS.list.map(t=>`<option value="${t.id}" ${t.id===TEMS.cur?'selected':''}>${esc(t.n)}</option>`).join('')}</select><button class="btn" id="tdNew">＋ Mẫu mới</button><button class="btn" id="tdDup">⧉ Nhân bản</button><button class="btn" id="tdRen">✎ Đổi tên</button>${TEMS.list.length>1?'<button class="btn" id="tdDel">🗑</button>':''}
-   <label class="mute">Khổ <input type="number" id="tdW" value="${T.w}" style="width:52px">×<input type="number" id="tdH" value="${T.h}" style="width:52px"> mm</label><span class="sp"></span><button class="btn" id="tdP1">🖨 In thử 1 tem</button><button class="btn pri" id="tdPA">🖨 In tất cả (${xs.length})</button><button class="btn" id="tdX" aria-label="Đóng">✕</button></div>
+   <label class="mute">Khổ <input type="number" id="tdW" value="${T.w}" style="width:52px">×<input type="number" id="tdH" value="${T.h}" style="width:52px"> mm</label><span class="sp"></span><button class="btn" id="tdP1">🖨 In thử 1 tem</button><button class="btn pri" id="tdPA">🖨 In tất cả (${xs.length})</button><span class="tdpdf"><select id="tdPM" title="Khổ giấy PDF"><option value="tem" ${TEMI.pdfm!=='a4'?'selected':''}>PDF: mỗi trang 1 tem</option><option value="a4" ${TEMI.pdfm==='a4'?'selected':''}>PDF: xếp nhiều tem / A4</option></select><button class="btn" id="tdF1">⇩ PDF 1 tem</button><button class="btn" id="tdFA">⇩ PDF tất cả</button></span><button class="btn" id="tdX" aria-label="Đóng">✕</button></div>
   <div class="tdw"><div class="tdc"><div class="tdbar"><label>Xem với tấm <select id="tdPart">${xs.length?xs.map((x,i)=>`<option value="${i}" ${i===pi?'selected':''}>${esc(x.p.pid||'#'+x.p.no)} · ${esc(x.p.name)} ${f1(x.p.fw)}×${f1(x.p.fh)}</option>`).join(''):'<option>(tấm mẫu)</option>'}</select></label>
    <label>Thu phóng <input type="range" id="tdZ" min="4" max="16" step=".5" value="${zoom}"></label><span class="mute">Kéo thả để di chuyển · kéo góc phải dưới để đổi cỡ · phím mũi tên dời 0,5 mm · Delete xoá</span></div>
    <div class="tdcv"><div id="tdStage" style="transform:scale(${zoom/3.78});transform-origin:0 0">${temOne(T,x,true)}</div></div></div>
@@ -4707,7 +4708,7 @@ function openTemDes(){let el=$('#temdes');if(!el){el=document.createElement('div
   $('#tdRen').onclick=async()=>{const v=await UIAPI.inputbox(['Tên mẫu tem'],[T2.n],'Đổi tên');if(v&&v[0]){T2.n=String(v[0]);temSave();render()}};const dl=$('#tdDel');if(dl)dl.onclick=()=>{if(!confirm('Xoá mẫu tem "'+T2.n+'"?'))return;TEMS.list=TEMS.list.filter(t=>t!==T2);TEMS.cur=TEMS.list[0].id;si=null;temSave();render()};
   $('#tdW').onchange=e2=>{T2.w=Math.max(20,+e2.target.value||T2.w);temSave();render()};$('#tdH').onchange=e2=>{T2.h=Math.max(15,+e2.target.value||T2.h);temSave();render()};
   $('#tdPart').onchange=e2=>{pi=+e2.target.value||0;render()};$('#tdZ').oninput=e2=>{zoom=+e2.target.value;try{localStorage.setItem('mmn.temz',zoom)}catch(er){}$('#tdStage').style.transform=`scale(${zoom/3.78})`};
-  $('#tdP1').onclick=()=>temPrintX(xs.length?[xs[pi]]:null);$('#tdPA').onclick=()=>temPrintX();
+  $('#tdP1').onclick=()=>temPrintX(xs.length?[xs[pi]]:null);$('#tdPM').onchange=e2=>{TEMI.pdfm=e2.target.value;temSave()};$('#tdF1').onclick=()=>temPDF(xs.length?[xs[pi]]:null,TEMI.pdfm);$('#tdFA').onclick=()=>temPDF(null,TEMI.pdfm);$('#tdPA').onclick=()=>temPrintX();
   el.querySelectorAll('[data-add]').forEach(b=>b.onclick=()=>add(b.dataset.add));el.querySelectorAll('[data-sel]').forEach(d=>d.onclick=()=>{si=+d.dataset.sel;render()});
   const tx=$('#tdTx');if(tx)tx.oninput=()=>{e.t=tx.value;temSave();const st=$('#tdStage');st.innerHTML=temOne(T2,x,true);bindStage()};
   el.querySelectorAll('[data-tok]').forEach(b=>b.onclick=()=>{const t=$('#tdTx');const s0=t.selectionStart??t.value.length;t.value=t.value.slice(0,s0)+'{'+b.dataset.tok+'}'+t.value.slice(t.selectionEnd??s0);e.t=t.value;temSave();render()});
@@ -4725,6 +4726,40 @@ function openTemDes(){let el=$('#temdes');if(!el){el=document.createElement('div
    const upf=()=>{removeEventListener('pointermove',mv);removeEventListener('pointerup',upf);temSave();render()};addEventListener('pointermove',mv);addEventListener('pointerup',upf)}})};
  el.onkeydown=ev=>{if(ev.target.matches('input,textarea,select'))return;const T=temCur();if(ev.key==='Escape'){close();return}if(si==null)return;const e=T.el[si],st={ArrowLeft:['x',-.5],ArrowRight:['x',.5],ArrowUp:['y',-.5],ArrowDown:['y',.5]}[ev.key];if(st){ev.preventDefault();e[st[0]]+=st[1];temSave();render()}else if(ev.key==='Delete'){T.el.splice(si,1);si=null;temSave();render()}ev.stopPropagation()};el.tabIndex=-1;
  render();el.focus()}
+/* ==== XUẤT TEM RA PDF (vẽ từng tem 400 dpi → JPEG → ghép PDF, không cần thư viện) ==== */
+function temWrap(ctx,txt,maxW){const out=[];for(const para of String(txt).split('\n')){const ws=para.split(/(\s+)/);let line='';for(const w of ws){const t=line+w;if(ctx.measureText(t).width>maxW&&line.trim()){out.push(line.trimEnd());line=w.trimStart()}else line=t}out.push(line)}return out}
+function temSvgImg(svg,w,h){return new Promise(res=>{const vb=(svg.match(/viewBox="([^"]+)"/)||[])[1];let s=svg;if(!/\swidth=/.test(s.slice(0,200)))s=s.replace('<svg',`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" preserveAspectRatio="xMidYMid meet"`);else if(!/xmlns=/.test(s))s=s.replace('<svg','<svg xmlns="http://www.w3.org/2000/svg"');
+ const im=new Image();im.onload=()=>res(im);im.onerror=()=>res(null);im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(s)})}
+async function temCanvas(T,x,dpi){const k=dpi/25.4,cv=document.createElement('canvas');cv.width=Math.round(T.w*k);cv.height=Math.round(T.h*k);const c=cv.getContext('2d');c.fillStyle='#fff';c.fillRect(0,0,cv.width,cv.height);
+ const v=temVals(x),p=x&&x.p;
+ for(const e of T.el){c.save();if(e.k==='t'){const tk=String(e.t||'').match(/\{\w+\}/g);if(tk&&tk.every(q=>!String(v[q.slice(1,-1)]??'').trim())){c.restore();continue}const tx=temFill(e.t,v);c.beginPath();c.rect(e.x*k,e.y*k,e.w*k,e.h*k);c.clip();c.fillStyle='#000';const fs=(e.fs||3)*k;c.font=`${e.b?'bold ':''}${fs}px Arial, "Segoe UI", sans-serif`;c.textBaseline='top';
+   const lines=temWrap(c,tx,e.w*k);lines.forEach((ln,i)=>{const lw=c.measureText(ln).width;const xx=e.al==='center'?e.x*k+(e.w*k-lw)/2:e.al==='right'?e.x*k+e.w*k-lw:e.x*k;c.fillText(ln,xx,e.y*k+i*fs*1.1+fs*.05)})}
+  else if(e.k==='q'){let Mx=null;try{Mx=QRM.make(temFill(e.t,v))}catch(er){}if(Mx){const N=Mx.length,m=e.s*k/(N+4);c.fillStyle='#000';for(let r=0;r<N;r++)for(let cc=0;cc<N;cc++)if(Mx[r][cc])c.fillRect(Math.floor(e.x*k+(cc+2)*m),Math.floor(e.y*k+(r+2)*m),Math.ceil(m),Math.ceil(m))}}
+  else if(e.k==='b'){const tx=temFill(e.t,v);if(tx){const cs=C128.codes(tx),P=C128.P;const mods=cs.reduce((s,q)=>s+P[q].split('').reduce((a,b)=>a+ +b,0),0)+20,m=e.w*k/mods,hh=(e.hr?e.h-3:e.h)*k;let xx=10;c.fillStyle='#000';for(const q of cs){const pt=P[q];for(let i=0;i<pt.length;i++){const w=+pt[i];if(i%2===0)c.fillRect(Math.round(e.x*k+xx*m),e.y*k,Math.max(1,Math.round(w*m)),hh);xx+=w}}
+    if(e.hr){c.font=`bold ${2.4*k}px "Courier New", monospace`;c.textAlign='center';c.textBaseline='top';c.fillText(tx,e.x*k+e.w*k/2,e.y*k+hh+.3*k)}}}
+  else if(e.k==='s'&&p){let svg='';try{svg=ebDiagram(p.outer,p.eb,p.w,p.h,40,p.dr.filter(q=>q.f!=='B'),EBO.code)}catch(er){}if(svg){const vb=((svg.match(/viewBox="([^"]+)"/)||[])[1]||'0 0 1 1').split(/\s+/).map(Number);const ar=vb[2]/vb[3],bw=e.w*k,bh=e.h*k;let dw=bw,dh=bw/ar;if(dh>bh){dh=bh;dw=bh*ar}
+    const im=await temSvgImg(svg,Math.round(dw),Math.round(dh));if(im)c.drawImage(im,e.x*k+(bw-dw)/2,e.y*k+(bh-dh)/2,dw,dh)}}
+  else if(e.k==='l'){c.fillStyle='#000';c.fillRect(e.x*k,e.y*k,e.w*k,Math.max(.15,e.h)*k)}
+  else if(e.k==='r'){c.strokeStyle='#000';c.lineWidth=.3*k;c.strokeRect(e.x*k+.15*k,e.y*k+.15*k,e.w*k-.3*k,e.h*k-.3*k)}
+  c.restore()}
+ return cv}
+function pdfBuild(pages){const enc=new TextEncoder(),parts=[];let len=0;const off=[];const W=s=>{const b=typeof s==='string'?Uint8Array.from(s,ch=>ch.charCodeAt(0)&255):s;parts.push(b);len+=b.length};
+ const pt=mm=>(mm*72/25.4).toFixed(3);let nObj=2;const objs=[];/* cấp số đối tượng */const pageIds=[];
+ for(const pg of pages){pg.id=++nObj;pg.cid=++nObj;pg.ims.forEach(im=>im.id=++nObj);pageIds.push(pg.id)}
+ W('%PDF-1.4\n%\xe2\xe3\xcf\xd3\n');const obj=(id,body)=>{off[id]=len;W(`${id} 0 obj\n`);if(Array.isArray(body))body.forEach(W);else W(body);W('\nendobj\n')};
+ obj(1,'<< /Type /Catalog /Pages 2 0 R >>');obj(2,`<< /Type /Pages /Kids [${pageIds.map(i=>i+' 0 R').join(' ')}] /Count ${pageIds.length} >>`);
+ for(const pg of pages){const res=pg.ims.map((im,i)=>`/Im${i} ${im.id} 0 R`).join(' ');obj(pg.id,`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${pt(pg.w)} ${pt(pg.h)}] /Resources << /XObject << ${res} >> >> /Contents ${pg.cid} 0 R >>`);
+  const cs=pg.ims.map((im,i)=>`q ${pt(im.w)} 0 0 ${pt(im.h)} ${pt(im.x)} ${pt(pg.h-im.y-im.h)} cm /Im${i} Do Q`).join('\n');obj(pg.cid,`<< /Length ${cs.length} >>\nstream\n${cs}\nendstream`);
+  for(const im of pg.ims)obj(im.id,[`<< /Type /XObject /Subtype /Image /Width ${im.pw} /Height ${im.ph} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${im.jpg.length} >>\nstream\n`,im.jpg,'\nendstream'])}
+ const xref=len;let x=`xref\n0 ${nObj+1}\n0000000000 65535 f \n`;for(let i=1;i<=nObj;i++)x+=String(off[i]||0).padStart(10,'0')+' 00000 n \n';W(x);W(`trailer\n<< /Size ${nObj+1} /Root 1 0 R >>\nstartxref\n${xref}\n%%EOF`);
+ const out=new Uint8Array(len);let o=0;for(const b of parts){out.set(b,o);o+=b.length}return out}
+const cvJpg=cv=>{const d=cv.toDataURL('image/jpeg',.95).split(',')[1],bin=atob(d),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return u};
+async function temPDF(only,mode){const xs=only||temParts();if(!xs.length){toast('Chưa có tấm để xuất tem');return null}const T=temCur(),dpi=400;toast(`Đang tạo PDF ${xs.length} tem…`);const pages=[];
+ if(mode==='a4'){const mg=8,gp=2,cols=Math.max(1,Math.floor((210-2*mg+gp)/(T.w+gp))),rows=Math.max(1,Math.floor((297-2*mg+gp)/(T.h+gp))),per=cols*rows;
+  for(let i=0;i<xs.length;i++){if(i%per===0)pages.push({w:210,h:297,ims:[]});const cv=await temCanvas(T,xs[i],dpi),j=i%per,cx=j%cols,ry=(j/cols)|0;pages[pages.length-1].ims.push({x:mg+cx*(T.w+gp),y:mg+ry*(T.h+gp),w:T.w,h:T.h,pw:cv.width,ph:cv.height,jpg:cvJpg(cv)})}}
+ else for(const x of xs){const cv=await temCanvas(T,x,dpi);pages.push({w:T.w,h:T.h,ims:[{x:0,y:0,w:T.w,h:T.h,pw:cv.width,ph:cv.height,jpg:cvJpg(cv)}]})}
+ const pdf=pdfBuild(pages);const name=safe(M.name||'tem')+(only&&only.length===1?'-tem-'+safe(only[0].p.pid||only[0].p.no):'-tem')+(mode==='a4'?'-A4':'')+'.pdf';download(name,new Blob([pdf],{type:'application/pdf'}));toast(`Đã xuất ${name} (${xs.length} tem, ${pages.length} trang)`);return pdf}
+
 function temPrintX(only){const xs=only||temParts();if(!xs.length){toast('Chưa có tấm để in tem');return}const html=temHTML(only);let f=$('#temfr');if(f)f.remove();f=document.createElement('iframe');f.id='temfr';f.style.cssText='position:fixed;right:0;bottom:0;width:1px;height:1px;border:0;opacity:0';f.srcdoc=html;document.body.appendChild(f);
  f.onload=()=>{try{f.contentWindow.focus();f.contentWindow.print()}catch(e){download(safe(M.name)+'-tem.html',html);toast('Không mở được hộp in – đã tải file tem')}}}
 
@@ -4860,10 +4895,10 @@ function routeFiles(fs){const L=[...fs];const pl=L.filter(f=>/\.(js|rb|rbz)$/i.t
 addEventListener('dragover',e=>{e.preventDefault()});addEventListener('drop',e=>{e.preventDefault();if(e.dataTransfer&&e.dataTransfer.files.length)routeFiles(e.dataTransfer.files)});
 document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&(e.key==='PageDown'||e.key==='PageUp')){e.preventDefault();switchDoc((DI+(e.key==='PageDown'?1:DOCS.length-1))%DOCS.length)}if(e.altKey&&/^[1-9]$/.test(e.key)){e.preventDefault();switchDoc(+e.key-1)}});
 addEventListener('beforeunload',()=>{stash();saveLocal()});
-window.MMN={roundCorners,corners2,ebInfo,ebArcFill,openEBS,ebTypes:()=>ebTypes(),temHTML,runLK,lkStats,get LKL(){return LKL},LKG,hingeRun,LKS,moiRay,moiRayDel,openLKS,openCNC,openSim,openRename,RNV,rnApply,rnQuote,openTemDes,temHTML,lapRapHTML,QRM,C128,TEMS:()=>TEMS,skpImport,skpOpen,daeTree,skpPanel,openLedSet,LEDLIB:()=>LEDLIB,led2Plan,openTuLib,tuCreate,tuFit,tuDims,tuPlaceMy,tuSaveSel,MYL:()=>MYL,tuRegen,tuPlan,KC,simParse,SIM,nestSmart,dogGeom,cncTools,LS,ledSimToggle,exportCNC,get world(){return world},hingeDel,hingePlan,ebPanel,openNest,runNest,gcSheet,prodParts,get NEST(){return NEST},nestDXF,zipStore,temHTML,CNC,BLO,ebTotals,applyHole,PN,MT2,MGROUPS,gopTam,catTheo,mongCai,ngamAmDuong,khuDao,boTatCa,nepOffset,taoMat,fixTam,lamMem,loBan,duoiTam,khoaTruc,stretchDo,makeCompUI,MT,gapAt,panelsIn,collectParts,faceToPanel,checkOverlap,PLUG,addPluginCode,SAMPLES,newDoc,switchDoc,closeDoc,get DOCS(){return DOCS},get DI(){return DI},openMenu,menuFor,pasteClip,copySel,flipSel,get M(){return M},get sel(){return sel},get TS(){return TS},get ctx(){return ctx},get cache(){return cache},runLienKet,runDanNep,ganTemUI,findJoints,lkScope,trimKnife,dimTongThe,magicDim,noiNetHo,timCanhHo,khauMenu,toggleSmart,spStart,hitLeaf,cutLeafLine,holeLeaf,rotAx,alignSel,mirCopy,smartThick:()=>smartThick(),cutLeaf,isoToggle,openRAI,raiPrompt,raiCapture,raiMats,mlPlan,LIBM,libDef,lopt,toggleMLib,serSel,placeMine,polysOfData,hwPlan,exportCNC,drillCsv,cutList,leavesOf,deepHit,setTool,rebuild,proj,walk,setView,fit,undo,intersectSel,openImport,makeGroup,C,placeCam};
+window.MMN={roundCorners,corners2,ebInfo,ebArcFill,openEBS,ebTypes:()=>ebTypes(),temHTML,runLK,lkStats,get LKL(){return LKL},LKG,hingeRun,LKS,moiRay,moiRayDel,openLKS,openCNC,openSim,temPDF,temCanvas,openRename,RNV,rnApply,rnQuote,openTemDes,temHTML,lapRapHTML,QRM,C128,TEMS:()=>TEMS,skpImport,skpOpen,daeTree,skpPanel,openLedSet,LEDLIB:()=>LEDLIB,led2Plan,openTuLib,tuCreate,tuFit,tuDims,tuPlaceMy,tuSaveSel,MYL:()=>MYL,tuRegen,tuPlan,KC,simParse,SIM,nestSmart,dogGeom,cncTools,LS,ledSimToggle,exportCNC,get world(){return world},hingeDel,hingePlan,ebPanel,openNest,runNest,gcSheet,prodParts,get NEST(){return NEST},nestDXF,zipStore,temHTML,CNC,BLO,ebTotals,applyHole,PN,MT2,MGROUPS,gopTam,catTheo,mongCai,ngamAmDuong,khuDao,boTatCa,nepOffset,taoMat,fixTam,lamMem,loBan,duoiTam,khoaTruc,stretchDo,makeCompUI,MT,gapAt,panelsIn,collectParts,faceToPanel,checkOverlap,PLUG,addPluginCode,SAMPLES,newDoc,switchDoc,closeDoc,get DOCS(){return DOCS},get DI(){return DI},openMenu,menuFor,pasteClip,copySel,flipSel,get M(){return M},get sel(){return sel},get TS(){return TS},get ctx(){return ctx},get cache(){return cache},runLienKet,runDanNep,ganTemUI,findJoints,lkScope,trimKnife,dimTongThe,magicDim,noiNetHo,timCanhHo,khauMenu,toggleSmart,spStart,hitLeaf,cutLeafLine,holeLeaf,rotAx,alignSel,mirCopy,smartThick:()=>smartThick(),cutLeaf,isoToggle,openRAI,raiPrompt,raiCapture,raiMats,mlPlan,LIBM,libDef,lopt,toggleMLib,serSel,placeMine,polysOfData,hwPlan,exportCNC,drillCsv,cutList,leavesOf,deepHit,setTool,rebuild,proj,walk,setView,fit,undo,intersectSel,openImport,makeGroup,C,placeCam};
 }
 
-setTimeout(()=>{try{const t=document.querySelector("#toast");t.textContent="MMN Vẽ 3D – bản 4.46";t.classList.add("show");setTimeout(()=>t.classList.remove("show"),3000)}catch(e){}},600);
+setTimeout(()=>{try{const t=document.querySelector("#toast");t.textContent="MMN Vẽ 3D – bản 4.47";t.classList.add("show");setTimeout(()=>t.classList.remove("show"),3000)}catch(e){}},600);
 </script>
 </body>
 </html>

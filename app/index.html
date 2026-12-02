@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="google" content="notranslate">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>MMN Vẽ 3D – bản 4.82</title>
+<title>MMN Vẽ 3D – bản 4.83</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -487,7 +487,7 @@ body.rbon #updBtn .lb{display:none}body.rbon #updBtn{width:34px;justify-content:
 <body>
 <div class="app">
  <div class="top">
-  <div class="logo"><b>MMN</b><span>Vẽ 3D</span><small>Bản 4.82</small></div>
+  <div class="logo"><b>MMN</b><span>Vẽ 3D</span><small>Bản 4.83</small></div>
   <input id="fname" aria-label="Tên bản vẽ">
   <button class="tb" data-a="new" title="Bản vẽ mới trong tab mới">＋<span class="lb">Mới</span></button>
   <button class="tb" data-a="open" title="Mở bản vẽ .json, hoặc nhập .dae/.obj xuất từ SketchUp">📂<span class="lb">Mở / Nhập</span></button>
@@ -835,7 +835,7 @@ root.MMNGeo={offsetPts,bool2d,polyArea,circle2,rect2,panelGeo,boxToPanel,regionT
 
 </script>
 <script>
-window.MMN_VER="4.82";
+window.MMN_VER="4.83";
 /* MMN Vẽ 3D – giao diện & bộ công cụ kiểu SketchUp */
 {
 'use strict';
@@ -3550,10 +3550,10 @@ function prodParts(){const out=[],skip=[];
   const ebl=outlineEdges(pn).filter(e=>EB[e.i]).map(e=>({out:e.out,a:e.a,b:e.b,ty:ebEdgeType(pn,e.i)}));
   let holes=(pn.P[0].h||[]).map(h=>h.slice()),dogP=(pn.DOG||[]).map(q=>q.slice());for(const P of pn.P.slice(1))skip.push(d.name+' (phần rời)');
   let dr=[],pk=[],nE=0,hd=[];for(const D of pn.D||[]){if(D.s==='e'){nE++;hd.push({x:+D.u,y:+D.v,zc:(+D.w||0)-(+pn.o||0),d:+D.d,z:+D.z,du:+D.du||0,dv:+D.dv||0,tag:D.tag||''});continue}const thr=D.z>=pn.t-.01;dr.push({x:D.u,y:D.v,d:D.d,z:thr?pn.t:D.z,f:thr?'X':D.s==='bot'?'B':'A',tag:D.tag||''})}
-  for(const K of pn.K||[])if(K.sh&&K.sh.length>2)pk.push({sh:K.sh.map(q=>q.slice()),d:+K.d||3,f:K.s==='bot'?'B':'A',led:K.led?1:0,moi:K.moi?1:0,dog:K.dog?1:0,vg:K.vg?1:0});
+  for(const K of pn.K||[])if(K.sh&&K.sh.length>2)pk.push({sh:K.sh.map(q=>q.slice()),d:+K.d||3,f:K.s==='bot'?'B':'A',led:K.led?1:0,moi:K.moi?1:0,dog:K.dog?1:0,vg:K.vg?1:0,...(K.ly?{ly:K.ly}:{}),...(K.ln?{ln:K.ln.map(q=>q.slice())}:{})});
   /* lật tấm nếu mặt B có nhiều gia công hơn → mặt B lên trên máy */
   let flip=false;const cA=dr.filter(x=>x.f==='A').length+pk.filter(x=>x.f==='A').length,cB=dr.filter(x=>x.f==='B').length+pk.filter(x=>x.f==='B').length;
-  if(CNC.flip&&cB>cA){flip=true;const mx=q=>[-q[0],q[1]];outer=outer.map(mx).reverse();dogP=dogP.map(mx);holes=holes.map(h=>h.map(mx));dr=dr.map(x=>({...x,x:-x.x,f:x.f==='A'?'B':x.f==='B'?'A':x.f}));hd=hd.map(h=>({...h,x:-h.x,du:-h.du,zc:pn.t-h.zc}));pk=pk.map(k=>({...k,sh:k.sh.map(mx),f:k.f==='A'?'B':'A'}))}
+  if(CNC.flip&&cB>cA){flip=true;const mx=q=>[-q[0],q[1]];outer=outer.map(mx).reverse();dogP=dogP.map(mx);holes=holes.map(h=>h.map(mx));dr=dr.map(x=>({...x,x:-x.x,f:x.f==='A'?'B':x.f==='B'?'A':x.f}));hd=hd.map(h=>({...h,x:-h.x,du:-h.du,zc:pn.t-h.zc}));pk=pk.map(k=>({...k,sh:k.sh.map(mx),...(k.ln?{ln:k.ln.map(mx)}:{}),f:k.f==='A'?'B':'A'}))}
   outer=pClean(pCCW(outer));if(outer.length<3){skip.push(d.name);continue}
   const [x0,y0,x1,y1]=pBB(outer),sh=q=>[q[0]-x0,q[1]-y0];const fb=pBB(o0);
   out.push({name:d.name,pid:d.pid||'',cab:path.join(' › '),path:path.slice(),pl1:d.pl1||cls.pl1||'',pl2:d.pl2||cls.pl2||'',mcode:mm&&mm.code||'',mat:mn,t:pn.t,outer:outer.map(sh),holes:holes.map(h=>pClean(h).map(sh)),dogPts:dogP.map(sh),dr:dr.map(x=>({...x,x:x.x-x0,y:x.y-y0})),pk:pk.map(k=>({...k,sh:k.sh.map(sh)})),eb:ebl.map(e=>({...e,a:sh(flip?[-e.a[0],e.a[1]]:e.a),b:sh(flip?[-e.b[0],e.b[1]]:e.b),out:flip?[-e.out[0],e.out[1]]:e.out})),ebTxt:(ebInfo(pn)||{}).txt||'',flip,
@@ -3620,7 +3620,7 @@ function nestDXF(){const E=[],LY=new Map();const lay=(n,c)=>{if(!LY.has(n))LY.se
  const circ=(x,y,r,l)=>E.push('0','CIRCLE','8',l,'10',F(x),'20',F(y),'30','0','40',F(r));const text=(x,y,h,s,l)=>E.push('0','TEXT','8',l,'10',F(x),'20',F(y),'30','0','40',String(h),'1',ascii(s));
  let oy=0;for(const g of NEST.G)for(const S of g.sheets){const LN=(op,o)=>lyName(op,{...(o||{}),t:g.t});poly([[0,oy],[CNC.sw,oy],[CNC.sw,oy+CNC.sh],[0,oy+CNC.sh]],lay(LN('border'),8));text(0,oy+CNC.sh+30,40,`To ${S.no} - ${g.k}`,lay(LN('text'),2));
   for(const pl of S.pl){const T2=q=>{const p=plT(pl,q);return[p[0],p[1]+oy]};const rr=millT().d/2,DPx=(pl.p.dogPts||[]).map(T2),DG=(P,v,on)=>CNC.dog&&on?dogGeom(pCCW(P),rr,v):DPx.length?dogGeom(pCCW(P),rr,v,DPx):P;poly(DG(pl.p.outer.map(T2),false,CNC.dogO),lay(LN('outer'),7));for(const h of pl.p.holes)poly(DG(h.map(T2),true,CNC.dogH!==false),lay(LN('inner'),1));
-   for(const k of pl.p.pk)if(k.f==='A'){if(k.vg){const L=ledLn(k),a=T2(L.a),b=T2(L.b);E.push('0','LINE','8',lay(LN('vg',{z:k.d}),6),'10',F(a[0]),'20',F(a[1]),'30','0','11',F(b[0]),'21',F(b[1]),'31','0')}else if(k.moi){const L=ledLn(k),a=T2(L.a),b=T2(L.b);E.push('0','LINE','8',lay(LN('moi',{z:k.d}),4),'10',F(a[0]),'20',F(a[1]),'30','0','11',F(b[0]),'21',F(b[1]),'31','0')}else if(k.led){const L=ledLn(k),nm=LN('groove',{z:k.d,w:L.w});poly(k.sh.map(T2),lay(nm,30));const a=T2(L.a),b=T2(L.b);E.push('0','LINE','8',lay(LN('grooveC',{z:k.d,w:L.w}),40),'10',F(a[0]),'20',F(a[1]),'30','0','11',F(b[0]),'21',F(b[1]),'31','0')}else poly((CNC.dog&&CNC.dogP!==false)||k.dog?dogGeom(pCCW(k.sh.map(T2)),millT().d/2,true):k.sh.map(T2),lay(k.dog?LN('dog',{z:k.d}):LN('pocket',{z:k.d}),3))}
+   for(const k of pl.p.pk)if(k.f==='A'){if(k.vg){const L=ledLn(k),a=T2(L.a),b=T2(L.b);E.push('0','LINE','8',lay(LN('vg',{z:k.d}),6),'10',F(a[0]),'20',F(a[1]),'30','0','11',F(b[0]),'21',F(b[1]),'31','0')}else if(k.moi){const L=ledLn(k),a=T2(L.a),b=T2(L.b);E.push('0','LINE','8',lay(LN('moi',{z:k.d}),4),'10',F(a[0]),'20',F(a[1]),'30','0','11',F(b[0]),'21',F(b[1]),'31','0')}else if(k.led){const L=ledLn(k),nm=LN('groove',{z:k.d,w:L.w});poly(k.sh.map(T2),lay(nm,30));const a=T2(L.a),b=T2(L.b);E.push('0','LINE','8',lay(LN('grooveC',{z:k.d,w:L.w}),40),'10',F(a[0]),'20',F(a[1]),'30','0','11',F(b[0]),'21',F(b[1]),'31','0')}else if(k.ln){const q=k.ln.map(T2);for(let i=0;i+1<q.length;i++)E.push('0','LINE','8',lay(k.ly||LN('vg',{z:k.d}),6),'10',F(q[i][0]),'20',F(q[i][1]),'30','0','11',F(q[i+1][0]),'21',F(q[i+1][1]),'31','0')}else if(k.ly)poly(k.sh.map(T2),lay(k.ly+'_'+(Math.round(k.d*10)/10),3));else poly((CNC.dog&&CNC.dogP!==false)||k.dog?dogGeom(pCCW(k.sh.map(T2)),millT().d/2,true):k.sh.map(T2),lay(k.dog?LN('dog',{z:k.d}):LN('pocket',{z:k.d}),3))}
    for(const D of pl.p.dr){if(D.f==='B')continue;const [x,y]=T2([D.x,D.y]);circ(x,y,D.d/2,lay(D.f==='X'?LN('thru',{d:D.d}):LN('drill',{d:D.d,z:D.z}),D.f==='X'?6:5))}
    const c=T2([pl.p.w/2,pl.p.h/2]);text(c[0]-60,c[1],Math.min(30,Math.max(10,Math.min(pl.p.w,pl.p.h)/6)),(pl.p.pid||'#'+pl.p.no)+' '+f1(pl.p.fw)+'x'+f1(pl.p.fh),lay(LN('text'),2))}
   oy+=CNC.sh+300}
@@ -6606,6 +6606,108 @@ async function blSetUI(k){k=k||XD.blk||MT2.blk||'ivis3d';const g=hgG(k),nm=(HGK.
 function blReset(k){HGP[k]=JSON.parse(JSON.stringify(HGP0[k]));try{localStorage.setItem('mmn.hgp',JSON.stringify(HGP))}catch(e){}}
 {const rs16=rbSpecial;rbSpecial=function(){return rs16().concat([{id:'r:blset',n:'Cài đặt bản lề – kích thước cốc, lỗ vít, lỗ đế, bảng chia số bản lề theo chiều cao cánh',g:'Sản xuất',k:'',fn:()=>blSetUI(),tip:'Theo mẫu đang chọn ở công cụ Lắp bản lề'}])};Object.assign(RBSL,{'r:blset':'Cài đặt bản lề'});Object.assign(RBIC,{'r:blset':'⚙'});
  const t=RBTABS.find(x=>x[0]==='sx');if(t&&Array.isArray(t[2])){const g=t[2].find(g=>g[0]==='Bản lề');if(g)g[1].splice(1,0,'r:blset')}try{rbRender()}catch(e){}}
+/* ===== Tiết diện dựng sẵn (như isHUM): thư viện biên dạng tay móc J, tay âm, tay co, khoá, rãnh cửa lùa… đặt Góc / Căn giữa / Đối xứng theo A, B; kéo giãn ===== */
+/* toạ độ mẫu: X+ chĩa về phía mép ván, Y dọc theo mép (từ góc đi vào giữa). op: pk=hốc(d sâu, 0=thủng) · cut=khoét thủng · dr=lỗ khoan(c,d,z) · ln=đường dao theo layer */
+const tdR=(x0,y0,x1,y1)=>[[x0,y0],[x1,y0],[x1,y1],[x0,y1]];
+const tdRR=(x0,y0,x1,y1,r)=>{r=Math.min(r,(x1-x0)/2,(y1-y0)/2);if(r<=0)return tdR(x0,y0,x1,y1);const o=[],C=[[x1-r,y1-r,0],[x0+r,y1-r,90],[x0+r,y0+r,180],[x1-r,y0+r,270]];for(const[cx,cy,a]of C)for(let i=0;i<=6;i++){const t=(a+15*i)*Math.PI/180;o.push([cx+r*Math.cos(t),cy+r*Math.sin(t)])}return o};
+const tdArc=(cx,cy,r,a0,a1,n)=>[...Array(n+1)].map((_,i)=>{const t=(a0+(a1-a0)*i/n)*Math.PI/180;return[cx+r*Math.cos(t),cy+r*Math.sin(t)]});
+const tdCres=(L,a,b)=>{const h=L/2,h2=h*.75,r1=(h*h+a*a)/(2*a),c1=r1-a,r2=(h2*h2+b*b)/(2*b),c2=r2-b,o=[];for(let i=0;i<=24;i++){const y=-h+2*h*i/24;o.push([Math.min(.5,c1-Math.sqrt(Math.max(0,r1*r1-y*y))),y+h])}for(let i=0;i<=18;i++){const y=h2-2*h2*i/18;o.push([Math.min(.5,c2-Math.sqrt(Math.max(0,r2*r2-y*y))),y+h])}return o};
+const tdJ=(L,end)=>{const w=14;if(end==='tron')return tdRR(-w,0,1,L,7);if(end==='vat')return[[-w,w],[1,0],[1,L],[-w,L-w]];if(end==='set')return[[-w,0],[1,8],[1,L],[-w,L-8]];return tdR(-w,0,1,L)};
+const TDS0=[
+ {id:'jdai',g:'Biên dạng đặc biệt',n:'Tay móc J dài',m:'giua',A:0,B:0,st:'full',f:'sau',L:300,ops:[{t:'pk',p:tdJ(300),d:12},{t:'ln',p:[[0,0],[0,300]],ly:'TAYMOC_J'}]},
+ {id:'jgiua',g:'Biên dạng đặc biệt',n:'Tay móc J giữa',m:'giua',A:0,B:0,st:'none',f:'sau',L:400,ops:[{t:'pk',p:tdJ(400),d:12},{t:'ln',p:[[0,0],[0,400]],ly:'TAYMOC_J'}]},
+ {id:'jngan',g:'Biên dạng đặc biệt',n:'Tay móc J ngắn',m:'goc',A:0,B:0,st:'none',f:'sau',L:200,ops:[{t:'pk',p:tdJ(200),d:12},{t:'ln',p:[[0,0],[0,200]],ly:'TAYMOC_J'}]},
+ {id:'jthang',g:'Biên dạng đặc biệt',n:'Tay móc J thẳng (hết cạnh)',m:'giua',A:0,B:0,st:'full',f:'sau',L:300,ops:[{t:'ln',p:[[0,0],[0,300]],ly:'TAYMOC_J'},{t:'pk',p:tdR(-3,0,1,300),d:3}]},
+ {id:'jset',g:'Biên dạng đặc biệt',n:'Tay móc J tia sét',m:'giua',A:0,B:0,st:'none',f:'sau',L:300,ops:[{t:'pk',p:tdJ(300,'set'),d:12},{t:'ln',p:[[0,0],[0,300]],ly:'TAYMOC_J'}]},
+ {id:'jvat',g:'Biên dạng đặc biệt',n:'Tay móc vát',m:'giua',A:0,B:0,st:'none',f:'sau',L:300,ops:[{t:'pk',p:tdJ(300,'vat'),d:12},{t:'ln',p:[[0,0],[0,300]],ly:'TAYMOC_VAT'}]},
+ {id:'jtron',g:'Biên dạng đặc biệt',n:'Tay móc J góc tròn',m:'giua',A:0,B:0,st:'none',f:'sau',L:300,ops:[{t:'pk',p:tdJ(300,'tron'),d:12},{t:'ln',p:[[0,7],[0,293]],ly:'TAYMOC_J'}]},
+ {id:'bannguyet',g:'Biên dạng đặc biệt',n:'Tay âm bán nguyệt',m:'giua',A:0,B:0,st:'none',f:'hit',L:80,ops:[{t:'cut',p:[[1,80],...tdArc(0,40,40,90,270,24),[1,0]]}]},
+ {id:'sungtrau',g:'Biên dạng đặc biệt',n:'Tay âm sừng trâu',m:'giua',A:0,B:0,st:'none',f:'hit',L:120,ops:[{t:'pk',p:tdCres(120,35,15),d:12}]},
+ {id:'sungtraudai',g:'Biên dạng đặc biệt',n:'Tay âm sừng trâu dài',m:'giua',A:0,B:0,st:'none',f:'hit',L:200,ops:[{t:'pk',p:tdCres(200,40,18),d:12}]},
+ {id:'chitt',g:'Khác',n:'Chỉ trang trí (rãnh V)',m:'giua',A:50,B:50,st:'full',f:'hit',L:300,ops:[{t:'ln',p:[[0,0],[0,300]],ly:'CHI_V',w:3,d:2}]},
+ {id:'khoetthung',g:'Khác',n:'Tay móc khoét thủng',m:'giua',A:0,B:0,st:'none',f:'hit',L:150,ops:[{t:'cut',p:tdRR(-30,0,10,150,10)}]},
+ {id:'khoa',g:'Phụ kiện',n:'Khoá tủ Ø19',m:'giua',A:25,B:0,st:'none',f:'hit',L:0,ops:[{t:'dr',c:[0,0],d:19,z:0}]},
+ {id:'chongcong',g:'Phụ kiện cửa lùa',n:'Rãnh nẹp chống cong cửa lùa',m:'giua',A:60,B:30,st:'full',f:'sau',L:300,ops:[{t:'pk',p:tdR(-10,0,0,300),d:8}]},
+ {id:'rayam',g:'Phụ kiện cửa lùa',n:'Rãnh ray trượt âm',m:'giua',A:10,B:0,st:'full',f:'hit',L:300,ops:[{t:'pk',p:tdR(-12,0,0,300),d:10}]},
+ {id:'banhxeam',g:'Phụ kiện cửa lùa',n:'Bánh xe cửa lùa âm (hốc)',m:'doixung',A:0,B:40,st:'none',f:'sau',L:70,ops:[{t:'pk',p:tdR(-45,0,1,70),d:12}]},
+ {id:'num',g:'Tay co – tay âm',n:'Núm',m:'goc',A:35,B:35,st:'none',f:'hit',L:0,ops:[{t:'dr',c:[0,0],d:5,z:0}]},
+ {id:'bocda',g:'Tay co – tay âm',n:'Tay âm bọc da',m:'giua',A:25,B:0,st:'none',f:'hit',L:120,ops:[{t:'pk',p:tdRR(-40,0,0,120,10),d:12}]},
+ {id:'chuu',g:'Tay co – tay âm',n:'Tay âm chữ U',m:'giua',A:30,B:0,st:'none',f:'hit',L:120,ops:[{t:'pk',p:tdRR(-35,0,0,120,8),d:12}]},
+ {id:'nhom128',g:'Tay co – tay âm',n:'Tay âm nhôm đúc 128',m:'giua',A:30,B:0,st:'none',f:'hit',L:150,ops:[{t:'pk',p:tdRR(-20,0,0,150,3),d:14}]},
+ {id:'nhom520',g:'Tay co – tay âm',n:'Tay âm nhôm đúc 520',m:'giua',A:30,B:0,st:'none',f:'hit',L:540,ops:[{t:'pk',p:tdRR(-20,0,0,540,3),d:14}]},
+ ...[96,128,160,192].map(s=>({id:'co'+s,g:'Tay co – tay âm',n:'Tay co '+s+'mm',m:'giua',A:35,B:50,st:'none',f:'hit',L:s,ops:[{t:'dr',c:[0,0],d:5,z:0},{t:'dr',c:[0,s],d:5,z:0}]}))];
+let TDSU=[];try{TDSU=JSON.parse(localStorage.getItem('mmn.tds')||'[]')}catch(e){}
+const tdAll=()=>{const o=TDS0.map(x=>Object.assign({},x,(TDSU.find(u=>u.id===x.id&&u._ov)||{}).ov||{}));return o.concat(TDSU.filter(u=>!u._ov))};const tdGet=id=>tdAll().find(x=>x.id===id)||tdAll()[0];const tdSave=()=>{try{localStorage.setItem('mmn.tds',JSON.stringify(TDSU))}catch(e){}};
+XDTOOLS.push('tdsput');
+XDF.tdsput=['Tiết diện dựng sẵn',[['tdi','Mẫu',()=>tdAll().map(x=>[x.id,x.g+' · '+x.n])],['tdm','Kiểu đặt (TAB)',[['goc','Góc (A từ mép, B từ góc)'],['giua','Căn giữa cạnh'],['doixung','Đối xứng 2 góc']]],['tdA','A – cách mép (mm)','n'],['tdB','B – cách góc (mm)','n'],
+ ['tdst','Kéo giãn',[['none','Không'],['giua','Kéo giãn từ giữa → dài C'],['full','Hết cạnh (trừ 2×B)']]],['tdC','C – chiều dài (mm)','n'],['tdf','Mặt gia công',[['mau','Theo mẫu'],['hit','Mặt đang rê'],['sau','Mặt đối diện (mặt sau)']]],['tdd','Độ sâu hốc (0 = theo mẫu)','n']]];
+function tdLoad(id){const t=tdGet(id);XD.tdi=t.id;XD.tdm=t.m;XD.tdA=t.A;XD.tdB=t.B;XD.tdst=t.st;XD.tdC=t.L||0;XD.tdf='mau';XD.tdd=0}
+if(XD.tdi===undefined)tdLoad('jdai');
+/* khung tấm: u,v của bề mặt; chọn cạnh theo vùng hình thang (đường chéo), vùng giữa = căn giữa, TAB xoay */
+function tdFrame(lf,Pw){const pn=lf.pn,Mw=lf.Mp.clone().multiply(new T.Matrix4().fromArray(lf.ins.m)),q=Pw.clone().applyMatrix4(Mw.clone().invert());const u=q.getComponent(pn.u),v=q.getComponent(pn.v),w=q.getComponent(pn.n);
+ const O=pn.P[0].o;let u0=1e9,u1=-1e9,v0=1e9,v1=-1e9;for(const[x,y]of O){u0=Math.min(u0,x);u1=Math.max(u1,x);v0=Math.min(v0,y);v1=Math.max(v1,y)}const top=Math.abs(w-(pn.o+pn.t))<=Math.abs(w-pn.o);
+ const W=u1-u0,H=v1-v0,ins=Math.min(W,H)*.3;const ds=[v1-v,u1-u,v-v0,u-u0];/* 0=trên(v1) 1=phải(u1) 2=dưới(v0) 3=trái(u0) */
+ const center=Math.min(...ds)>ins;let ed=center?((TS.tdRot||0)%4):ds.indexOf(Math.min(...ds));
+ /* mỗi cạnh: điểm gốc 2 đầu (a,b), hướng ra mép xd, chiều dài */
+ const E=[[[u0,v1],[u1,v1],[0,1]],[[u1,v1],[u1,v0],[1,0]],[[u1,v0],[u0,v0],[0,-1]],[[u0,v0],[u0,v1],[-1,0]]][ed];const a=E[0],b=E[1],xd=E[2],Le=Math.hypot(b[0]-a[0],b[1]-a[1]),yd=[(b[0]-a[0])/Le,(b[1]-a[1])/Le];
+ const tAlong=((u-a[0])*yd[0]+(v-a[1])*yd[1])/Le;return{pn,Mw,u,v,w,top,u0,u1,v0,v1,ed,center,a,b,xd,yd,Le,near:tAlong<.5?0:1}}
+/* biến đổi mẫu theo kéo giãn, rồi đặt vào các vị trí */
+function tdPlace(t,F){const A=+XD.tdA||0,B=+XD.tdB||0,mode=F.center?'giua':XD.tdm;let ys=[];for(const o of t.ops){for(const p of o.p||[])ys.push(p[1]);if(o.c)ys.push(o.c[1])}
+ const y0=ys.length?Math.min(...ys):0,y1=ys.length?Math.max(...ys):0,L0=y1-y0;let Ln=L0;if(XD.tdst==='giua'&&+XD.tdC>0)Ln=+XD.tdC;if(XD.tdst==='full')Ln=Math.max(10,F.Le-2*B);if(Ln>F.Le)Ln=F.Le;
+ const ym=(y0+y1)/2,dL=Ln-L0,sy=y=>(y-y0)+(L0>0&&y>ym?dL:0),Y=y=>sy(y);/* y đã dời về 0..Ln */
+ const P=[];const add=(off,flip)=>P.push({off,flip});
+ if(mode==='goc'){const atB=F.near===0;add(atB?B:F.Le-B,!atB)}else if(mode==='doixung'){add(B,false);add(F.Le-B,true)}else add((F.Le-Ln)/2,false);
+ const res=[];for(const{off,flip}of P){const M2=(x,y)=>{const yy=flip?-Y(y):Y(y),ax=F.a[0]+F.yd[0]*off-F.xd[0]*A,ay=F.a[1]+F.yd[1]*off-F.xd[1]*A;return[ax+F.xd[0]*x+F.yd[0]*yy,ay+F.xd[1]*x+F.yd[1]*yy]};
+  res.push({anc:M2(0,y0),ops:t.ops.map(o=>({...o,p:o.p&&o.p.map(([x,y])=>M2(x,y)),c:o.c&&M2(o.c[0],o.c[1])}))})}
+ return{res,Ln,mode}}
+function tdFace(t,F){const f=XD.tdf==='mau'?t.f:XD.tdf;return f==='sau'?!F.top:F.top}
+function tdW(F,uv,top){const v=new T.Vector3();v.setComponent(F.pn.u,uv[0]);v.setComponent(F.pn.v,uv[1]);v.setComponent(F.pn.n,top?F.pn.o+F.pn.t+.3:F.pn.o-.3);return v.applyMatrix4(F.Mw)}
+function tdHit(e){const H=deepHit(e);if(!H||!H.leaf||!H.leaf.pn||!H.leaf.pn.P)return null;return{H,lf:H.leaf,F:tdFrame(H.leaf,H.P)}}
+function tdSync(){if(XD._tdiPrev!==XD.tdi){if(XD._tdiPrev!==undefined)tdLoad(XD.tdi);XD._tdiPrev=XD.tdi;try{xdUI()}catch(e){}}}
+TOOLS.tdsput={hover(e){tdSync();clearTemp();const h=tdHit(e);if(!h){showInf(e,null,'Rê lên mặt tấm ván · vùng sát cạnh = đặt theo cạnh đó, vùng giữa = căn giữa (TAB xoay 90°)');req();return}
+  const {F,H}=h,t=tdGet(XD.tdi),top=tdFace(t,F),Wm=H.W.m,toW=uv=>tdW(F,uv,top).applyMatrix4(Wm),toWh=uv=>tdW(F,uv,F.top).applyMatrix4(Wm);
+  /* vùng hình thang của cạnh đang chọn */
+  const c=[(F.u0+F.u1)/2,(F.v0+F.v1)/2],ins=Math.min(F.u1-F.u0,F.v1-F.v0)*.3,a2=[F.a[0]-F.xd[0]*ins+F.yd[0]*ins,F.a[1]-F.xd[1]*ins+F.yd[1]*ins],b2=[F.b[0]-F.xd[0]*ins-F.yd[0]*ins,F.b[1]-F.xd[1]*ins-F.yd[1]*ins];
+  tLine([F.a,F.b,b2,a2].map(toWh),0x1971c2,true,true);tLine([F.a,F.b].map(toWh),0x1971c2);
+  const R=tdPlace(t,F);let ok=true;for(const r of R.res){for(const o of r.ops){if(o.p)tLine(o.p.map(toW),o.t==='cut'?0xc92a2a:o.t==='ln'?0x7048e8:0x2b8a3e,o.t==='ln',o.t!=='ln');if(o.c)tLine([...Array(17)].map((_,k)=>toW([o.c[0]+o.d/2*Math.cos(k/8*Math.PI),o.c[1]+o.d/2*Math.sin(k/8*Math.PI)])),0x2b8a3e)}
+   tLine([...Array(13)].map((_,k)=>toW([r.anc[0]+4*Math.cos(k/6*Math.PI),r.anc[1]+4*Math.sin(k/6*Math.PI)])),0xf76707)}
+  showInf(e,null,`${t.n} · ${{goc:'Góc',giua:'Căn giữa',doixung:'Đối xứng'}[R.mode]}${F.center?' (vùng giữa – TAB xoay)':''} · cạnh ${['trên','phải','dưới','trái'][F.ed]} · dài ${Math.round(R.Ln)} · ${top===F.top?'mặt này':'mặt sau'}\nBấm để đặt · TAB đổi kiểu đặt`);req()},
+ down(e){const h=tdHit(e);if(!h)return;snap();const n=tdApply(h);endOp(n?`Đã đặt ${tdGet(XD.tdi).n} · ${n} thao tác gia công`:'Không đặt được (ngoài tấm?)')}};
+const tdCCW=P=>{let a=0;for(let i=0;i<P.length;i++){const[x0,y0]=P[i],[x1,y1]=P[(i+1)%P.length];a+=x0*y1-x1*y0}return a<0?P.slice().reverse():P};
+function tdApply(h){const {lf,F}=h,t=tdGet(XD.tdi),top=tdFace(t,F),R=tdPlace(t,F),own='td'+nid(),tag='TD:'+t.n;let n=0;const s=top?'top':'bot';
+ const cuts=[];for(const r of R.res)for(const o of r.ops)if(o.t==='cut'||(o.t==='pk'&&(+XD.tdd||o.d)===0))cuts.push(o.p);
+ if(cuts.length){let P=lf.pn.P;for(const c of cuts)P=G.bool2d(P,[{o:tdCCW(c),h:[]}],'diff');setPanelPolys(lf.pg,lf.ins,P);n+=cuts.length}
+ const pn0=PN.get(lf.ins);if(!pn0)return n;const d=PN.uniq(lf.ins),pn=d.pn;let ch=false;
+ for(const r of R.res)for(const o of r.ops){if(o.t==='pk'&&(+XD.tdd||o.d)>0||o.t==='ln'){let sh=o.p;if(o.t==='ln'){const w=(o.w||2)/2,[p0,p1]=[o.p[0],o.p[o.p.length-1]],L=Math.hypot(p1[0]-p0[0],p1[1]-p0[1])||1,nx=-(p1[1]-p0[1])/L*w,ny=(p1[0]-p0[0])/L*w;sh=[[p0[0]+nx,p0[1]+ny],[p1[0]+nx,p1[1]+ny],[p1[0]-nx,p1[1]-ny],[p0[0]-nx,p0[1]-ny]]}
+   const I=G.bool2d([{o:tdCCW(sh),h:[]}],pn.P,'inter');for(const q of I){let o2=q.o.map(p=>[+p[0].toFixed(2),+p[1].toFixed(2)]);if(Math.abs(G.polyArea({o:o2,h:[]}))<1)continue;let a=0;for(let i=0;i<o2.length;i++){const[x0,y0]=o2[i],[x1,y1]=o2[(i+1)%o2.length];a+=x0*y1-x1*y0}if(a<0)o2.reverse();
+    pn.K=(pn.K||[]).concat([{s,d:Math.min(o.t==='ln'?(o.d||2):(+XD.tdd||o.d),pn.t-1),sh:o2,own,tag,...(o.ly?{ly:o.ly}:{}),...(o.t==='ln'?{ln:o.p.map(p=>[+p[0].toFixed(2),+p[1].toFixed(2)])}:{})}]);ch=true;n++}}
+  if(o.t==='dr'){const loc=new T.Vector3();loc.setComponent(pn.u,o.c[0]);loc.setComponent(pn.v,o.c[1]);loc.setComponent(pn.n,top?pn.o+pn.t:pn.o);const Pw=loc.applyMatrix4(F.Mw);if(addDrill(lf,Pw,o.d,+o.z>0?+o.z:pn.t,own,tag))n++}}
+ if(ch)PN.regen(d);return n}
+document.addEventListener('keydown',e=>{if(tool!=='tdsput'||e.key!=='Tab')return;const tg=e.target;if(tg&&tg.matches&&tg.matches('input,select,textarea'))return;e.preventDefault();e.stopPropagation();
+ if(TS.tdCen){TS.tdRot=((TS.tdRot||0)+1)%4}else{const L=['goc','giua','doixung'];XD.tdm=L[(L.indexOf(XD.tdm)+1)%3];try{xdUI()}catch(x){}}if(lastMove)TOOLS.tdsput.hover(lastMove)},true);
+{const h0=TOOLS.tdsput.hover;TOOLS.tdsput.hover=function(e){const h=tdHit(e);TS.tdCen=!!(h&&h.F.center);return h0.call(this,e)}}
+/* xoá tiết diện trên tấm đang chọn / tất cả */
+function tdDel(){const L=lkScope();let n=0;snap();for(const lf of L){const pn=lf.pn;const kk=(pn.K||[]).filter(k=>/^TD:/.test(k.tag||'')),dd=(pn.D||[]).filter(k=>/^TD:/.test(k.tag||''));if(!kk.length&&!dd.length)continue;const d=PN.uniq(lf.ins);d.pn.K=(d.pn.K||[]).filter(k=>!/^TD:/.test(k.tag||''));d.pn.D=(d.pn.D||[]).filter(k=>!/^TD:/.test(k.tag||''));PN.regen(d);n+=kk.length+dd.length}endOp(n?`Đã xoá ${n} gia công tiết diện (phần khoét thủng: dùng Hoàn tác)`:'Không có tiết diện nào')}
+/* tạo mẫu từ group vẽ phẳng XY: gốc group = điểm đặt, X+ chĩa về mép ván. mặt tròn nhỏ → lỗ khoan, mặt khác → hốc/khoét thủng */
+async function tdFromGroup(){const W=walk();const ins=W.g.i.find(i=>sel.i.has(i.id));if(!ins)return toast('Chọn 1 group/component vẽ biên dạng phẳng trên XY (gốc trục = điểm đặt, X+ hướng ra mép ván)');const d=M.defs[ins.def];
+ const v=await UIAPI.inputbox(['Tên mẫu','Nhóm','Độ sâu hốc (0 = khoét thủng)','Mặt gia công','Kiểu đặt mặc định','A – cách mép','B – cách góc','Kéo giãn','Layer đường dao (để trống = hốc)'],[d.name||'Mẫu mới','Tự tạo',10,'Mặt đang rê','Căn giữa cạnh',0,0,'Không',''],'Tạo tiết diện từ group',['','','','Mặt đang rê|Mặt sau','Góc|Căn giữa cạnh|Đối xứng 2 góc','','','Không|Kéo giãn từ giữa|Hết cạnh','']);if(!v)return;
+ const ops=[],dep=+v[2]||0;const Lp=fl=>fl.L[0].map(i=>d.g.v[i]);for(const fid in d.g.f){const f=d.g.f[fid];const P=Lp(f);if(P.length<3)continue;if(Math.max(...P.map(p=>Math.abs(p[2])))>0.5)continue;const pts=P.map(p=>[+p[0].toFixed(2),+p[1].toFixed(2)]);
+  const cx=pts.reduce((s,p)=>s+p[0],0)/pts.length,cy=pts.reduce((s,p)=>s+p[1],0)/pts.length,rs=pts.map(p=>Math.hypot(p[0]-cx,p[1]-cy)),rm=Math.max(...rs),rn=Math.min(...rs);
+  if(pts.length>=10&&rn>rm*.95&&rm<=20)ops.push({t:'dr',c:[+cx.toFixed(2),+cy.toFixed(2)],d:+(rm*2).toFixed(1),z:0});else if(v[8].trim())ops.push({t:'ln',p:pts.concat([pts[0]]),ly:v[8].trim(),w:2,d:dep||2});else ops.push(dep>0?{t:'pk',p:pts,d:dep}:{t:'cut',p:pts})}
+ if(!ops.length)return toast('Group không có mặt phẳng nào nằm trên mặt XY (z = 0)');const ys=ops.flatMap(o=>o.p?o.p.map(p=>p[1]):[o.c[1]]);
+ const it={id:'u'+nid(),g:v[1]||'Tự tạo',n:v[0],m:/Góc/.test(v[4])?'goc':/Đối/.test(v[4])?'doixung':'giua',A:+v[5]||0,B:+v[6]||0,st:/giữa/.test(v[7])?'giua':/Hết/.test(v[7])?'full':'none',f:/sau/.test(v[3])?'sau':'hit',L:Math.max(...ys)-Math.min(...ys),ops};TDSU.push(it);tdSave();tdLoad(it.id);try{xdUI()}catch(e){}toast(`Đã tạo mẫu “${it.n}” · ${ops.length} đối tượng`)}
+function tdSaveDef(){const t=tdGet(XD.tdi);const ov={m:XD.tdm,A:+XD.tdA||0,B:+XD.tdB||0,st:XD.tdst,L:t.L};const u=TDSU.find(x=>x.id===t.id);if(u&&!u._ov)Object.assign(u,ov);else{TDSU=TDSU.filter(x=>!(x._ov&&x.id===t.id));TDSU.push({id:t.id,_ov:1,ov})}tdSave();toast('Đã lưu A, B, kiểu đặt, kéo giãn làm mặc định cho “'+t.n+'”')}
+function tdDelUser(){const t=tdGet(XD.tdi);const u=TDSU.find(x=>x.id===t.id);if(!u)return toast('Mẫu hệ thống – không xoá được (có thể ẩn bằng cách không dùng)');TDSU=TDSU.filter(x=>x.id!==t.id);tdSave();tdLoad('jdai');try{xdUI()}catch(e){}toast('Đã xoá mẫu')}
+function tdExport(){const b=new Blob([JSON.stringify({format:'mmn-tds',v:1,items:TDSU},null,1)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='tiet-dien-dung-san.json';a.click()}
+function tdImport(){const i=document.createElement('input');i.type='file';i.accept='.json';i.onchange=async()=>{try{const j=JSON.parse(await i.files[0].text());const L=(j.items||j||[]).filter(x=>x&&x.id&&(x.ops||x._ov));for(const x of L){TDSU=TDSU.filter(y=>y.id!==x.id);TDSU.push(x)}tdSave();try{xdUI()}catch(e){}toast(`Đã nhập ${L.length} mẫu tiết diện`)}catch(e){toast('File JSON không hợp lệ')}};i.click()}
+function tdSvg(t){const P=[];for(const o of t.ops){if(o.p)P.push(...o.p);if(o.c)P.push([o.c[0]-o.d/2,o.c[1]-o.d/2],[o.c[0]+o.d/2,o.c[1]+o.d/2])}if(!P.length)return'';let x0=Math.min(...P.map(p=>p[0]),0),x1=Math.max(...P.map(p=>p[0]),0),y0=Math.min(...P.map(p=>p[1])),y1=Math.max(...P.map(p=>p[1]));
+ const S=(q)=>`${(q[1]).toFixed(1)},${(-q[0]).toFixed(1)}`;const pad=Math.max(y1-y0,x1-x0)*.08+4;
+ return `<svg viewBox="${y0-pad} ${-x1-pad} ${y1-y0+2*pad} ${x1-x0+2*pad}" style="width:100%;height:70px;background:#fff;border:1px solid #dee2e6;border-radius:4px"><line x1="${y0-pad}" y1="0" x2="${y1+pad}" y2="0" stroke="#1971c2" stroke-dasharray="4 3" vector-effect="non-scaling-stroke"/>${t.ops.map(o=>o.p?`<polyline points="${o.p.map(S).join(' ')}${o.t!=='ln'?' '+S(o.p[0]):''}" fill="${o.t==='cut'?'#ffc9c9':o.t==='pk'?'#d3f9d8':'none'}" stroke="${o.t==='cut'?'#c92a2a':o.t==='ln'?'#7048e8':'#2b8a3e'}" vector-effect="non-scaling-stroke"/>`:`<circle cx="${o.c[1]}" cy="${-o.c[0]}" r="${o.d/2}" fill="#d3f9d8" stroke="#2b8a3e" vector-effect="non-scaling-stroke"/>`).join('')}<circle cx="0" cy="0" r="${pad/3}" fill="none" stroke="#f76707" vector-effect="non-scaling-stroke"/></svg><div style="font-size:10px;color:#868e96">Nét đứt xanh = mép ván · vòng cam = gốc đặt · xanh lá = hốc · đỏ = khoét thủng · tím = đường dao</div>`}
+{const ui4=xdUI;xdUI=function(){const pi=XD._tdiPrev;ui4();if(tool!=='tdsput')return;if(pi!==undefined&&pi!==XD.tdi){tdLoad(XD.tdi);XD._tdiPrev=XD.tdi;return xdUI()}XD._tdiPrev=XD.tdi;const P=$('#xdPanel');if(!P||XD.fold)return;const c=document.createElement('div');c.className='card';const t=tdGet(XD.tdi);
+ c.innerHTML=tdSvg(t)+'<div style="display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-top:6px">'+[['save','💾 Lưu làm mặc định'],['new','＋ Tạo từ group chọn'],['del','🗑 Xoá gia công tiết diện'],['rm','✖ Xoá mẫu tự tạo'],['ex','⤓ Xuất JSON'],['im','⤒ Nhập JSON']].map(([k,l])=>`<button data-td="${k}" style="padding:4px;cursor:pointer;font-size:11px">${l}</button>`).join('')+'</div>';P.appendChild(c);
+ c.querySelectorAll('[data-td]').forEach(b=>b.onclick=()=>({save:tdSaveDef,new:tdFromGroup,del:tdDel,rm:tdDelUser,ex:tdExport,im:tdImport})[b.dataset.td]())}}
+{const rs17=rbSpecial;rbSpecial=function(){return rs17().concat([{id:'r:tdsput',n:'Tiết diện dựng sẵn – tay móc J, tay âm, tay co, khoá, rãnh cửa lùa… đặt Góc / Căn giữa / Đối xứng (TAB), kéo giãn, tạo mẫu từ group',g:'Sản xuất',k:'',fn:()=>setTool('tdsput'),tip:'Rê sát cạnh tấm để chọn cạnh'}])};Object.assign(RBSL,{'r:tdsput':'Tiết diện dựng sẵn'});Object.assign(RBIC,{'r:tdsput':'⌐'});
+ const t=RBTABS.find(x=>x[0]==='sx');if(t&&Array.isArray(t[2])){const g=t[2].find(g=>g[0]==='Bản lề');if(g)g[1].push('!r:tdsput')}try{rbRender()}catch(e){}}
 
 /* ===== Ván uốn cong v3 – vẽ theo khung / theo nét vẽ / theo khối, kèm xương dưỡng & tấm bịt ===== */
 const VU0={mode:'khung',R:150,t:17,H:720,two:false,tIn:6,gap:0,off:0,nE:1,pos:'trong',met:'xe',skinAuto:true,skin:2.5,kwNest:false,kw:3,ks:0,ext:0.3,cap:'none',capPos:'trong',rib:true,ribGap:400,ribTAuto:true,ribT:17,ribW:80,ribD:100,slot:true,slotX:0.2,ribMat:'go',ribAl:5,ribR:10,fold:false,dark:false};
@@ -6890,10 +6992,10 @@ function routeFiles(fs){const L=[...fs];const cad=L.find(f=>/\.(dxf|pdf|dwg)$/i.
 addEventListener('dragover',e=>{e.preventDefault()});addEventListener('drop',e=>{e.preventDefault();if(e.dataTransfer&&e.dataTransfer.files.length)routeFiles(e.dataTransfer.files)});
 document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&(e.key==='PageDown'||e.key==='PageUp')){e.preventDefault();switchDoc((DI+(e.key==='PageDown'?1:DOCS.length-1))%DOCS.length)}if(e.altKey&&/^[1-9]$/.test(e.key)){e.preventDefault();switchDoc(+e.key-1)}});
 addEventListener('beforeunload',()=>{stash();saveLocal()});
-window.MMN={roundCorners,corners2,ebInfo,ebArcFill,openEBS,ebTypes:()=>ebTypes(),temHTML,runLK,lkStats,get LKL(){return LKL},LKG,hingeRun,LKS,moiRay,moiRayDel,openLKS,openCNC,openSim,xdAuto,xdLatMake,xdMaiMake,lyName,lyParse,lyEdit,sixMPR,sixCIX,ptG,ptPreview,ppOrder,tpDXF,acProfile,ACP,OPK,mgFooting,mgRoofFrame,mgSelSame,mgIsoMat,cgBuild,cgFrame,TSset:v=>{TS=v},TSget:()=>TS,ttMat:()=>ttMat(),xdG:()=>xdG(),get MESHES(){return meshes},skmParse,skmImport,mlibLoad,mlibUse,xdRailGeo:(a,b,c)=>xdRailGeo(a,b,c),RAILS,svOpen,svBuild,svGeo,svNorm,svCheck,svStat,svAttach,SVget:()=>SV,SVset:v=>{SV=v},sawPlan,sawHTML,sawCSV,openSaw,laserSheet,sixFiles,sixExport,ppSheetFiles,ppName,gcSheet:S=>gcSheet(S),prodParts2:()=>prodParts(),nestDXF:()=>nestDXF(),skpImport:(a,b)=>skpImport(a,b),ttLayout,ttCount,ttReport,TTK,UIAPI,TOOLS,tagsOf,XDH,xdG,xdDoorsInRoom,snap:()=>snap(),endOp:m=>endOp(m),xdChainRebuild,xdLvCopy,xdLvShow,xdSweep,PHAO,OPK,xdSlabRegen,xdTreeGeo,xdRailMake,xdGateGeo,xdStairMake,TREES,xdRect,xdRects,xdTube,PIPES,xdHouseAt,xdRoomAny,xdColGeo,xdDevGeo,DV,NGOI,impDXF,impPDF,impVote,impNum,XD,xdWallMake,xdRooms,xdSlabCreate,xdQty,xdWallGeo,xdOpModel,xdRegen,VU,vuMake,vuFillet,vuOff,vuKhung,vuProfile,vuSolid,vuCommit,vuApply,vuNetSpec,vuChain,TSg:()=>TS,vcCreate,vcMeta,vcEdit,VC,temPDF,temCanvas,openRename,RNV,rnApply,rnQuote,openTemDes,temHTML,lapRapHTML,QRM,C128,TEMS:()=>TEMS,skpImport,skpOpen,daeTree,skpPanel,openLedSet,LEDLIB:()=>LEDLIB,led2Plan,openTuLib,tuCreate,tuFit,tuDims,tuPlaceMy,tuSaveSel,MYL:()=>MYL,tuRegen,tuPlan,KC,simParse,SIM,nestSmart,dogGeom,cncTools,LS,ledSimToggle,exportCNC,get world(){return world},hingeDel,hingePlan,ebPanel,openNest,runNest,gcSheet,prodParts,get NEST(){return NEST},nestDXF,zipStore,temHTML,CNC,BLO,ebTotals,applyHole,PN,MT2,MGROUPS,gopTam,catTheo,mongCai,ngamAmDuong,khuDao,boTatCa,nepOffset,taoMat,fixTam,lamMem,loBan,duoiTam,khoaTruc,stretchDo,makeCompUI,MT,gapAt,panelsIn,collectParts,faceToPanel,checkOverlap,PLUG,addPluginCode,SAMPLES,newDoc,switchDoc,closeDoc,get DOCS(){return DOCS},get DI(){return DI},openMenu,menuFor,pasteClip,copySel,flipSel,get M(){return M},get sel(){return sel},get TS(){return TS},get ctx(){return ctx},get cache(){return cache},runLienKet,runDanNep,ganTemUI,findJoints,lkScope,trimKnife,dimTongThe,magicDim,noiNetHo,timCanhHo,khauMenu,toggleSmart,spStart,hitLeaf,cutLeafLine,holeLeaf,rotAx,alignSel,mirCopy,smartThick:()=>smartThick(),cutLeaf,isoToggle,openRAI,raiPrompt,raiCapture,raiMats,mlPlan,LIBM,libDef,lopt,toggleMLib,serSel,placeMine,polysOfData,hwPlan,exportCNC,drillCsv,cutList,leavesOf,deepHit,setTool,rebuild,proj,walk,setView,fit,undo,intersectSel,openImport,makeGroup,C,placeCam};
+window.MMN={roundCorners,corners2,ebInfo,ebArcFill,openEBS,ebTypes:()=>ebTypes(),temHTML,runLK,lkStats,get LKL(){return LKL},LKG,hingeRun,LKS,moiRay,moiRayDel,openLKS,openCNC,openSim,xdAuto,xdLatMake,xdMaiMake,lyName,lyParse,lyEdit,sixMPR,sixCIX,ptG,ptPreview,ppOrder,tpDXF,acProfile,ACP,OPK,tdApply,tdFrame,tdPlace,tdAll,tdLoad,mgFooting,mgRoofFrame,mgSelSame,mgIsoMat,cgBuild,cgFrame,TSset:v=>{TS=v},TSget:()=>TS,ttMat:()=>ttMat(),xdG:()=>xdG(),get MESHES(){return meshes},skmParse,skmImport,mlibLoad,mlibUse,xdRailGeo:(a,b,c)=>xdRailGeo(a,b,c),RAILS,svOpen,svBuild,svGeo,svNorm,svCheck,svStat,svAttach,SVget:()=>SV,SVset:v=>{SV=v},sawPlan,sawHTML,sawCSV,openSaw,laserSheet,sixFiles,sixExport,ppSheetFiles,ppName,gcSheet:S=>gcSheet(S),prodParts2:()=>prodParts(),nestDXF:()=>nestDXF(),skpImport:(a,b)=>skpImport(a,b),ttLayout,ttCount,ttReport,TTK,UIAPI,TOOLS,tagsOf,XDH,xdG,xdDoorsInRoom,snap:()=>snap(),endOp:m=>endOp(m),xdChainRebuild,xdLvCopy,xdLvShow,xdSweep,PHAO,OPK,xdSlabRegen,xdTreeGeo,xdRailMake,xdGateGeo,xdStairMake,TREES,xdRect,xdRects,xdTube,PIPES,xdHouseAt,xdRoomAny,xdColGeo,xdDevGeo,DV,NGOI,impDXF,impPDF,impVote,impNum,XD,xdWallMake,xdRooms,xdSlabCreate,xdQty,xdWallGeo,xdOpModel,xdRegen,VU,vuMake,vuFillet,vuOff,vuKhung,vuProfile,vuSolid,vuCommit,vuApply,vuNetSpec,vuChain,TSg:()=>TS,vcCreate,vcMeta,vcEdit,VC,temPDF,temCanvas,openRename,RNV,rnApply,rnQuote,openTemDes,temHTML,lapRapHTML,QRM,C128,TEMS:()=>TEMS,skpImport,skpOpen,daeTree,skpPanel,openLedSet,LEDLIB:()=>LEDLIB,led2Plan,openTuLib,tuCreate,tuFit,tuDims,tuPlaceMy,tuSaveSel,MYL:()=>MYL,tuRegen,tuPlan,KC,simParse,SIM,nestSmart,dogGeom,cncTools,LS,ledSimToggle,exportCNC,get world(){return world},hingeDel,hingePlan,ebPanel,openNest,runNest,gcSheet,prodParts,get NEST(){return NEST},nestDXF,zipStore,temHTML,CNC,BLO,ebTotals,applyHole,PN,MT2,MGROUPS,gopTam,catTheo,mongCai,ngamAmDuong,khuDao,boTatCa,nepOffset,taoMat,fixTam,lamMem,loBan,duoiTam,khoaTruc,stretchDo,makeCompUI,MT,gapAt,panelsIn,collectParts,faceToPanel,checkOverlap,PLUG,addPluginCode,SAMPLES,newDoc,switchDoc,closeDoc,get DOCS(){return DOCS},get DI(){return DI},openMenu,menuFor,pasteClip,copySel,flipSel,get M(){return M},get sel(){return sel},get TS(){return TS},get ctx(){return ctx},get cache(){return cache},runLienKet,runDanNep,ganTemUI,findJoints,lkScope,trimKnife,dimTongThe,magicDim,noiNetHo,timCanhHo,khauMenu,toggleSmart,spStart,hitLeaf,cutLeafLine,holeLeaf,rotAx,alignSel,mirCopy,smartThick:()=>smartThick(),cutLeaf,isoToggle,openRAI,raiPrompt,raiCapture,raiMats,mlPlan,LIBM,libDef,lopt,toggleMLib,serSel,placeMine,polysOfData,hwPlan,exportCNC,drillCsv,cutList,leavesOf,deepHit,setTool,rebuild,proj,walk,setView,fit,undo,intersectSel,openImport,makeGroup,C,placeCam};
 }
 
-setTimeout(()=>{try{const t=document.querySelector("#toast");t.textContent="MMN Vẽ 3D – bản 4.82";t.classList.add("show");setTimeout(()=>t.classList.remove("show"),3000)}catch(e){}},600);
+setTimeout(()=>{try{const t=document.querySelector("#toast");t.textContent="MMN Vẽ 3D – bản 4.83";t.classList.add("show");setTimeout(()=>t.classList.remove("show"),3000)}catch(e){}},600);
 </script>
 <script>if("serviceWorker"in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></body>
 </html>

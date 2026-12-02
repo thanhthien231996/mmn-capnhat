@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="google" content="notranslate">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>MMN Vẽ 3D – bản 4.69</title>
+<title>MMN Vẽ 3D – bản 4.70</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -487,7 +487,7 @@ body.rbon #updBtn .lb{display:none}body.rbon #updBtn{width:34px;justify-content:
 <body>
 <div class="app">
  <div class="top">
-  <div class="logo"><b>MMN</b><span>Vẽ 3D</span><small>Bản 4.69</small></div>
+  <div class="logo"><b>MMN</b><span>Vẽ 3D</span><small>Bản 4.70</small></div>
   <input id="fname" aria-label="Tên bản vẽ">
   <button class="tb" data-a="new" title="Bản vẽ mới trong tab mới">＋<span class="lb">Mới</span></button>
   <button class="tb" data-a="open" title="Mở bản vẽ .json, hoặc nhập .dae/.obj xuất từ SketchUp">📂<span class="lb">Mở / Nhập</span></button>
@@ -835,7 +835,7 @@ root.MMNGeo={offsetPts,bool2d,polyArea,circle2,rect2,panelGeo,boxToPanel,regionT
 
 </script>
 <script>
-window.MMN_VER="4.69";
+window.MMN_VER="4.70";
 /* MMN Vẽ 3D – giao diện & bộ công cụ kiểu SketchUp */
 {
 'use strict';
@@ -5560,7 +5560,8 @@ function xdStairMake(a,dir,st){const H=+st.sH||3300,W=+st.sW||1000,n=Math.max(2,
   if(li<legs.length-1){const zt=z0+k*rh,run=m*g;const LO=[O[0]+e1[0]*run,O[1]+e1[1]*run,0];const LD=st.sT==='U'?2*W+100:W;xdOBox(B,[LO[0],LO[1],0],e1,e2,ez,0,W,turn>0?-W/2:-(LD-W/2),turn>0?LD-W/2:W/2,zt-150,zt);
    const ne1=st.sT==='U'?[-e1[0],-e1[1],0]:[e2[0]*turn,e2[1]*turn,0],ne2=st.sT==='U'?[-e2[0],-e2[1],0]:[-e1[0]*turn,-e1[1]*turn,0];
    O=st.sT==='U'?[LO[0]+e2[0]*turn*(W+100),LO[1]+e2[1]*turn*(W+100),zt]:[LO[0]+e1[0]*W/2+e2[0]*turn*W/2,LO[1]+e1[1]*W/2+e2[1]*turn*W/2,zt];if(st.sT==='U')O=[O[0],O[1],zt];
-   railL.push([LO[0]+e2[0]*(W/2-40),LO[1]+e2[1]*(W/2-40),zt]);railR.push([LO[0]-e2[0]*(W/2-40),LO[1]-e2[1]*(W/2-40),zt]);e1=ne1;e2=ne2;O=[O[0],O[1],z0]}}
+   {const P=(u,v)=>[LO[0]+e1[0]*u+e2[0]*v,LO[1]+e1[1]*u+e2[1]*v,zt],U=st.sT==='U';for(const [rl,sg] of [[railL,1],[railR,-1]]){const inner=sg===turn;
+     if(U)rl.push(...(inner?[P(40,sg*(W/2-40)),P(40,sg*(W/2+140))]:[P(W-40,sg*(W/2-40)),P(W-40,-sg*(1.5*W+60))]));else rl.push(inner?P(40,sg*(W/2-40)):P(W-40,sg*(W/2-40)))}}e1=ne1;e2=ne2;O=[O[0],O[1],z0]}}
  const gg=G.newGeo(),id0='d'+nid();M.defs[id0]={name:'Bậc thang',comp:false,type:'Mô hình',g:B.g};gg.i.push({id:nid(),def:id0,m:new T.Matrix4().toArray(),mat:xdMat('Bậc thang đá','#d6d0c4')});
  if(st.sRail){for(const rl of[railL,railR]){if(rl.length<2)continue;const r=xdRailGeo(rl,'nan',900);const id='d'+nid();M.defs[id]={name:'Lan can cầu thang',comp:false,type:'Mô hình',g:r.g,xd:{k:'lancan',rt:'nan',L:r.L,nPost:r.nPost,nBar:r.nBar,H:900}};gg.i.push({id:nid(),def:id,m:new T.Matrix4().toArray()})}}
  return{g:gg,n,rh,g:gg,run:n*g}}
@@ -6507,7 +6508,7 @@ addEventListener('beforeunload',()=>{stash();saveLocal()});
 window.MMN={roundCorners,corners2,ebInfo,ebArcFill,openEBS,ebTypes:()=>ebTypes(),temHTML,runLK,lkStats,get LKL(){return LKL},LKG,hingeRun,LKS,moiRay,moiRayDel,openLKS,openCNC,openSim,xdAuto,xdLatMake,xdMaiMake,lyName,lyParse,lyEdit,sixMPR,sixCIX,ptG,ptPreview,ppOrder,tpDXF,svOpen,svBuild,svGeo,svNorm,svCheck,svStat,svAttach,SVget:()=>SV,SVset:v=>{SV=v},sawPlan,sawHTML,sawCSV,openSaw,laserSheet,sixFiles,sixExport,ppSheetFiles,ppName,gcSheet:S=>gcSheet(S),prodParts2:()=>prodParts(),nestDXF:()=>nestDXF(),skpImport:(a,b)=>skpImport(a,b),ttLayout,ttCount,ttReport,TTK,UIAPI,TOOLS,tagsOf,XDH,xdG,xdDoorsInRoom,snap:()=>snap(),endOp:m=>endOp(m),xdChainRebuild,xdLvCopy,xdLvShow,xdSweep,PHAO,OPK,xdSlabRegen,xdTreeGeo,xdRailMake,xdGateGeo,xdStairMake,TREES,xdRect,xdRects,xdTube,PIPES,xdHouseAt,xdRoomAny,xdColGeo,xdDevGeo,DV,NGOI,impDXF,impPDF,impVote,impNum,XD,xdWallMake,xdRooms,xdSlabCreate,xdQty,xdWallGeo,xdOpModel,xdRegen,VU,vuMake,vuFillet,vuOff,vuKhung,vuProfile,vuSolid,vuCommit,vuApply,vuNetSpec,vuChain,TSg:()=>TS,vcCreate,vcMeta,vcEdit,VC,temPDF,temCanvas,openRename,RNV,rnApply,rnQuote,openTemDes,temHTML,lapRapHTML,QRM,C128,TEMS:()=>TEMS,skpImport,skpOpen,daeTree,skpPanel,openLedSet,LEDLIB:()=>LEDLIB,led2Plan,openTuLib,tuCreate,tuFit,tuDims,tuPlaceMy,tuSaveSel,MYL:()=>MYL,tuRegen,tuPlan,KC,simParse,SIM,nestSmart,dogGeom,cncTools,LS,ledSimToggle,exportCNC,get world(){return world},hingeDel,hingePlan,ebPanel,openNest,runNest,gcSheet,prodParts,get NEST(){return NEST},nestDXF,zipStore,temHTML,CNC,BLO,ebTotals,applyHole,PN,MT2,MGROUPS,gopTam,catTheo,mongCai,ngamAmDuong,khuDao,boTatCa,nepOffset,taoMat,fixTam,lamMem,loBan,duoiTam,khoaTruc,stretchDo,makeCompUI,MT,gapAt,panelsIn,collectParts,faceToPanel,checkOverlap,PLUG,addPluginCode,SAMPLES,newDoc,switchDoc,closeDoc,get DOCS(){return DOCS},get DI(){return DI},openMenu,menuFor,pasteClip,copySel,flipSel,get M(){return M},get sel(){return sel},get TS(){return TS},get ctx(){return ctx},get cache(){return cache},runLienKet,runDanNep,ganTemUI,findJoints,lkScope,trimKnife,dimTongThe,magicDim,noiNetHo,timCanhHo,khauMenu,toggleSmart,spStart,hitLeaf,cutLeafLine,holeLeaf,rotAx,alignSel,mirCopy,smartThick:()=>smartThick(),cutLeaf,isoToggle,openRAI,raiPrompt,raiCapture,raiMats,mlPlan,LIBM,libDef,lopt,toggleMLib,serSel,placeMine,polysOfData,hwPlan,exportCNC,drillCsv,cutList,leavesOf,deepHit,setTool,rebuild,proj,walk,setView,fit,undo,intersectSel,openImport,makeGroup,C,placeCam};
 }
 
-setTimeout(()=>{try{const t=document.querySelector("#toast");t.textContent="MMN Vẽ 3D – bản 4.69";t.classList.add("show");setTimeout(()=>t.classList.remove("show"),3000)}catch(e){}},600);
+setTimeout(()=>{try{const t=document.querySelector("#toast");t.textContent="MMN Vẽ 3D – bản 4.70";t.classList.add("show");setTimeout(()=>t.classList.remove("show"),3000)}catch(e){}},600);
 </script>
 </body>
 </html>

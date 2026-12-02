@@ -1,1 +1,1 @@
-{"version": "4.73", "html": "MMN-Ve-3D-ban-4.73.html", "notes": "Vùng vẽ: tắt lưới ô vuông (bật lại ở Hiển thị → Lưới ô vuông); chỉ vẽ phía trên mặt đất Z ≥ 0 (tắt ở Hiển thị → Chỉ Z dương)"}
+{"version": "4.74", "html": "MMN-Ve-3D-ban-4.74.html", "notes": "Vật liệu có vân (ảnh texture) hiển thị 3D; nhập bộ vật liệu SketchUp .skm hoặc .zip (mỗi hãng 1 thư mục) vào kho vật liệu dùng chung; tìm mã vân, bấm để tô; chỉnh kích thước & xoay vân"}

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="google" content="notranslate">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>MMN Vẽ 3D – bản 4.92</title>
+<title>MMN Vẽ 3D – bản 4.93</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -487,7 +487,7 @@ body.rbon #updBtn .lb{display:none}body.rbon #updBtn{width:34px;justify-content:
 <body>
 <div class="app">
  <div class="top">
-  <div class="logo"><b>MMN</b><span>Vẽ 3D</span><small>Bản 4.92</small></div>
+  <div class="logo"><b>MMN</b><span>Vẽ 3D</span><small>Bản 4.93</small></div>
   <input id="fname" aria-label="Tên bản vẽ">
   <button class="tb" data-a="new" title="Bản vẽ mới trong tab mới">＋<span class="lb">Mới</span></button>
   <button class="tb" data-a="open" title="Mở bản vẽ .json, hoặc nhập .dae/.obj xuất từ SketchUp">📂<span class="lb">Mở / Nhập</span></button>
@@ -835,7 +835,7 @@ root.MMNGeo={offsetPts,bool2d,polyArea,circle2,rect2,panelGeo,boxToPanel,regionT
 
 </script>
 <script>
-window.MMN_VER="4.92";
+window.MMN_VER="4.93";
 /* MMN Vẽ 3D – giao diện & bộ công cụ kiểu SketchUp */
 {
 'use strict';
@@ -3479,17 +3479,27 @@ function hingePlan(op){op=op||{};const W=walk(),L0=op.L0||leavesOf(W.g,new T.Mat
   const n=+BLO.n||hgN(sz),e=Math.min(+BLO.e||100,sz/3),zs=n<2?[(z0+z1)/2]:[...Array(n)].map((_,i)=>z0+e+(sz-2*e)*i/(n-1));
   out.push({lf,a,l,dir,w,ed:c.ed,cl,zs,side:c.s})}
  return{plans:out,sk,nd:doors.length}}
-function hingeRun(op){const R=hingePlan(op);if(!R.nd)return toast(sel.i.size?'Trong vùng chọn không có cánh tủ nào':'Không tìm thấy cánh tủ nào (tên/loại “Cánh”)');
- if(!R.plans.length)return toast('Không lắp được: '+[R.sk.has&&R.sk.has+' cánh đã có bản lề',R.sk.noside&&R.sk.noside+' cánh không thấy hông tủ phía sau',R.sk.flat&&R.sk.flat+' cánh nằm ngang'].filter(Boolean).join(' · '));
- snap();const W=walk(),hd=+MT2.hd||3,hz=+MT2.hz||10,bl=MT2.bl||'thang';let nh=0,nd=0;
+function hingeRun(op){op=op||{};const R=hingePlan(op);if(!R.nd)return op.silent?0:toast(sel.i.size?'Trong vùng chọn không có cánh tủ nào':'Không tìm thấy cánh tủ nào (tên/loại “Cánh”)');
+ if(!R.plans.length)return op.silent?0:toast('Không lắp được: '+[R.sk.has&&R.sk.has+' cánh đã có bản lề',R.sk.noside&&R.sk.noside+' cánh không thấy hông tủ phía sau',R.sk.flat&&R.sk.flat+' cánh nằm ngang'].filter(Boolean).join(' · '));
+ if(!op.silent)snap();const W=walk(),hd=+MT2.hd||3,hz=+MT2.hz||10,bl=MT2.bl||'thang';let nh=0,nd=0;
  for(const p of R.plans){const dv=p.a===1?[0,p.dir]:[p.dir,0],th=Math.atan2(-dv[0],dv[1]),lx=[Math.cos(th),Math.sin(th)],ev=p.l===0?[p.ed?1:-1,0]:[0,p.ed?1:-1];const s=ev[0]*lx[0]+ev[1]*lx[1]>0?'R':'L';
   const hg=hgG(),[s0,s1]=bxa(p.side.o.b,p.a),fs=p.dir>0?s0:s1,sa=fs+p.dir*hgSA(hg);const sg=s==='R'?1:-1,tE=p.ed?1:-1,xsA=Math.max(-4,Math.min(40,(p.side.face-p.cl)*tE)),yc=Math.max(20,Math.min(80,Math.abs(sa-p.w)));const bx=(q0,q1,y0,y1,z0,z1)=>pBox(Math.min(q0*sg,q1*sg),y0,z0,Math.max(q0*sg,q1*sg),y1,z1);
   const hk=MT2.blk||'ivis3d';const def=hwDef('banle5:'+hk+':'+bl+':'+s+':'+Math.round(xsA)+':'+Math.round(yc)+':'+hg.A+':'+hg.D,(HGK.find(x=>x[0]===hk)||HGK[2])[1]+' – '+({thang:'thẳng',cong:'cong',lot:'lọt lòng'}[bl]||''),{k:'banle',v:bl,t:hk},hgParts(hk,bx,xsA,yc,sg));
-  for(const z of p.zs){const P=new T.Vector3();P.setComponent(p.a,p.w);P.setComponent(p.l,p.cl);P.z=z;const m=new T.Matrix4().makeRotationZ(th).setPosition(P.x,P.y,P.z);const ins={id:nid(),def,m:m.toArray()};W.g.i.push(ins);nh++;
+  for(const z of p.zs){const P=new T.Vector3();P.setComponent(p.a,p.w);P.setComponent(p.l,p.cl);P.z=z;const m=new T.Matrix4().makeRotationZ(th).setPosition(P.x,P.y,P.z);const ins={id:nid(),def,m:m.toArray(),hg:{door:p.lf.ins.id,db:hgBK(p.lf.b),ed:p.ed,cfg:{blk:MT2.blk||'ivis3d',bl,n:+BLO.n||0,e:+BLO.e||100}}};W.g.i.push(ins);nh++;
    const own='i'+ins.id,D=+hg.D||0,A2=(+hg.A||0)/2,inw=p.ed?-1:1;if(D>0){if(A2>0&&A2*2<D){/* con nhộng: lỗ tròn D xén phẳng trên/dưới, cao A (song song mép cánh là chiều A) */const pts=hgCN(D,A2*2).map(([u,w])=>{const q=P.clone();q.setComponent(p.l,p.cl+u);q.z=z+w;return q});nd+=addPocketW(p.lf,pts,12.5,own,'Bản lề')?1:0}else nd+=addDrill(p.lf,P,D,12.5,own,'Bản lề')?1:0}
    if(+hg.d>0&&+hg.L1>0)for(const dz of[-hg.L1/2,hg.L1/2]){const Q=P.clone();Q.setComponent(p.l,p.cl+inw*(+hg.B||0));Q.z=z+dz;nd+=addDrill(p.lf,Q,+hg.d,Math.min(hz,10),own,'Vít bản lề')?1:0}
    const H=hg.h||[];H.forEach((dd,j)=>{if(!(+dd>0))return;const col=j<3?(+hg.N1||0):(+hg.N1||0)+(+hg.N2||0),row=[1,0,-1][j%3]*(+hg.L2||0)/2;const Q=new T.Vector3();Q.setComponent(p.l,p.side.face);Q.setComponent(p.a,fs+p.dir*col);Q.z=z+row;nd+=addDrill(p.side.o,Q,+dd,hz,own,'Đế bản lề')?1:0})}}
- const sk=R.sk;endOp(`Đã lắp ${nh} bản lề cho ${R.plans.length} cánh · ${nd} lỗ khoan${sk.has?` · bỏ qua ${sk.has} cánh đã có`:''}${sk.noside?` · ${sk.noside} cánh không thấy hông`:''}`)}
+ if(op.silent)return nh;const sk=R.sk;endOp(`Đã lắp ${nh} bản lề cho ${R.plans.length} cánh · ${nd} lỗ khoan${sk.has?` · bỏ qua ${sk.has} cánh đã có`:''}${sk.noside?` · ${sk.noside} cánh không thấy hông`:''}`)}
+const hgBK=b=>[b.min.x,b.min.y,b.min.z,b.max.x,b.max.y,b.max.z].map(v=>Math.round(v)).join(',');
+/* tự tính lại bản lề khi cánh đổi kích thước / vị trí (kéo giãn tủ, dựng lại tủ…) */
+let HGA=false;function hgAuto(){if(HGA)return 0;const W=walk();const H=W.g.i.filter(i=>i.hg&&M.defs[i.def]&&M.defs[i.def].hw&&M.defs[i.def].hw.k==='banle');if(!H.length)return 0;HGA=true;let nch=0;try{boxMemo.clear()}catch(e){}
+ try{const L0=leavesOf(W.g,new T.Matrix4(),[]);const doors=L0.filter(isDoor);const grp=new Map();for(const h of H){const k=h.hg.door+'|'+h.hg.db+'|'+h.hg.ed;(grp.get(k)||grp.set(k,[]).get(k)).push(h)}
+  for(const [k,hs] of grp){const h0=hs[0];let lf=doors.find(l=>l.ins.id===h0.hg.door);if(!lf){const pt=new T.Vector3().setFromMatrixPosition(new T.Matrix4().fromArray(h0.m));lf=doors.find(l=>l.b.clone().expandByScalar(30).containsPoint(pt))}
+   if(lf&&hgBK(lf.b)===h0.hg.db)continue;
+   const own=new Set(hs.map(h=>'i'+h.id));W.g.i=W.g.i.filter(i=>!hs.includes(i));for(const l of L0){const pn=l.pn;if(!pn)continue;const hasD=(pn.D||[]).some(D=>own.has(D.own)),hasK=(pn.K||[]).some(K=>own.has(K.own));if(hasD||hasK){const d=PN.uniq(l.ins);d.pn.D=(d.pn.D||[]).filter(D=>!own.has(D.own));d.pn.K=(d.pn.K||[]).filter(K=>!own.has(K.own));PN.regen(d)}}
+   nch++;if(!lf)continue;const c=h0.hg.cfg,sv=[MT2.blk,MT2.bl,BLO.n,BLO.e];MT2.blk=c.blk;MT2.bl=c.bl;BLO.n=c.n;BLO.e=c.e;try{hingeRun({only:lf,ed:h0.hg.ed,L0:leavesOf(W.g,new T.Matrix4(),[]),silent:true})}finally{[MT2.blk,MT2.bl,BLO.n,BLO.e]=sv}}
+ }finally{HGA=false}if(nch)setTimeout(()=>toast(`Đã tính lại bản lề cho ${nch} cánh theo kích thước mới`),50);return nch}
+{const eo0=endOp;endOp=function(){try{hgAuto()}catch(e){console.error(e)}return eo0.apply(this,arguments)}}
 async function hingeUI(){const v=await UIAPI.inputbox(['Cạnh lắp khi 2 bên đều có hông','Cách đầu/cuối cánh (mm)','Số bản lề mỗi cánh (0 = tự theo chiều cao)','Loại bản lề','Bỏ qua cánh đã có bản lề','Mẫu bản lề'],[BLO.side==='phai'?'Phải':'Trái',BLO.e,BLO.n,{thang:'Thẳng (phủ ngoài)',cong:'Cong (phủ nửa)',lot:'Lọt lòng'}[MT2.bl||'thang'],BLO.skip?'Có':'Không',(HGK.find(x=>x[0]===(MT2.blk||'ivis3d'))||HGK[2])[1]],'Tạo bản lề tự động – '+(sel.i.size?'cánh trong vùng chọn':'mọi cánh trong vùng đang sửa'),['Trái|Phải','','','Thẳng (phủ ngoài)|Cong (phủ nửa)|Lọt lòng','Có|Không',HGK.map(x=>x[1]).join('|')]);if(!v)return;MT2.blk=(HGK.find(x=>x[1]===v[5])||HGK[2])[0];
  BLO.side=v[0]==='Phải'?'phai':'trai';BLO.e=+v[1]||100;BLO.n=Math.max(0,Math.min(8,+v[2]||0));MT2.bl=/Cong/.test(v[3])?'cong':/Lọt/.test(v[3])?'lot':'thang';BLO.skip=v[4]!=='Không';try{localStorage.setItem('mmn.blo',JSON.stringify(BLO))}catch(e){}hingeRun()}
 function hingeDel(){const L=lkScope();const own=new Set();for(const lf of L)for(const D of[...(lf.pn.D||[]),...(lf.pn.K||[])])if(/Bản lề/.test(D.tag||'')&&D.own)own.add(D.own);
@@ -6589,8 +6599,8 @@ XDTOOLS.push();
 /* phím Enter / Esc cho các công cụ mới */
 addEventListener('keydown',e=>{const t=TOOLS[tool];if(!['mgarea','mgpath','mgscatter'].includes(tool)||!t||!t.key)return;const tg=e.target;if(tg&&tg.matches&&tg.matches('input,textarea,select'))return;if(['Enter','Escape'].includes(e.key)&&t.key(e)){e.preventDefault();e.stopPropagation()}},true);
 /* ===== Lắp bản lề từng cánh: rê chuột thấy "Cánh hợp lệ", tam giác chiều mở, chọn mẫu bản lề ===== */
-XDTOOLS.push('blput');XDF.blput=['Lắp bản lề',[['blk','Mẫu bản lề',()=>HGK.map(h=>[h[0],h[1]])],['bl','Kiểu tay',[['thang','Thẳng (phủ ngoài)'],['cong','Cong (phủ nửa)'],['lot','Lọt lòng']]],['bln','Số bản lề (0 = tự)','n'],['ble','Cách đầu cánh (mm)','n']]];
-if(XD.blk===undefined)XD.blk=MT2.blk||'ivis3d';if(XD.bl===undefined)XD.bl=MT2.bl||'thang';if(XD.bln===undefined)XD.bln=BLO.n||0;if(XD.ble===undefined)XD.ble=BLO.e||100;
+XDTOOLS.push('blput');XDF.blput=['Lắp bản lề',[['blk','Mẫu bản lề',()=>HGK.map(h=>[h[0],h[1]])],['bl','Kiểu tay',[['thang','Thẳng (phủ ngoài)'],['cong','Cong (phủ nửa)'],['lot','Lọt lòng']]],['bln','Số bản lề (0 = tự theo bảng chia)','n'],['ble','Cách đầu cánh (mm)','n']]];
+if(XD.blk===undefined)XD.blk=MT2.blk||'ivis3d';if(XD.bl===undefined)XD.bl=MT2.bl||'thang';if(XD.bln===undefined||!XD._blnMig){XD.bln=0;XD._blnMig=1}if(XD.ble===undefined)XD.ble=BLO.e||100;
 function blFind(e){const s=scr(e);setRay(s);const fh=faceHit();if(!fh)return null;const W=walk(),L0=TS.blL0||(TS.blL0=leavesOf(W.g,new T.Matrix4(),[]));const ids=fh.path.split('/').map(Number);
  const lf=L0.find(l=>ids.includes(l.ins.id)&&isDoor(l));if(!lf)return null;return{lf,p:fh.p.clone().applyMatrix4(W.inv),L0,W}}
 function blOwnDel(lf){const own=new Set([...(lf.pn.D||[]),...(lf.pn.K||[])].filter(D=>/Bản lề/.test(D.tag||'')&&D.own).map(D=>D.own));if(!own.size)return 0;const W=walk();let n=0;
@@ -6613,7 +6623,7 @@ TOOLS.blput={hover(e){clearTemp();const h=blFind(e);if(!h){showInf(e,null,'Rê c
 
 /* ===== Cài đặt bản lề (thông số như isHUM: A B C L1 D d · L2 N1 N2 d1–d6 · bảng chia số bản lề) ===== */
 async function blSetUI(k){k=k||XD.blk||MT2.blk||'ivis3d';const g=hgG(k),nm=(HGK.find(x=>x[0]===k)||HGK[2])[1];
- const L=['A – con nhộng: đoạn kéo dài cốc (0 = cốc tròn)','B – tâm cốc → hàng vít cánh','C – mép cốc → mép cánh','L1 – khoảng 2 vít cánh','D – đường kính cốc (0 = không khoan cốc)','d – Ø vít cánh (0 = không khoan)','L2 – khoảng lỗ đế (trên ↔ dưới)','N1 – mép trước hông → cột lỗ 1','N2 – cột 1 → cột 2','Ø lỗ đế cột 1: trên, giữa, dưới (d1,d2,d3)','Ø lỗ đế cột 2: trên, giữa, dưới (d4,d5,d6)','Bảng chia số bản lề: từ-đến:số; …'];
+ const L=['A – con nhộng: chiều cao cốc sau khi xén (0 = cốc tròn)','B – tâm cốc → hàng vít cánh','C – mép cốc → mép cánh','L1 – khoảng 2 vít cánh','D – đường kính cốc (0 = không khoan cốc)','d – Ø vít cánh (0 = không khoan)','L2 – khoảng lỗ đế (trên ↔ dưới)','N1 – mép trước hông → cột lỗ 1','N2 – cột 1 → cột 2','Ø lỗ đế cột 1: trên, giữa, dưới (d1,d2,d3)','Ø lỗ đế cột 2: trên, giữa, dưới (d4,d5,d6)','Bảng chia số bản lề: từ-đến:số; …'];
  const h=g.h||[0,0,0,0,0,0];const v=await UIAPI.inputbox(L,[g.A,g.B,g.C,g.L1,g.D,g.d,g.L2,g.N1,g.N2,h.slice(0,3).join(','),h.slice(3).join(','),BLT.map(r=>r[0]+'-'+r[1]+':'+r[2]).join('; ')],'Cài đặt bản lề – '+nm);if(!v)return;
  const nums=s=>String(s).split(/[,; ]+/).map(x=>+x||0);const t=nums(v[9]).concat([0,0,0]).slice(0,3),u=nums(v[10]).concat([0,0,0]).slice(0,3);
  HGP[k]={A:+v[0]||0,B:+v[1]||0,C:+v[2]||0,L1:+v[3]||0,D:+v[4]||0,d:+v[5]||0,L2:+v[6]||0,N1:+v[7]||0,N2:+v[8]||0,h:t.concat(u)};
@@ -7485,10 +7495,10 @@ function routeFiles(fs){const L=[...fs];const cad=L.find(f=>/\.(dxf|pdf|dwg)$/i.
 addEventListener('dragover',e=>{e.preventDefault()});addEventListener('drop',e=>{e.preventDefault();if(e.dataTransfer&&e.dataTransfer.files.length)routeFiles(e.dataTransfer.files)});
 document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&(e.key==='PageDown'||e.key==='PageUp')){e.preventDefault();switchDoc((DI+(e.key==='PageDown'?1:DOCS.length-1))%DOCS.length)}if(e.altKey&&/^[1-9]$/.test(e.key)){e.preventDefault();switchDoc(+e.key-1)}});
 addEventListener('beforeunload',()=>{stash();saveLocal()});
-window.MMN={roundCorners,corners2,ebInfo,ebArcFill,openEBS,ebTypes:()=>ebTypes(),temHTML,runLK,lkStats,get LKL(){return LKL},LKG,hingeRun,LKS,moiRay,moiRayDel,openLKS,openCNC,openSim,xdAuto,xdLatMake,xdMaiMake,lyName,lyParse,lyEdit,sixMPR,sixCIX,ptG,ptPreview,ppOrder,tpDXF,acProfile,ACP,OPK,dwModel,DWL,cdCreate,cdApply,cdPlan,phSweep,phMake,PHL,phProf,wpChain,wpApplyCh,wpBuild,wpLayout,wpName,lvStart,lvApply,lvCommit,lvCancel,get LV(){return LV},tdApply,tdFrame,tdPlace,tdAll,tdLoad,mgFooting,mgRoofFrame,mgSelSame,mgIsoMat,cgBuild,cgFrame,TSset:v=>{TS=v},TSget:()=>TS,ttMat:()=>ttMat(),xdG:()=>xdG(),get MESHES(){return meshes},skmParse,skmImport,mlibLoad,mlibUse,xdRailGeo:(a,b,c)=>xdRailGeo(a,b,c),RAILS,svOpen,svBuild,svGeo,svNorm,svCheck,svStat,svAttach,SVget:()=>SV,SVset:v=>{SV=v},sawPlan,sawHTML,sawCSV,openSaw,laserSheet,sixFiles,sixExport,ppSheetFiles,ppName,gcSheet:S=>gcSheet(S),prodParts2:()=>prodParts(),nestDXF:()=>nestDXF(),skpImport:(a,b)=>skpImport(a,b),ttLayout,ttCount,ttReport,TTK,UIAPI,TOOLS,tagsOf,XDH,xdG,xdDoorsInRoom,snap:()=>snap(),endOp:m=>endOp(m),xdChainRebuild,xdLvCopy,xdLvShow,xdSweep,PHAO,OPK,xdSlabRegen,xdTreeGeo,xdRailMake,xdGateGeo,xdStairMake,TREES,xdRect,xdRects,xdTube,PIPES,xdHouseAt,xdRoomAny,xdColGeo,xdDevGeo,DV,NGOI,impDXF,impPDF,impVote,impNum,XD,xdWallMake,xdRooms,xdSlabCreate,xdQty,xdWallGeo,xdOpModel,xdRegen,VU,vuMake,vuFillet,vuOff,vuKhung,vuProfile,vuSolid,vuCommit,vuApply,vuNetSpec,vuChain,TSg:()=>TS,vcCreate,vcMeta,vcEdit,VC,temPDF,temCanvas,openRename,RNV,rnApply,rnQuote,openTemDes,temHTML,lapRapHTML,QRM,C128,TEMS:()=>TEMS,skpImport,skpOpen,daeTree,skpPanel,openLedSet,LEDLIB:()=>LEDLIB,led2Plan,openTuLib,tuCreate,tuFit,tuDims,tuPlaceMy,tuSaveSel,MYL:()=>MYL,tuRegen,tuPlan,KC,simParse,SIM,nestSmart,dogGeom,cncTools,LS,ledSimToggle,exportCNC,get world(){return world},hingeDel,hingePlan,ebPanel,openNest,runNest,gcSheet,prodParts,get NEST(){return NEST},nestDXF,zipStore,temHTML,CNC,BLO,ebTotals,applyHole,PN,MT2,MGROUPS,gopTam,catTheo,mongCai,ngamAmDuong,khuDao,boTatCa,nepOffset,taoMat,fixTam,lamMem,loBan,duoiTam,khoaTruc,stretchDo,makeCompUI,MT,gapAt,panelsIn,collectParts,faceToPanel,checkOverlap,PLUG,addPluginCode,SAMPLES,newDoc,switchDoc,closeDoc,get DOCS(){return DOCS},get DI(){return DI},openMenu,menuFor,pasteClip,copySel,flipSel,get M(){return M},get sel(){return sel},get TS(){return TS},get ctx(){return ctx},get cache(){return cache},runLienKet,runDanNep,ganTemUI,findJoints,lkScope,trimKnife,dimTongThe,magicDim,noiNetHo,timCanhHo,khauMenu,toggleSmart,spStart,hitLeaf,cutLeafLine,holeLeaf,rotAx,alignSel,mirCopy,smartThick:()=>smartThick(),cutLeaf,isoToggle,openRAI,raiPrompt,raiCapture,raiMats,mlPlan,LIBM,libDef,lopt,toggleMLib,serSel,placeMine,polysOfData,hwPlan,exportCNC,drillCsv,cutList,leavesOf,deepHit,setTool,rebuild,proj,walk,setView,fit,undo,intersectSel,openImport,makeGroup,C,placeCam};
+window.MMN={roundCorners,corners2,ebInfo,ebArcFill,openEBS,ebTypes:()=>ebTypes(),temHTML,runLK,lkStats,get LKL(){return LKL},LKG,hingeRun,LKS,moiRay,moiRayDel,openLKS,openCNC,openSim,xdAuto,xdLatMake,xdMaiMake,lyName,lyParse,lyEdit,sixMPR,sixCIX,ptG,ptPreview,ppOrder,tpDXF,acProfile,ACP,OPK,hgAuto,dwModel,DWL,cdCreate,cdApply,cdPlan,phSweep,phMake,PHL,phProf,wpChain,wpApplyCh,wpBuild,wpLayout,wpName,lvStart,lvApply,lvCommit,lvCancel,get LV(){return LV},tdApply,tdFrame,tdPlace,tdAll,tdLoad,mgFooting,mgRoofFrame,mgSelSame,mgIsoMat,cgBuild,cgFrame,TSset:v=>{TS=v},TSget:()=>TS,ttMat:()=>ttMat(),xdG:()=>xdG(),get MESHES(){return meshes},skmParse,skmImport,mlibLoad,mlibUse,xdRailGeo:(a,b,c)=>xdRailGeo(a,b,c),RAILS,svOpen,svBuild,svGeo,svNorm,svCheck,svStat,svAttach,SVget:()=>SV,SVset:v=>{SV=v},sawPlan,sawHTML,sawCSV,openSaw,laserSheet,sixFiles,sixExport,ppSheetFiles,ppName,gcSheet:S=>gcSheet(S),prodParts2:()=>prodParts(),nestDXF:()=>nestDXF(),skpImport:(a,b)=>skpImport(a,b),ttLayout,ttCount,ttReport,TTK,UIAPI,TOOLS,tagsOf,XDH,xdG,xdDoorsInRoom,snap:()=>snap(),endOp:m=>endOp(m),xdChainRebuild,xdLvCopy,xdLvShow,xdSweep,PHAO,OPK,xdSlabRegen,xdTreeGeo,xdRailMake,xdGateGeo,xdStairMake,TREES,xdRect,xdRects,xdTube,PIPES,xdHouseAt,xdRoomAny,xdColGeo,xdDevGeo,DV,NGOI,impDXF,impPDF,impVote,impNum,XD,xdWallMake,xdRooms,xdSlabCreate,xdQty,xdWallGeo,xdOpModel,xdRegen,VU,vuMake,vuFillet,vuOff,vuKhung,vuProfile,vuSolid,vuCommit,vuApply,vuNetSpec,vuChain,TSg:()=>TS,vcCreate,vcMeta,vcEdit,VC,temPDF,temCanvas,openRename,RNV,rnApply,rnQuote,openTemDes,temHTML,lapRapHTML,QRM,C128,TEMS:()=>TEMS,skpImport,skpOpen,daeTree,skpPanel,openLedSet,LEDLIB:()=>LEDLIB,led2Plan,openTuLib,tuCreate,tuFit,tuDims,tuPlaceMy,tuSaveSel,MYL:()=>MYL,tuRegen,tuPlan,KC,simParse,SIM,nestSmart,dogGeom,cncTools,LS,ledSimToggle,exportCNC,get world(){return world},hingeDel,hingePlan,ebPanel,openNest,runNest,gcSheet,prodParts,get NEST(){return NEST},nestDXF,zipStore,temHTML,CNC,BLO,ebTotals,applyHole,PN,MT2,MGROUPS,gopTam,catTheo,mongCai,ngamAmDuong,khuDao,boTatCa,nepOffset,taoMat,fixTam,lamMem,loBan,duoiTam,khoaTruc,stretchDo,makeCompUI,MT,gapAt,panelsIn,collectParts,faceToPanel,checkOverlap,PLUG,addPluginCode,SAMPLES,newDoc,switchDoc,closeDoc,get DOCS(){return DOCS},get DI(){return DI},openMenu,menuFor,pasteClip,copySel,flipSel,get M(){return M},get sel(){return sel},get TS(){return TS},get ctx(){return ctx},get cache(){return cache},runLienKet,runDanNep,ganTemUI,findJoints,lkScope,trimKnife,dimTongThe,magicDim,noiNetHo,timCanhHo,khauMenu,toggleSmart,spStart,hitLeaf,cutLeafLine,holeLeaf,rotAx,alignSel,mirCopy,smartThick:()=>smartThick(),cutLeaf,isoToggle,openRAI,raiPrompt,raiCapture,raiMats,mlPlan,LIBM,libDef,lopt,toggleMLib,serSel,placeMine,polysOfData,hwPlan,exportCNC,drillCsv,cutList,leavesOf,deepHit,setTool,rebuild,proj,walk,setView,fit,undo,intersectSel,openImport,makeGroup,C,placeCam};
 }
 
-setTimeout(()=>{try{const t=document.querySelector("#toast");t.textContent="MMN Vẽ 3D – bản 4.92";t.classList.add("show");setTimeout(()=>t.classList.remove("show"),3000)}catch(e){}},600);
+setTimeout(()=>{try{const t=document.querySelector("#toast");t.textContent="MMN Vẽ 3D – bản 4.93";t.classList.add("show");setTimeout(()=>t.classList.remove("show"),3000)}catch(e){}},600);
 </script>
 </body>
 </html>

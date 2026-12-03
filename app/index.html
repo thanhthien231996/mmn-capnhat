@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="google" content="notranslate">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>MMN Vẽ 3D – bản 4.83</title>
+<title>MMN Vẽ 3D – bản 4.84</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -487,7 +487,7 @@ body.rbon #updBtn .lb{display:none}body.rbon #updBtn{width:34px;justify-content:
 <body>
 <div class="app">
  <div class="top">
-  <div class="logo"><b>MMN</b><span>Vẽ 3D</span><small>Bản 4.83</small></div>
+  <div class="logo"><b>MMN</b><span>Vẽ 3D</span><small>Bản 4.84</small></div>
   <input id="fname" aria-label="Tên bản vẽ">
   <button class="tb" data-a="new" title="Bản vẽ mới trong tab mới">＋<span class="lb">Mới</span></button>
   <button class="tb" data-a="open" title="Mở bản vẽ .json, hoặc nhập .dae/.obj xuất từ SketchUp">📂<span class="lb">Mở / Nhập</span></button>
@@ -835,7 +835,7 @@ root.MMNGeo={offsetPts,bool2d,polyArea,circle2,rect2,panelGeo,boxToPanel,regionT
 
 </script>
 <script>
-window.MMN_VER="4.83";
+window.MMN_VER="4.84";
 /* MMN Vẽ 3D – giao diện & bộ công cụ kiểu SketchUp */
 {
 'use strict';
@@ -6708,6 +6708,106 @@ function tdSvg(t){const P=[];for(const o of t.ops){if(o.p)P.push(...o.p);if(o.c)
  c.querySelectorAll('[data-td]').forEach(b=>b.onclick=()=>({save:tdSaveDef,new:tdFromGroup,del:tdDel,rm:tdDelUser,ex:tdExport,im:tdImport})[b.dataset.td]())}}
 {const rs17=rbSpecial;rbSpecial=function(){return rs17().concat([{id:'r:tdsput',n:'Tiết diện dựng sẵn – tay móc J, tay âm, tay co, khoá, rãnh cửa lùa… đặt Góc / Căn giữa / Đối xứng (TAB), kéo giãn, tạo mẫu từ group',g:'Sản xuất',k:'',fn:()=>setTool('tdsput'),tip:'Rê sát cạnh tấm để chọn cạnh'}])};Object.assign(RBSL,{'r:tdsput':'Tiết diện dựng sẵn'});Object.assign(RBIC,{'r:tdsput':'⌐'});
  const t=RBTABS.find(x=>x[0]==='sx');if(t&&Array.isArray(t[2])){const g=t[2].find(g=>g[0]==='Bản lề');if(g)g[1].push('!r:tdsput')}try{rbRender()}catch(e){}}
+/* ===== Megasu nâng cao: Điểm hút · Ngẫu nhiên · Lồng lưới (Lattice) · Bung rời – xem trước trực tiếp, thanh trượt ===== */
+let LV=null;const LVT=['mgattr','mgrnd','mglat','mgexp'];
+const lvRng=s=>()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const lvSS=x=>x*x*(3-2*x);
+const LVSPEC={
+ mgattr:{n:'Điểm hút (Attractor)',tip:'Bấm vào khung nhìn để đặt điểm hút · Shift+bấm thêm điểm · Ctrl+bấm xoá điểm gần nhất',P:{R:3000,smin:1,smax:2.5,ax:'z',rot:0,fall:'muot',inv:false,lift:0,dist:'xy'},rows:[
+  ['R','Bán kính ảnh hưởng (mm)','range',100,20000,50],['ax','Co giãn theo','sel',[['z','Chiều cao Z'],['xyz','Đều 3 chiều'],['xy','Mặt bằng XY'],['none','Không co giãn']]],['smin','Tỉ lệ xa điểm hút','range',0.05,5,0.05],['smax','Tỉ lệ gần điểm hút','range',0.05,5,0.05],
+  ['rot','Xoay tối đa quanh Z (°)','range',-180,180,1],['lift','Nâng lên tối đa (mm)','range',-3000,3000,10],['fall','Kiểu suy giảm','sel',[['lin','Tuyến tính'],['muot','Mượt (S)'],['bac2','Bậc 2'],['nghich','Nghịch đảo']]],['dist','Đo khoảng cách','sel',[['xy','Mặt bằng'],['xyz','Không gian 3D']]],['inv','Đảo ngược (gần nhỏ, xa lớn)','chk']]},
+ mgrnd:{n:'Biến đổi ngẫu nhiên',tip:'🎲 đổi hạt giống · mọi giá trị là biên độ ±',P:{seed:1,dx:0,dy:0,dz:0,rz:0,rstep:0,rxy:0,smin:1,smax:1,hmin:1,hmax:1,keep:100,gnd:true},rows:[
+  ['seed','Hạt giống','range',1,999,1],['dx','Dời X ± (mm)','range',0,5000,10],['dy','Dời Y ± (mm)','range',0,5000,10],['dz','Dời Z ± (mm)','range',0,3000,10],['rz','Xoay Z ± (°)','range',0,180,1],['rstep','Bước xoay (° · 0 = liên tục)','range',0,90,5],['rxy','Nghiêng X/Y ± (°)','range',0,45,0.5],
+  ['smin','Tỉ lệ đều – nhỏ nhất','range',0.1,3,0.05],['smax','Tỉ lệ đều – lớn nhất','range',0.1,3,0.05],['hmin','Chiều cao – nhỏ nhất','range',0.1,5,0.05],['hmax','Chiều cao – lớn nhất','range',0.1,5,0.05],['keep','Giữ lại (%) – còn lại ẩn','range',5,100,1],['gnd','Giữ chân trên mặt đất','chk']]},
+ mglat:{n:'Lồng lưới (Lattice) – bẻ cong khối',tip:'Rê vào điểm lồng lưới (chấm cam) · bấm để nhấc, rê, bấm để thả · giữ Shift khi rê = di chuyển đứng',P:{nx:2,ny:2,nz:5,bend:0,bdir:0,tw:0,tp:0,shx:0,shy:0,wav:0,wl:3000},rows:[
+  ['nz','Số tầng lưới (Z)','range',2,10,1],['nx','Số cột lưới X','range',2,6,1],['ny','Số cột lưới Y','range',2,6,1],['bend','Uốn cong (°)','range',-180,180,1],['bdir','Hướng uốn (°)','range',0,359,1],['tw','Xoắn (°)','range',-360,360,1],
+  ['tp','Vuốt đỉnh (%)','range',-95,200,1],['shx','Nghiêng đỉnh X (mm)','range',-10000,10000,10],['shy','Nghiêng đỉnh Y (mm)','range',-10000,10000,10],['wav','Gợn sóng biên độ (mm)','range',0,2000,5],['wl','Bước sóng (mm)','range',200,20000,50]]},
+ mgexp:{n:'Bung rời (Exploded View)',tip:'Chọn 1 tủ/group để bung các tấm bên trong, hoặc chọn nhiều vật để bung ra xa nhau',P:{k:100,fx:1,fy:1,fz:1,mode:'tam',gap:150,lines:true,lv:'auto'},rows:[
+  ['k','Mức bung (%)','range',0,100,1],['mode','Cách bung','sel',[['tam','Toả từ tâm (tỉ lệ)'],['deu','Khoảng cách đều'],['tang','Xếp tầng theo Z']]],['fx','Hệ số X','range',0,5,0.05],['fy','Hệ số Y','range',0,5,0.05],['fz','Hệ số Z','range',0,5,0.05],['gap','Khoảng cách (mm)','range',0,2000,10],
+  ['lv','Bung','sel',[['auto','Tự động (1 group → bên trong)'],['sel','Chính các vật đã chọn'],['in','Các thành phần bên trong']]],['lines','Đường gióng','chk']]}};
+function lvDefsUsing(){const c={};const w=g=>{for(const i of g.i){c[i.def]=(c[i.def]||0)+1}};for(const k in M.defs)w(M.defs[k].g);w(M.root);return c}
+function lvDeepUniq(ins){const nd='d'+nid();const d=clone(M.defs[ins.def]);delete d.pn;M.defs[nd]=d;ins.def=nd;for(const c of d.g.i)if(M.defs[c.def]&&!M.defs[c.def].hw)lvDeepUniq(c);return nd}
+function lvStart(k){const W=walk();let L=W.g.i.filter(i=>sel.i.has(i.id));if(!L.length)return toast('Chọn các đối tượng (group/component) trước');const S=LVSPEC[k];snap();
+ let tg=W.g,pm=new T.Matrix4(),host=null;
+ if(k==='mgexp'){const P=LV0(k);const one=L.length===1&&M.defs[L[0].def]&&M.defs[L[0].def].g.i.length>1;if(P.lv==='in'||(P.lv==='auto'&&one)){host=L[0];const u=lvDefsUsing();if((u[host.def]||0)>1){const nd='d'+nid();M.defs[nd]=clone(M.defs[host.def]);host.def=nd}tg=M.defs[host.def].g;pm=new T.Matrix4().fromArray(host.m);L=tg.i.filter(i=>!i.h)}}
+ const v0={};if(k==='mglat'){for(const i of L)lvDeepUniq(i);const col=(ins,Mp)=>{const d=M.defs[ins.def];const m=Mp.clone().multiply(new T.Matrix4().fromArray(ins.m));v0[ins.def]={v:clone(d.g.v),m:m.toArray()};for(const c of d.g.i)if(M.defs[c.def]&&!M.defs[c.def].hw)col(c,m)};for(const i of L)col(i,new T.Matrix4())}
+ LV={k,g:tg,pm,host,L,m0:Object.fromEntries(L.map(i=>[i.id,i.m.slice()])),h0:Object.fromEntries(L.map(i=>[i.id,!!i.h])),v0,P:Object.assign({},S.P,LV0(k)),pts:[],drag:{},dg:null};
+ const bb=new T.Box3();for(const i of L){const b=lvBox0(i);if(b){bb.expandByPoint(b.min);bb.expandByPoint(b.max)}}LV.bb=bb;
+ if(k==='mgattr'){const c=bb.getCenter(new T.Vector3());LV.pts=[new T.Vector3(bb.min.x,bb.min.y,bb.min.z)];LV.P.R=Math.max(500,Math.round(bb.getSize(new T.Vector3()).length()*.5/50)*50)}
+ lvPanel();lvApply()}
+const LV0=k=>{try{return JSON.parse(localStorage.getItem('mmn.lv.'+k)||'{}')}catch(e){return{}}};
+function lvBox0(ins){const b=boxRec(ins.def);if(b[0]>b[3])return null;const m=new T.Matrix4().fromArray(LV.m0[ins.id]);return new T.Box3().setFromPoints(corners(b).map(p=>p.applyMatrix4(m)))}
+/* ---- áp dụng ---- */
+function lvApply(){if(!LV)return;const P=LV.P,k=LV.k;
+ if(k==='mgattr'){const fall=t=>P.fall==='lin'?t:P.fall==='muot'?lvSS(t):P.fall==='bac2'?t*t:1/(1+9*(1-t))-.1*(1-t);for(const i of LV.L){const b=lvBox0(i);if(!b)continue;const c=b.getCenter(new T.Vector3()),base=new T.Vector3(c.x,c.y,b.min.z);let d=1e18;for(const p of LV.pts){const dd=P.dist==='xy'?Math.hypot(c.x-p.x,c.y-p.y):c.distanceTo(p);d=Math.min(d,dd)}
+   let t=Math.max(0,Math.min(1,1-d/Math.max(1,+P.R)));t=Math.max(0,Math.min(1,fall(t)));if(P.inv)t=1-t;const s=+P.smin+(+P.smax-+P.smin)*t;const S=P.ax==='z'?[1,1,s]:P.ax==='xy'?[s,s,1]:P.ax==='none'?[1,1,1]:[s,s,s];
+   const m=new T.Matrix4().makeTranslation(base.x,base.y,base.z+(+P.lift||0)*t).multiply(new T.Matrix4().makeRotationZ((+P.rot||0)*t*Math.PI/180)).multiply(new T.Matrix4().makeScale(...S)).multiply(new T.Matrix4().makeTranslation(-base.x,-base.y,-base.z)).multiply(new T.Matrix4().fromArray(LV.m0[i.id]));i.m=m.toArray()}}
+ if(k==='mgrnd'){const R=lvRng((+P.seed||1)*7919);const sg=()=>R()*2-1;for(const i of LV.L){const b=lvBox0(i);const r=[...Array(10)].map(R);if(!b)continue;const c=b.getCenter(new T.Vector3()),base=new T.Vector3(c.x,c.y,b.min.z);
+   let rz=(+P.rz||0)*(r[3]*2-1);if(+P.rstep>0)rz=Math.round(rz/P.rstep)*P.rstep;const su=+P.smin+(+P.smax-+P.smin)*r[4],sh=+P.hmin+(+P.hmax-+P.hmin)*r[5];
+   const m=new T.Matrix4().makeTranslation(base.x+(+P.dx||0)*(r[0]*2-1),base.y+(+P.dy||0)*(r[1]*2-1),base.z+(P.gnd?0:(+P.dz||0)*(r[2]*2-1))).multiply(new T.Matrix4().makeRotationZ(rz*Math.PI/180)).multiply(new T.Matrix4().makeRotationX((+P.rxy||0)*(r[6]*2-1)*Math.PI/180)).multiply(new T.Matrix4().makeRotationY((+P.rxy||0)*(r[7]*2-1)*Math.PI/180)).multiply(new T.Matrix4().makeScale(su,su,su*sh)).multiply(new T.Matrix4().makeTranslation(-base.x,-base.y,-base.z)).multiply(new T.Matrix4().fromArray(LV.m0[i.id]));
+   i.m=m.toArray();i.h=LV.h0[i.id]||r[8]*100>+P.keep;if(!i.h)delete i.h}}
+ if(k==='mgexp'){const C=new T.Vector3();const cs=LV.L.map(i=>{const b=lvBox0(i);return b?b.getCenter(new T.Vector3()):new T.Vector3()});cs.forEach(c=>C.add(c));C.multiplyScalar(1/Math.max(1,cs.length));const f=(+P.k||0)/100,F=new T.Vector3(+P.fx,+P.fy,+P.fz);
+   let ord=null;if(P.mode==='tang'){ord=LV.L.map((i,j)=>j).sort((a,b)=>cs[a].z-cs[b].z)}
+   LV.L.forEach((i,j)=>{let o=new T.Vector3();if(P.mode==='tam')o=cs[j].clone().sub(C).multiply(F);else if(P.mode==='deu'){const d=cs[j].clone().sub(C).multiply(F);if(d.length()>1e-6)o=d.normalize().multiplyScalar(+P.gap||0)}else{const r=ord.indexOf(j);o=new T.Vector3(0,0,r*(+P.gap||0)*F.z)}o.multiplyScalar(f);i.m=new T.Matrix4().makeTranslation(o.x,o.y,o.z).multiply(new T.Matrix4().fromArray(LV.m0[i.id])).toArray()})}
+ if(k==='mglat')lvLattice();
+ rebuild();lvOverlay()}
+/* lồng lưới: biến dạng tham số + dịch điểm lưới (nội suy 3 chiều) */
+function lvDeform(p){const P=LV.P,b=LV.bb,H=Math.max(1,b.max.z-b.min.z),c=b.getCenter(new T.Vector3());let x=p.x,y=p.y,z=p.z;const t=(z-b.min.z)/H;
+ const sc=1+(+P.tp||0)/100*t;x=c.x+(x-c.x)*sc;y=c.y+(y-c.y)*sc;const tw=(+P.tw||0)*t*Math.PI/180;if(tw){const dx=x-c.x,dy=y-c.y;x=c.x+dx*Math.cos(tw)-dy*Math.sin(tw);y=c.y+dx*Math.sin(tw)+dy*Math.cos(tw)}
+ x+=(+P.shx||0)*t;y+=(+P.shy||0)*t;if(+P.wav)x+=(+P.wav)*Math.sin(2*Math.PI*(z-b.min.z)/Math.max(50,+P.wl));
+ const A=(+P.bend||0)*Math.PI/180;if(Math.abs(A)>1e-4){const a=(+P.bdir||0)*Math.PI/180,ca=Math.cos(a),sa=Math.sin(a);const u=(x-c.x)*ca+(y-c.y)*sa,v=-(x-c.x)*sa+(y-c.y)*ca,h=z-b.min.z,Rb=H/A,th=h/Rb;const u2=Rb-(Rb-u)*Math.cos(th),z2=b.min.z+(Rb-u)*Math.sin(th);x=c.x+u2*ca-v*sa;y=c.y+u2*sa+v*ca;z=z2}
+ return new T.Vector3(x,y,z)}
+function lvGrid(){const P=LV.P,b=LV.bb,n=[+P.nx|0,+P.ny|0,+P.nz|0].map(v=>Math.max(2,v)),o=[];for(let k=0;k<n[2];k++)for(let j=0;j<n[1];j++)for(let i=0;i<n[0];i++)o.push(new T.Vector3(b.min.x+(b.max.x-b.min.x)*i/(n[0]-1),b.min.y+(b.max.y-b.min.y)*j/(n[1]-1),b.min.z+(b.max.z-b.min.z)*k/(n[2]-1)));return{n,o}}
+function lvOff(p,G){const b=LV.bb,n=G.n,f=[(p.x-b.min.x)/Math.max(1e-6,b.max.x-b.min.x),(p.y-b.min.y)/Math.max(1e-6,b.max.y-b.min.y),(p.z-b.min.z)/Math.max(1e-6,b.max.z-b.min.z)].map((v,a)=>Math.max(0,Math.min(1,v))*(n[a]-1));
+ const i0=f.map((v,a)=>Math.min(n[a]-2,Math.floor(v))),fr=f.map((v,a)=>v-i0[a]);const r=new T.Vector3();for(let dz=0;dz<2;dz++)for(let dy=0;dy<2;dy++)for(let dx=0;dx<2;dx++){const id=(i0[0]+dx)+(i0[1]+dy)*n[0]+(i0[2]+dz)*n[0]*n[1],w=(dx?fr[0]:1-fr[0])*(dy?fr[1]:1-fr[1])*(dz?fr[2]:1-fr[2]);const o=LV.drag[id];if(o&&w)r.addScaledVector(o,w)}return r}
+function lvLattice(){const G=lvGrid();for(const id in LV.v0){const d=M.defs[id];if(!d)continue;const {v,m}=LV.v0[id],Mm=new T.Matrix4().fromArray(m),Mi=Mm.clone().invert();for(const k in v){const p=new T.Vector3(...v[k]).applyMatrix4(Mm);const q=lvDeform(p).add(lvOff(p,G)).applyMatrix4(Mi);d.g.v[k]=[+q.x.toFixed(3),+q.y.toFixed(3),+q.z.toFixed(3)]}}}
+/* lớp vẽ chồng: điểm hút, lưới, đường gióng */
+function lvOverlay(){if(!LV)return;clearTemp();const W=walk(),WM=W.m.clone().multiply(LV.pm),toW=p=>p.clone().applyMatrix4(WM),P=LV.P;
+ if(LV.k==='mgattr')for(const p of LV.pts){const ring=r=>[...Array(49)].map((_,i)=>toW(new T.Vector3(p.x+r*Math.cos(i/24*Math.PI),p.y+r*Math.sin(i/24*Math.PI),p.z)));tLine(ring(+P.R),0xf76707,true);tLine(ring(Math.max(20,+P.R*.03)),0xf76707);tLine([toW(p),toW(p.clone().setZ(p.z+Math.max(200,+P.R*.15)))],0xf76707)}
+ if(LV.k==='mglat'){const G=lvGrid(),n=G.n,Q=G.o.map((p,i)=>lvDeform(p).add(LV.drag[i]||new T.Vector3()));LV.cp=Q;const id=(i,j,k)=>i+j*n[0]+k*n[0]*n[1];
+  for(let k=0;k<n[2];k++)for(let j=0;j<n[1];j++)for(let i=0;i<n[0];i++){const a=Q[id(i,j,k)];if(i+1<n[0])tLine([toW(a),toW(Q[id(i+1,j,k)])],0x7048e8);if(j+1<n[1])tLine([toW(a),toW(Q[id(i,j+1,k)])],0x7048e8);if(k+1<n[2])tLine([toW(a),toW(Q[id(i,j,k+1)])],0x7048e8)}
+  const s=Math.max(20,LV.bb.getSize(new T.Vector3()).length()*.006);Q.forEach((q,i)=>{const c=i===LV.hv||(LV.dg&&LV.dg.i===i)?0xe03131:0xf76707;tLine([...Array(9)].map((_,a)=>toW(q.clone().add(new T.Vector3(s*Math.cos(a/4*Math.PI),s*Math.sin(a/4*Math.PI),0)))),c);tLine([toW(q.clone().setZ(q.z-s)),toW(q.clone().setZ(q.z+s))],c)})}
+ if(LV.k==='mgexp'&&P.lines&&+P.k>0)for(const i of LV.L){const b=lvBox0(i);if(!b)continue;const c0=b.getCenter(new T.Vector3()),c1=c0.clone().applyMatrix4(new T.Matrix4().fromArray(i.m).multiply(new T.Matrix4().fromArray(LV.m0[i.id]).invert()));if(c0.distanceTo(c1)>1)tLine([toW(c0),toW(c1)],0x868e96,true)}
+ req()}
+/* ---- bảng điều khiển ---- */
+function lvPanel(){let D=$('#lvPanel');if(D)D.remove();if(!LV)return;const S=LVSPEC[LV.k];D=document.createElement('div');D.id='lvPanel';D.className='vup';D.style.cssText+=';width:290px';$('#view').appendChild(D);for(const ev of['pointerdown','wheel','dblclick','keydown'])D.addEventListener(ev,y=>y.stopPropagation());
+ const P=LV.P;let h=`<div class="card"><b>${S.n}</b><div style="font-size:11px;color:#495057;margin-top:3px">${S.tip} · ${LV.L.length} đối tượng${LV.host?' (bên trong group)':''}</div></div><div class="card">`;
+ for(const [k,lb,ty,a,b,st] of S.rows){if(ty==='range')h+=`<div style="margin:3px 0"><div style="display:flex;justify-content:space-between"><span>${lb}</span><input type="number" step="${st}" data-lvn="${k}" value="${P[k]}" style="width:70px;text-align:right"></div><input type="range" min="${a}" max="${b}" step="${st}" data-lvr="${k}" value="${P[k]}" style="width:100%"></div>`;
+  else if(ty==='sel')h+=`<label class="r"><span>${lb}</span><select data-lvs="${k}">${a.map(([v,t])=>`<option value="${v}" ${String(P[k])===v?'selected':''}>${t}</option>`).join('')}</select></label>`;else h+=`<label class="r"><span>${lb}</span><input type="checkbox" data-lvc="${k}" ${P[k]?'checked':''}></label>`}
+ h+='</div><div class="card" style="display:grid;grid-template-columns:1fr 1fr;gap:4px">'+[['ok','✔ Áp dụng'],['no','✖ Huỷ'],...(LV.k==='mgrnd'?[['dice','🎲 Ngẫu nhiên lại']]:[]),...(LV.k==='mgexp'?[['play','▶ Diễn hoạt']]:[]),...(LV.k==='mglat'?[['rst','↺ Đặt lại lưới']]:[]),['def','💾 Lưu làm mặc định']].map(([k,l])=>`<button data-lvb="${k}" style="padding:5px;cursor:pointer">${l}</button>`).join('')+'</div>';D.innerHTML=h;
+ let raf=0;const go=()=>{if(raf)return;raf=requestAnimationFrame(()=>{raf=0;lvApply()})};
+ D.querySelectorAll('[data-lvr]').forEach(el=>el.oninput=()=>{P[el.dataset.lvr]=+el.value;const n=D.querySelector(`[data-lvn="${el.dataset.lvr}"]`);if(n)n.value=el.value;go()});
+ D.querySelectorAll('[data-lvn]').forEach(el=>el.onchange=()=>{P[el.dataset.lvn]=+el.value||0;const r=D.querySelector(`[data-lvr="${el.dataset.lvn}"]`);if(r)r.value=el.value;go()});
+ D.querySelectorAll('[data-lvs]').forEach(el=>el.onchange=()=>{P[el.dataset.lvs]=el.value;if(LV.k==='mgexp'&&el.dataset.lvs==='lv'){const k=LV.k;lvCancel();try{localStorage.setItem('mmn.lv.'+k,JSON.stringify(Object.assign(LV0(k),{lv:el.value})))}catch(e){}return lvStart(k)}if(LV.k==='mglat'&&/^n[xyz]$/.test(el.dataset.lvs))LV.drag={};go()});
+ D.querySelectorAll('[data-lvc]').forEach(el=>el.onchange=()=>{P[el.dataset.lvc]=el.checked;go()});
+ D.querySelectorAll('[data-lvb]').forEach(el=>el.onclick=()=>{const b=el.dataset.lvb;if(b==='ok')lvCommit();else if(b==='no')lvCancel(true);else if(b==='dice'){P.seed=1+Math.floor(Math.random()*998);lvPanel();lvApply()}else if(b==='rst'){LV.drag={};lvApply()}
+  else if(b==='def'){const o={};for(const r of S.rows)o[r[0]]=P[r[0]];try{localStorage.setItem('mmn.lv.'+LV.k,JSON.stringify(o))}catch(e){}toast('Đã lưu thông số mặc định')}
+  else if(b==='play'){const t0=performance.now(),T0=1600;const f=now=>{if(!LV)return;const u=Math.min(1,(now-t0)/T0);P.k=Math.round(lvSS(u)*100);const r=D.querySelector('[data-lvr="k"]'),n=D.querySelector('[data-lvn="k"]');if(r)r.value=P.k;if(n)n.value=P.k;lvApply();if(u<1)requestAnimationFrame(f)};requestAnimationFrame(f)}})}
+function lvCommit(){if(!LV)return;const k=LV.k,n=LV.L.length;LV=null;const D=$('#lvPanel');if(D)D.remove();endOp(`${LVSPEC[k].n}: đã áp dụng cho ${n} đối tượng`);if(LVT.includes(tool))setTool('select')}
+function lvCancel(close){if(!LV)return;for(const i of LV.L){i.m=LV.m0[i.id].slice();if(LV.h0[i.id])i.h=true;else delete i.h}for(const id in LV.v0){const d=M.defs[id];if(d)d.g.v=clone(LV.v0[id].v)}const k=LV.k;LV=null;if(close){const D=$('#lvPanel');if(D)D.remove();clearTemp();rebuild();try{undo()}catch(e){}if(LVT.includes(tool))setTool('select');toast(LVSPEC[k].n+': đã huỷ')}}
+/* ---- công cụ trên khung nhìn ---- */
+const lvG=e=>{const r=infer(e);return r?r.p.clone().applyMatrix4(walk().inv).applyMatrix4(LV.pm.clone().invert()):null};
+const lvScr=(p,e)=>{const W=walk(),q=p.clone().applyMatrix4(W.m.clone().multiply(LV.pm)).project(cam),s=scr(e);return[(q.x+1)/2*s.w,(1-q.y)/2*s.h]};
+for(const k of LVT)TOOLS[k]={hover(e){if(!LV||LV.k!==k){showInf(e,null,'Chọn đối tượng rồi bấm lại công cụ '+LVSPEC[k].n);return}
+  if(k==='mglat'){const s=scr(e);if(LV.dg){setRay(s);const q=LV.dg;let p=null;if(e.shiftKey||q.vert){const n=cam.getWorldDirection(new T.Vector3()).setZ(0).normalize();const W=walk(),WM=W.m.clone().multiply(LV.pm),c=q.base.clone().applyMatrix4(WM);const pl=new T.Plane().setFromNormalAndCoplanarPoint(n.lengthSq()?n:new T.Vector3(0,1,0),c);const h=rc.ray.intersectPlane(pl,new T.Vector3());if(h){const g=h.applyMatrix4(WM.clone().invert());p=new T.Vector3(q.base.x,q.base.y,g.z)}}
+    else{const W=walk(),WM=W.m.clone().multiply(LV.pm),c=q.base.clone().applyMatrix4(WM),pl=new T.Plane().setFromNormalAndCoplanarPoint(new T.Vector3(0,0,1).transformDirection(WM),c),h=rc.ray.intersectPlane(pl,new T.Vector3());if(h)p=h.applyMatrix4(WM.clone().invert())}
+    if(p){LV.drag[q.i]=q.off0.clone().add(p.sub(q.base));lvApply()}showInf(e,null,'Đang kéo điểm lưới · bấm để thả · Shift = di chuyển đứng');return}
+   const Q=LV.cp||[];let bi=-1,bd=14;Q.forEach((p,i)=>{const [x,y]=lvScr(p,e),d=Math.hypot(x-s.x,y-s.y);if(d<bd){bd=d;bi=i}});if(LV.hv!==bi){LV.hv=bi;lvOverlay()}showInf(e,null,bi>=0?'Bấm để nhấc điểm lưới #'+(bi+1):LVSPEC[k].tip);return}
+  if(k==='mgattr'){const p=lvG(e);lvOverlay();if(p){const W=walk(),WM=W.m.clone().multiply(LV.pm);tLine([...Array(25)].map((_,i)=>new T.Vector3(p.x+LV.P.R*Math.cos(i/12*Math.PI),p.y+LV.P.R*Math.sin(i/12*Math.PI),p.z).applyMatrix4(WM)),0xadb5bd,true)}showInf(e,null,LVSPEC[k].tip);req();return}
+  showInf(e,null,LVSPEC[k].tip)},
+ down(e){if(!LV||LV.k!==k){if(LVSPEC[k])lvStart(k);return}
+  if(k==='mgattr'){const p=lvG(e);if(!p)return;if(e.ctrlKey||e.metaKey){if(LV.pts.length>1){let bi=0,bd=1e18;LV.pts.forEach((q,i)=>{const d=q.distanceTo(p);if(d<bd){bd=d;bi=i}});LV.pts.splice(bi,1)}}else if(e.shiftKey)LV.pts.push(p);else LV.pts=[p];lvApply();return}
+  if(k==='mglat'){if(LV.dg){LV.dg=null;lvOverlay();return}if(LV.hv>=0&&LV.cp){const G=lvGrid(),i=LV.hv;LV.dg={i,base:LV.cp[i].clone(),off0:(LV.drag[i]||new T.Vector3()).clone(),vert:e.shiftKey}}return}},
+ key(e){if(e.key==='Enter'){lvCommit();return true}if(e.key==='Escape'&&LV){if(LV.dg){LV.dg=null;lvOverlay();return true}lvCancel(true);return true}}};
+document.addEventListener('keydown',e=>{if(!LVT.includes(tool)||!LV)return;const tg=e.target;if(tg&&tg.matches&&tg.matches('input,select,textarea'))return;if(e.key==='Enter'||e.key==='Escape'){if(TOOLS[tool].key(e)){e.preventDefault();e.stopPropagation()}}},true);
+{const ui5=xdUI;xdUI=function(){ui5();if(LV&&!LVT.includes(tool))lvCommit();if(LVT.includes(tool)&&!LV&&mgSelIns().length)setTimeout(()=>{if(!LV&&LVT.includes(tool))lvStart(tool)})}}
+{const rs18=rbSpecial;rbSpecial=function(){return rs18().concat([
+ {id:'r:mgattr',n:'Điểm hút (Attractor) – co giãn, xoay, nâng các vật theo khoảng cách tới điểm hút, xem trước trực tiếp',g:'Biến đổi',k:'',fn:()=>setTool('mgattr'),tip:'Chọn vật rồi bấm'},
+ {id:'r:mgrnd',n:'Biến đổi ngẫu nhiên – dời, xoay, co giãn, ẩn bớt theo hạt giống',g:'Biến đổi',k:'',fn:()=>setTool('mgrnd'),tip:'Chọn vật rồi bấm'},
+ {id:'r:mglat',n:'Lồng lưới (Lattice) – uốn, xoắn, vuốt, nghiêng, gợn sóng, kéo điểm lưới để bẻ cong khối',g:'Biến đổi',k:'',fn:()=>setTool('mglat'),tip:'Chọn khối rồi bấm'},
+ {id:'r:mgexp',n:'Bung rời (Exploded View) – bung tấm trong tủ hoặc các vật theo 3 trục, diễn hoạt, đường gióng',g:'Biến đổi',k:'',fn:()=>setTool('mgexp'),tip:'Chọn 1 tủ để bung các tấm'}])};
+ Object.assign(RBSL,{'r:mgattr':'Điểm hút','r:mgrnd':'Ngẫu nhiên','r:mglat':'Lồng lưới','r:mgexp':'Bung rời'});Object.assign(RBIC,{'r:mgattr':'◎','r:mgrnd':'⚄','r:mglat':'⌗','r:mgexp':'⇱'});
+ const add=(tid,grp,ids)=>{const t=RBTABS.find(x=>x[0]===tid);if(!t)return;if(Array.isArray(t[2]))t[2].push([grp,ids]);else t[2].pre=(t[2].pre||[]).concat([[grp,ids]])};add('sua','Biến đổi',['!r:mgattr','!r:mgrnd','!r:mglat','!r:mgexp']);add('xem','Trình bày',['!r:mgexp']);try{rbRender()}catch(e){}}
 
 /* ===== Ván uốn cong v3 – vẽ theo khung / theo nét vẽ / theo khối, kèm xương dưỡng & tấm bịt ===== */
 const VU0={mode:'khung',R:150,t:17,H:720,two:false,tIn:6,gap:0,off:0,nE:1,pos:'trong',met:'xe',skinAuto:true,skin:2.5,kwNest:false,kw:3,ks:0,ext:0.3,cap:'none',capPos:'trong',rib:true,ribGap:400,ribTAuto:true,ribT:17,ribW:80,ribD:100,slot:true,slotX:0.2,ribMat:'go',ribAl:5,ribR:10,fold:false,dark:false};
@@ -6992,10 +7092,10 @@ function routeFiles(fs){const L=[...fs];const cad=L.find(f=>/\.(dxf|pdf|dwg)$/i.
 addEventListener('dragover',e=>{e.preventDefault()});addEventListener('drop',e=>{e.preventDefault();if(e.dataTransfer&&e.dataTransfer.files.length)routeFiles(e.dataTransfer.files)});
 document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&(e.key==='PageDown'||e.key==='PageUp')){e.preventDefault();switchDoc((DI+(e.key==='PageDown'?1:DOCS.length-1))%DOCS.length)}if(e.altKey&&/^[1-9]$/.test(e.key)){e.preventDefault();switchDoc(+e.key-1)}});
 addEventListener('beforeunload',()=>{stash();saveLocal()});
-window.MMN={roundCorners,corners2,ebInfo,ebArcFill,openEBS,ebTypes:()=>ebTypes(),temHTML,runLK,lkStats,get LKL(){return LKL},LKG,hingeRun,LKS,moiRay,moiRayDel,openLKS,openCNC,openSim,xdAuto,xdLatMake,xdMaiMake,lyName,lyParse,lyEdit,sixMPR,sixCIX,ptG,ptPreview,ppOrder,tpDXF,acProfile,ACP,OPK,tdApply,tdFrame,tdPlace,tdAll,tdLoad,mgFooting,mgRoofFrame,mgSelSame,mgIsoMat,cgBuild,cgFrame,TSset:v=>{TS=v},TSget:()=>TS,ttMat:()=>ttMat(),xdG:()=>xdG(),get MESHES(){return meshes},skmParse,skmImport,mlibLoad,mlibUse,xdRailGeo:(a,b,c)=>xdRailGeo(a,b,c),RAILS,svOpen,svBuild,svGeo,svNorm,svCheck,svStat,svAttach,SVget:()=>SV,SVset:v=>{SV=v},sawPlan,sawHTML,sawCSV,openSaw,laserSheet,sixFiles,sixExport,ppSheetFiles,ppName,gcSheet:S=>gcSheet(S),prodParts2:()=>prodParts(),nestDXF:()=>nestDXF(),skpImport:(a,b)=>skpImport(a,b),ttLayout,ttCount,ttReport,TTK,UIAPI,TOOLS,tagsOf,XDH,xdG,xdDoorsInRoom,snap:()=>snap(),endOp:m=>endOp(m),xdChainRebuild,xdLvCopy,xdLvShow,xdSweep,PHAO,OPK,xdSlabRegen,xdTreeGeo,xdRailMake,xdGateGeo,xdStairMake,TREES,xdRect,xdRects,xdTube,PIPES,xdHouseAt,xdRoomAny,xdColGeo,xdDevGeo,DV,NGOI,impDXF,impPDF,impVote,impNum,XD,xdWallMake,xdRooms,xdSlabCreate,xdQty,xdWallGeo,xdOpModel,xdRegen,VU,vuMake,vuFillet,vuOff,vuKhung,vuProfile,vuSolid,vuCommit,vuApply,vuNetSpec,vuChain,TSg:()=>TS,vcCreate,vcMeta,vcEdit,VC,temPDF,temCanvas,openRename,RNV,rnApply,rnQuote,openTemDes,temHTML,lapRapHTML,QRM,C128,TEMS:()=>TEMS,skpImport,skpOpen,daeTree,skpPanel,openLedSet,LEDLIB:()=>LEDLIB,led2Plan,openTuLib,tuCreate,tuFit,tuDims,tuPlaceMy,tuSaveSel,MYL:()=>MYL,tuRegen,tuPlan,KC,simParse,SIM,nestSmart,dogGeom,cncTools,LS,ledSimToggle,exportCNC,get world(){return world},hingeDel,hingePlan,ebPanel,openNest,runNest,gcSheet,prodParts,get NEST(){return NEST},nestDXF,zipStore,temHTML,CNC,BLO,ebTotals,applyHole,PN,MT2,MGROUPS,gopTam,catTheo,mongCai,ngamAmDuong,khuDao,boTatCa,nepOffset,taoMat,fixTam,lamMem,loBan,duoiTam,khoaTruc,stretchDo,makeCompUI,MT,gapAt,panelsIn,collectParts,faceToPanel,checkOverlap,PLUG,addPluginCode,SAMPLES,newDoc,switchDoc,closeDoc,get DOCS(){return DOCS},get DI(){return DI},openMenu,menuFor,pasteClip,copySel,flipSel,get M(){return M},get sel(){return sel},get TS(){return TS},get ctx(){return ctx},get cache(){return cache},runLienKet,runDanNep,ganTemUI,findJoints,lkScope,trimKnife,dimTongThe,magicDim,noiNetHo,timCanhHo,khauMenu,toggleSmart,spStart,hitLeaf,cutLeafLine,holeLeaf,rotAx,alignSel,mirCopy,smartThick:()=>smartThick(),cutLeaf,isoToggle,openRAI,raiPrompt,raiCapture,raiMats,mlPlan,LIBM,libDef,lopt,toggleMLib,serSel,placeMine,polysOfData,hwPlan,exportCNC,drillCsv,cutList,leavesOf,deepHit,setTool,rebuild,proj,walk,setView,fit,undo,intersectSel,openImport,makeGroup,C,placeCam};
+window.MMN={roundCorners,corners2,ebInfo,ebArcFill,openEBS,ebTypes:()=>ebTypes(),temHTML,runLK,lkStats,get LKL(){return LKL},LKG,hingeRun,LKS,moiRay,moiRayDel,openLKS,openCNC,openSim,xdAuto,xdLatMake,xdMaiMake,lyName,lyParse,lyEdit,sixMPR,sixCIX,ptG,ptPreview,ppOrder,tpDXF,acProfile,ACP,OPK,lvStart,lvApply,lvCommit,lvCancel,get LV(){return LV},tdApply,tdFrame,tdPlace,tdAll,tdLoad,mgFooting,mgRoofFrame,mgSelSame,mgIsoMat,cgBuild,cgFrame,TSset:v=>{TS=v},TSget:()=>TS,ttMat:()=>ttMat(),xdG:()=>xdG(),get MESHES(){return meshes},skmParse,skmImport,mlibLoad,mlibUse,xdRailGeo:(a,b,c)=>xdRailGeo(a,b,c),RAILS,svOpen,svBuild,svGeo,svNorm,svCheck,svStat,svAttach,SVget:()=>SV,SVset:v=>{SV=v},sawPlan,sawHTML,sawCSV,openSaw,laserSheet,sixFiles,sixExport,ppSheetFiles,ppName,gcSheet:S=>gcSheet(S),prodParts2:()=>prodParts(),nestDXF:()=>nestDXF(),skpImport:(a,b)=>skpImport(a,b),ttLayout,ttCount,ttReport,TTK,UIAPI,TOOLS,tagsOf,XDH,xdG,xdDoorsInRoom,snap:()=>snap(),endOp:m=>endOp(m),xdChainRebuild,xdLvCopy,xdLvShow,xdSweep,PHAO,OPK,xdSlabRegen,xdTreeGeo,xdRailMake,xdGateGeo,xdStairMake,TREES,xdRect,xdRects,xdTube,PIPES,xdHouseAt,xdRoomAny,xdColGeo,xdDevGeo,DV,NGOI,impDXF,impPDF,impVote,impNum,XD,xdWallMake,xdRooms,xdSlabCreate,xdQty,xdWallGeo,xdOpModel,xdRegen,VU,vuMake,vuFillet,vuOff,vuKhung,vuProfile,vuSolid,vuCommit,vuApply,vuNetSpec,vuChain,TSg:()=>TS,vcCreate,vcMeta,vcEdit,VC,temPDF,temCanvas,openRename,RNV,rnApply,rnQuote,openTemDes,temHTML,lapRapHTML,QRM,C128,TEMS:()=>TEMS,skpImport,skpOpen,daeTree,skpPanel,openLedSet,LEDLIB:()=>LEDLIB,led2Plan,openTuLib,tuCreate,tuFit,tuDims,tuPlaceMy,tuSaveSel,MYL:()=>MYL,tuRegen,tuPlan,KC,simParse,SIM,nestSmart,dogGeom,cncTools,LS,ledSimToggle,exportCNC,get world(){return world},hingeDel,hingePlan,ebPanel,openNest,runNest,gcSheet,prodParts,get NEST(){return NEST},nestDXF,zipStore,temHTML,CNC,BLO,ebTotals,applyHole,PN,MT2,MGROUPS,gopTam,catTheo,mongCai,ngamAmDuong,khuDao,boTatCa,nepOffset,taoMat,fixTam,lamMem,loBan,duoiTam,khoaTruc,stretchDo,makeCompUI,MT,gapAt,panelsIn,collectParts,faceToPanel,checkOverlap,PLUG,addPluginCode,SAMPLES,newDoc,switchDoc,closeDoc,get DOCS(){return DOCS},get DI(){return DI},openMenu,menuFor,pasteClip,copySel,flipSel,get M(){return M},get sel(){return sel},get TS(){return TS},get ctx(){return ctx},get cache(){return cache},runLienKet,runDanNep,ganTemUI,findJoints,lkScope,trimKnife,dimTongThe,magicDim,noiNetHo,timCanhHo,khauMenu,toggleSmart,spStart,hitLeaf,cutLeafLine,holeLeaf,rotAx,alignSel,mirCopy,smartThick:()=>smartThick(),cutLeaf,isoToggle,openRAI,raiPrompt,raiCapture,raiMats,mlPlan,LIBM,libDef,lopt,toggleMLib,serSel,placeMine,polysOfData,hwPlan,exportCNC,drillCsv,cutList,leavesOf,deepHit,setTool,rebuild,proj,walk,setView,fit,undo,intersectSel,openImport,makeGroup,C,placeCam};
 }
 
-setTimeout(()=>{try{const t=document.querySelector("#toast");t.textContent="MMN Vẽ 3D – bản 4.83";t.classList.add("show");setTimeout(()=>t.classList.remove("show"),3000)}catch(e){}},600);
+setTimeout(()=>{try{const t=document.querySelector("#toast");t.textContent="MMN Vẽ 3D – bản 4.84";t.classList.add("show");setTimeout(()=>t.classList.remove("show"),3000)}catch(e){}},600);
 </script>
 <script>if("serviceWorker"in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></body>
 </html>

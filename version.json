@@ -1,1 +1,1 @@
-{"version": "4.94", "html": "MMN-Ve-3D-ban-4.94.html", "notes": "Bản lề: tự xoá bản lề lơ lửng / trùng (kể cả bản lề lắp từ bản cũ), bản lề cũ được nhận vào cánh để tự tính lại khi đổi kích thước tủ"}
+{"version": "4.95", "html": "MMN-Ve-3D-ban-4.95.html", "notes": "Bản lề tự nhận độ phủ cánh: A thẳng (phủ ngoài) / B cong (phủ nửa) / C lọt lòng; lỗ cốc DXF layer riêng _A/_B/_C; Thống kê bản lề theo mẫu × loại, xuất CSV"}

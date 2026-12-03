@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="google" content="notranslate">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>MMN Vẽ 3D – bản 4.89</title>
+<title>MMN Vẽ 3D – bản 4.90</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -487,7 +487,7 @@ body.rbon #updBtn .lb{display:none}body.rbon #updBtn{width:34px;justify-content:
 <body>
 <div class="app">
  <div class="top">
-  <div class="logo"><b>MMN</b><span>Vẽ 3D</span><small>Bản 4.89</small></div>
+  <div class="logo"><b>MMN</b><span>Vẽ 3D</span><small>Bản 4.90</small></div>
   <input id="fname" aria-label="Tên bản vẽ">
   <button class="tb" data-a="new" title="Bản vẽ mới trong tab mới">＋<span class="lb">Mới</span></button>
   <button class="tb" data-a="open" title="Mở bản vẽ .json, hoặc nhập .dae/.obj xuất từ SketchUp">📂<span class="lb">Mở / Nhập</span></button>
@@ -835,7 +835,7 @@ root.MMNGeo={offsetPts,bool2d,polyArea,circle2,rect2,panelGeo,boxToPanel,regionT
 
 </script>
 <script>
-window.MMN_VER="4.89";
+window.MMN_VER="4.90";
 /* MMN Vẽ 3D – giao diện & bộ công cụ kiểu SketchUp */
 {
 'use strict';
@@ -2224,7 +2224,7 @@ let HGP={};try{HGP=JSON.parse(localStorage.getItem('mmn.hgp')||'{}')}catch(e){}f
 let BLT=[[100,200,1],[200,800,2],[800,1500,3],[1500,2200,4],[2200,2800,5],[2800,3200,6]];try{const t=JSON.parse(localStorage.getItem('mmn.blt')||'null');if(Array.isArray(t)&&t.length)BLT=t}catch(e){}
 const hgG=k=>HGP[k||MT2.blk||'ivis3d']||HGP.ivis3d;const hgCl=()=>{const g=hgG();return g.D>0?(+g.C||0)+g.D/2:22.5};const hgN=sz=>{for(const r of BLT)if(sz>=r[0]&&sz<=r[1])return r[2];return sz<BLT[0][0]?1:BLT[BLT.length-1][2]};
 const hgSA=g=>(+g.N1||0)+((g.h||[]).slice(3).some(x=>+x>0)?(+g.N2||0):0)||37;
-function hgParts(hk,bx,xsA,yc){const g=hgG(hk),r=(+g.D||35)/2,a2=(+g.A||0)/2,P=[],q1=xsA-8;if(hk==='kinh'){P.push([bx(-26,22,-6,0,-24,24),'mhw'],[bx(-22,18,-18-6,-18,-20,20),'mhw'])}else if(a2>0){for(const[rr,y0,y1]of[[r,-11.5,0],[r+2.5,0,1.2]]){P.push([pBox(-rr,y0,-a2,rr,y1,a2),'mhw'],[pCyl(1,0,-a2,rr,y0,y1,20),'mhw'],[pCyl(1,0,a2,rr,y0,y1,20),'mhw'])}}else{P.push([pCyl(1,0,0,r,-11.5,0,24),'mhw'],[pCyl(1,0,0,r+2.5,0,1.2,24),'mhw'])}
+function hgParts(hk,bx,xsA,yc){const g=hgG(hk),r=(+g.D||35)/2,a2=(+g.A||0)/2,P=[],q1=xsA-8;if(hk==='kinh'){P.push([bx(-26,22,-6,0,-24,24),'mhw'],[bx(-22,18,-18-6,-18,-20,20),'mhw'])}else if(a2>0&&a2<r){const hs=r-a2;for(const[rr,y0,y1]of[[a2,-11.5,0],[a2+2.5,0,1.2]]){P.push([pBox(-hs,y0,-rr,hs,y1,rr),'mhw'],[pCyl(1,-hs,0,rr,y0,y1,20),'mhw'],[pCyl(1,hs,0,rr,y0,y1,20),'mhw'])}}else{P.push([pCyl(1,0,0,r,-11.5,0,24),'mhw'],[pCyl(1,0,0,r+2.5,0,1.2,24),'mhw'])}
  P.push([bx(-12,q1,1,13,-9,9),'mhw'],[bx(q1-4,q1+2,2,yc-8,-11,11),'mhw']);
  if(hk==='connhong')P.push([bx(xsA-9,xsA,yc-10,yc+10,-24,24),'mhw'],[pCyl(0,yc,-24,10,xsA-9,xsA,16),'mhw'],[pCyl(0,yc,24,10,xsA-9,xsA,16),'mhw']);
  else if(hk==='coctron')P.push([pCyl(0,yc,0,19,xsA-8,xsA,24),'mhw'],[bx(xsA-12,xsA-8,yc-12,yc+12,-8,8),'mhw']);
@@ -3470,7 +3470,7 @@ function hingeRun(op){const R=hingePlan(op);if(!R.nd)return toast(sel.i.size?'Tr
   const hg=hgG(),[s0,s1]=bxa(p.side.o.b,p.a),fs=p.dir>0?s0:s1,sa=fs+p.dir*hgSA(hg);const sg=s==='R'?1:-1,tE=p.ed?1:-1,xsA=Math.max(-4,Math.min(40,(p.side.face-p.cl)*tE)),yc=Math.max(20,Math.min(80,Math.abs(sa-p.w)));const bx=(q0,q1,y0,y1,z0,z1)=>pBox(Math.min(q0*sg,q1*sg),y0,z0,Math.max(q0*sg,q1*sg),y1,z1);
   const hk=MT2.blk||'ivis3d';const def=hwDef('banle4:'+hk+':'+bl+':'+s+':'+Math.round(xsA)+':'+Math.round(yc)+':'+hg.A+':'+hg.D,(HGK.find(x=>x[0]===hk)||HGK[2])[1]+' – '+({thang:'thẳng',cong:'cong',lot:'lọt lòng'}[bl]||''),{k:'banle',v:bl,t:hk},hgParts(hk,bx,xsA,yc));
   for(const z of p.zs){const P=new T.Vector3();P.setComponent(p.a,p.w);P.setComponent(p.l,p.cl);P.z=z;const m=new T.Matrix4().makeRotationZ(th).setPosition(P.x,P.y,P.z);const ins={id:nid(),def,m:m.toArray()};W.g.i.push(ins);nh++;
-   const own='i'+ins.id,D=+hg.D||0,A2=(+hg.A||0)/2,inw=p.ed?-1:1;if(D>0){if(A2>0){const pts=[];for(let j=0;j<=24;j++){const t=Math.PI*j/24,q=P.clone();q.setComponent(p.l,p.cl+D/2*Math.cos(t));q.z=z+A2+D/2*Math.sin(t);pts.push(q)}for(let j=0;j<=24;j++){const t=Math.PI+Math.PI*j/24,q=P.clone();q.setComponent(p.l,p.cl+D/2*Math.cos(t));q.z=z-A2+D/2*Math.sin(t);pts.push(q)}nd+=addPocketW(p.lf,pts,12.5,own,'Bản lề')?1:0}else nd+=addDrill(p.lf,P,D,12.5,own,'Bản lề')?1:0}
+   const own='i'+ins.id,D=+hg.D||0,A2=(+hg.A||0)/2,inw=p.ed?-1:1;if(D>0){if(A2>0&&A2*2<D){/* con nhộng: dài D theo bề ngang cánh (vuông góc mép bản lề), rộng A theo chiều dọc mép */const rr=A2,hs=D/2-rr,pts=[];for(let j=0;j<=16;j++){const t=-Math.PI/2+Math.PI*j/16,q=P.clone();q.setComponent(p.l,p.cl+hs+rr*Math.cos(t));q.z=z+rr*Math.sin(t);pts.push(q)}for(let j=0;j<=16;j++){const t=Math.PI/2+Math.PI*j/16,q=P.clone();q.setComponent(p.l,p.cl-hs+rr*Math.cos(t));q.z=z+rr*Math.sin(t);pts.push(q)}nd+=addPocketW(p.lf,pts,12.5,own,'Bản lề')?1:0}else nd+=addDrill(p.lf,P,D,12.5,own,'Bản lề')?1:0}
    if(+hg.d>0&&+hg.L1>0)for(const dz of[-hg.L1/2,hg.L1/2]){const Q=P.clone();Q.setComponent(p.l,p.cl+inw*(+hg.B||0));Q.z=z+dz;nd+=addDrill(p.lf,Q,+hg.d,Math.min(hz,10),own,'Vít bản lề')?1:0}
    const H=hg.h||[];H.forEach((dd,j)=>{if(!(+dd>0))return;const col=j<3?(+hg.N1||0):(+hg.N1||0)+(+hg.N2||0),row=[1,0,-1][j%3]*(+hg.L2||0)/2;const Q=new T.Vector3();Q.setComponent(p.l,p.side.face);Q.setComponent(p.a,fs+p.dir*col);Q.z=z+row;nd+=addDrill(p.side.o,Q,+dd,hz,own,'Đế bản lề')?1:0})}}
  const sk=R.sk;endOp(`Đã lắp ${nh} bản lề cho ${R.plans.length} cánh · ${nd} lỗ khoan${sk.has?` · bỏ qua ${sk.has} cánh đã có`:''}${sk.noside?` · ${sk.noside} cánh không thấy hông`:''}`)}
@@ -6580,7 +6580,7 @@ function blFind(e){const s=scr(e);setRay(s);const fh=faceHit();if(!fh)return nul
 function blOwnDel(lf){const own=new Set([...(lf.pn.D||[]),...(lf.pn.K||[])].filter(D=>/Bản lề/.test(D.tag||'')&&D.own).map(D=>D.own));if(!own.size)return 0;const W=walk();let n=0;
  const rm=g=>{const k=g.i.length;g.i=g.i.filter(i=>{const d=M.defs[i.def];return!(d&&d.hw&&d.hw.k==='banle'&&own.has('i'+i.id))});n+=k-g.i.length;for(const i of g.i){const d=M.defs[i.def];if(d&&!d.hw&&d.g)rm(d.g)}};rm(W.g);
  for(const l of leavesOf(W.g,new T.Matrix4(),[])){if(l.pn.D)l.pn.D=l.pn.D.filter(D=>!(D.own&&own.has(D.own)));if(l.pn.K&&l.pn.K.some(k=>k.own&&own.has(k.own))){const d=PN.uniq(l.ins);d.pn.K=d.pn.K.filter(k=>!(k.own&&own.has(k.own)));PN.regen(d)}}return n}
-function blShape(k){const g=hgG(k),r=(+g.D||30)/2,a=(+g.A||0)/2,o=[];for(let i=0;i<=16;i++){const t=Math.PI*i/16;o.push([r*Math.cos(t),a+r*Math.sin(t)])}for(let i=0;i<=16;i++){const t=Math.PI+Math.PI*i/16;o.push([r*Math.cos(t),-a+r*Math.sin(t)])}o.push(o[0]);return o}
+function blShape(k){const g=hgG(k),r=(+g.D||30)/2,a=(+g.A||0)/2,o=[];if(!(a>0&&a<r)){for(let i=0;i<=32;i++){const t=Math.PI*i/16;o.push([r*Math.cos(t),r*Math.sin(t)])}return o}const hs=r-a;for(let i=0;i<=16;i++){const t=-Math.PI/2+Math.PI*i/16;o.push([hs+a*Math.cos(t),a*Math.sin(t)])}for(let i=0;i<=16;i++){const t=Math.PI/2+Math.PI*i/16;o.push([-hs+a*Math.cos(t),a*Math.sin(t)])}o.push(o[0]);return o}
 function blSync(){MT2.blk=XD.blk;MT2.bl=XD.bl;BLO.n=+XD.bln||0;BLO.e=+XD.ble||100}
 TOOLS.blput={hover(e){clearTemp();const h=blFind(e);if(!h){showInf(e,null,'Rê chuột lên CÁNH tủ · bấm nửa trái / phải của cánh để chọn cạnh lắp bản lề');req();return}
   const {lf,p,L0,W}=h,b=lf.b,a=tAx(b),l=1-a;if(a===2){showInf(e,null,'Cánh nằm ngang – chưa hỗ trợ (dùng tay nâng)');return}const[e0,e1]=bxa(b,l),[z0,z1]=bxa(b,2),[d0,d1]=bxa(b,a);const ed=p.getComponent(l)>(e0+e1)/2?1:0;
@@ -7472,7 +7472,7 @@ addEventListener('beforeunload',()=>{stash();saveLocal()});
 window.MMN={roundCorners,corners2,ebInfo,ebArcFill,openEBS,ebTypes:()=>ebTypes(),temHTML,runLK,lkStats,get LKL(){return LKL},LKG,hingeRun,LKS,moiRay,moiRayDel,openLKS,openCNC,openSim,xdAuto,xdLatMake,xdMaiMake,lyName,lyParse,lyEdit,sixMPR,sixCIX,ptG,ptPreview,ppOrder,tpDXF,acProfile,ACP,OPK,dwModel,DWL,cdCreate,cdApply,cdPlan,phSweep,phMake,PHL,phProf,wpChain,wpApplyCh,wpBuild,wpLayout,wpName,lvStart,lvApply,lvCommit,lvCancel,get LV(){return LV},tdApply,tdFrame,tdPlace,tdAll,tdLoad,mgFooting,mgRoofFrame,mgSelSame,mgIsoMat,cgBuild,cgFrame,TSset:v=>{TS=v},TSget:()=>TS,ttMat:()=>ttMat(),xdG:()=>xdG(),get MESHES(){return meshes},skmParse,skmImport,mlibLoad,mlibUse,xdRailGeo:(a,b,c)=>xdRailGeo(a,b,c),RAILS,svOpen,svBuild,svGeo,svNorm,svCheck,svStat,svAttach,SVget:()=>SV,SVset:v=>{SV=v},sawPlan,sawHTML,sawCSV,openSaw,laserSheet,sixFiles,sixExport,ppSheetFiles,ppName,gcSheet:S=>gcSheet(S),prodParts2:()=>prodParts(),nestDXF:()=>nestDXF(),skpImport:(a,b)=>skpImport(a,b),ttLayout,ttCount,ttReport,TTK,UIAPI,TOOLS,tagsOf,XDH,xdG,xdDoorsInRoom,snap:()=>snap(),endOp:m=>endOp(m),xdChainRebuild,xdLvCopy,xdLvShow,xdSweep,PHAO,OPK,xdSlabRegen,xdTreeGeo,xdRailMake,xdGateGeo,xdStairMake,TREES,xdRect,xdRects,xdTube,PIPES,xdHouseAt,xdRoomAny,xdColGeo,xdDevGeo,DV,NGOI,impDXF,impPDF,impVote,impNum,XD,xdWallMake,xdRooms,xdSlabCreate,xdQty,xdWallGeo,xdOpModel,xdRegen,VU,vuMake,vuFillet,vuOff,vuKhung,vuProfile,vuSolid,vuCommit,vuApply,vuNetSpec,vuChain,TSg:()=>TS,vcCreate,vcMeta,vcEdit,VC,temPDF,temCanvas,openRename,RNV,rnApply,rnQuote,openTemDes,temHTML,lapRapHTML,QRM,C128,TEMS:()=>TEMS,skpImport,skpOpen,daeTree,skpPanel,openLedSet,LEDLIB:()=>LEDLIB,led2Plan,openTuLib,tuCreate,tuFit,tuDims,tuPlaceMy,tuSaveSel,MYL:()=>MYL,tuRegen,tuPlan,KC,simParse,SIM,nestSmart,dogGeom,cncTools,LS,ledSimToggle,exportCNC,get world(){return world},hingeDel,hingePlan,ebPanel,openNest,runNest,gcSheet,prodParts,get NEST(){return NEST},nestDXF,zipStore,temHTML,CNC,BLO,ebTotals,applyHole,PN,MT2,MGROUPS,gopTam,catTheo,mongCai,ngamAmDuong,khuDao,boTatCa,nepOffset,taoMat,fixTam,lamMem,loBan,duoiTam,khoaTruc,stretchDo,makeCompUI,MT,gapAt,panelsIn,collectParts,faceToPanel,checkOverlap,PLUG,addPluginCode,SAMPLES,newDoc,switchDoc,closeDoc,get DOCS(){return DOCS},get DI(){return DI},openMenu,menuFor,pasteClip,copySel,flipSel,get M(){return M},get sel(){return sel},get TS(){return TS},get ctx(){return ctx},get cache(){return cache},runLienKet,runDanNep,ganTemUI,findJoints,lkScope,trimKnife,dimTongThe,magicDim,noiNetHo,timCanhHo,khauMenu,toggleSmart,spStart,hitLeaf,cutLeafLine,holeLeaf,rotAx,alignSel,mirCopy,smartThick:()=>smartThick(),cutLeaf,isoToggle,openRAI,raiPrompt,raiCapture,raiMats,mlPlan,LIBM,libDef,lopt,toggleMLib,serSel,placeMine,polysOfData,hwPlan,exportCNC,drillCsv,cutList,leavesOf,deepHit,setTool,rebuild,proj,walk,setView,fit,undo,intersectSel,openImport,makeGroup,C,placeCam};
 }
 
-setTimeout(()=>{try{const t=document.querySelector("#toast");t.textContent="MMN Vẽ 3D – bản 4.89";t.classList.add("show");setTimeout(()=>t.classList.remove("show"),3000)}catch(e){}},600);
+setTimeout(()=>{try{const t=document.querySelector("#toast");t.textContent="MMN Vẽ 3D – bản 4.90";t.classList.add("show");setTimeout(()=>t.classList.remove("show"),3000)}catch(e){}},600);
 </script>
 <script>if("serviceWorker"in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></body>
 </html>

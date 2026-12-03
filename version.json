@@ -1,1 +1,1 @@
-{"version": "4.93", "html": "MMN-Ve-3D-ban-4.93.html", "notes": "Bản lề tự tính lại khi đổi kích thước / dời tủ: số bản lề theo bảng chia, vị trí, lỗ khoan cánh + hông cập nhật theo"}
+{"version": "4.94", "html": "MMN-Ve-3D-ban-4.94.html", "notes": "Bản lề: tự xoá bản lề lơ lửng / trùng (kể cả bản lề lắp từ bản cũ), bản lề cũ được nhận vào cánh để tự tính lại khi đổi kích thước tủ"}

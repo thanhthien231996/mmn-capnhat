@@ -1,1 +1,1 @@
-{"version": "5.13", "html": "MMN-Ve-3D-ban-5.13.html", "notes": "Kiểu OneClick: thứ tự cắt phải → trái theo mép phải từng tấm, vào dao trên cạnh trái cách góc trái-dưới 50 mm rồi ngược chiều KĐH, cắt đứt 1 lần; bảng phân tích hiện số thứ tự cắt và điểm vào dao"}
+{"version": "5.14", "html": "MMN-Ve-3D-ban-5.14.html", "notes": "Chống văng theo ĐỘ ÔM: tự chọn thứ tự cắt giữ ván bao quanh tấm nhỏ nhiều nhất, điểm vào dao ở cạnh giáp ván chưa cắt, cảnh báo tấm nhỏ bị hở – vẫn cắt đứt 1 lần"}

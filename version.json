@@ -1,1 +1,1 @@
-{"version": "5.12", "html": "MMN-Ve-3D-ban-5.12.html", "notes": "Chế độ CẮT ĐỨT 1 LẦN (không lớp da, không cầu): ngược chiều KĐH, vào dao chéo cách góc 50 mm; thứ tự cắt mới: tấm nhỏ trước rồi từ ngoài vào trong, phải→trái"}
+{"version": "5.13", "html": "MMN-Ve-3D-ban-5.13.html", "notes": "Kiểu OneClick: thứ tự cắt phải → trái theo mép phải từng tấm, vào dao trên cạnh trái cách góc trái-dưới 50 mm rồi ngược chiều KĐH, cắt đứt 1 lần; bảng phân tích hiện số thứ tự cắt và điểm vào dao"}

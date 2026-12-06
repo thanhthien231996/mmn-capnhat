@@ -1,1 +1,1 @@
-{"version": "5.07", "html": "MMN-Ve-3D-ban-5.07.html", "notes": "Xếp tấm v2: 5 thuật toán × 8 thứ tự + tối ưu cục bộ, khoá xoay vật liệu có vân, ván dư; Chống văng TỰ ĐỘNG theo nguy cơ từng chi tiết (lớp da / cầu giữ / giảm tốc) + bảng phân tích tô màu"}
+{"version": "5.08", "html": "MMN-Ve-3D-ban-5.08.html", "notes": "Xếp dị hình / cong tối ưu nhiều phương án; xuống dao chéo theo góc mỗi lượt; cắt ngược chiều kim đồng hồ tất cả đường; cầu giữ dốc 2 đầu"}

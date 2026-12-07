@@ -1,1 +1,1 @@
-{"version": "5.18", "html": "MMN-Ve-3D-ban-5.18.html", "notes": "AI dựng tủ từ ảnh mẫu: chụp ảnh tủ + nhập Rộng × Cao × Sâu → tự ra tủ tham số đủ tấm (AI chạy khi mở trong Claude)"}
+{"version": "5.19", "html": "MMN-Ve-3D-ban-5.19.html", "notes": "Nối các đoạn thành 1 đường / tách đường; cung tròn tự gợi ý tiếp tuyến với cạnh có sẵn và nửa đường tròn như SketchUp"}

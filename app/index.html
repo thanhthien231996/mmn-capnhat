@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="google" content="notranslate">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>MMN Vẽ 3D – bản 5.14</title>
+<title>MMN Vẽ 3D – bản 5.15</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -487,7 +487,7 @@ body.rbon #updBtn .lb{display:none}body.rbon #updBtn{width:34px;justify-content:
 <body>
 <div class="app">
  <div class="top">
-  <div class="logo"><b>MMN</b><span>Vẽ 3D</span><small>Bản 5.14</small></div>
+  <div class="logo"><b>MMN</b><span>Vẽ 3D</span><small>Bản 5.15</small></div>
   <input id="fname" aria-label="Tên bản vẽ">
   <button class="tb" data-a="new" title="Bản vẽ mới trong tab mới">＋<span class="lb">Mới</span></button>
   <button class="tb" data-a="open" title="Mở bản vẽ .json, hoặc nhập .dae/.obj xuất từ SketchUp">📂<span class="lb">Mở / Nhập</span></button>
@@ -835,7 +835,7 @@ root.MMNGeo={offsetPts,bool2d,polyArea,circle2,rect2,panelGeo,boxToPanel,regionT
 
 </script>
 <script>
-window.MMN_VER="5.14";
+window.MMN_VER="5.15";
 /* MMN Vẽ 3D – giao diện & bộ công cụ kiểu SketchUp */
 {
 'use strict';
@@ -8027,6 +8027,16 @@ function ppOrderOm(L){const info=new Map(L.map(pl=>{const P=pCCW(pl.p.outer.map(
 /* báo cáo độ ôm cho bảng phân tích */
 function ppSurrList(S){const ord=ppOrder(S),cut=[];return ord.map((pl,i)=>{const P=pCCW(pl.p.outer.map(z=>plT(pl,z)));const s=ppSurr(P,cut);cut.push(ppBox(P));return{pl,s,i:i+1}})}
 function omPreset(){Object.assign(CNC,{af:'mot',cdir:'ccw',st:'smart',stD:+CNC.stD||50,ord:'om'});try{localStorage.setItem(cncKey(),JSON.stringify(CNC))}catch(e){}NEST=null;toast('Đã áp dụng chống văng THÔNG MINH theo độ ôm: cắt đứt 1 lần · ngược chiều KĐH · vào dao ở cạnh giáp ván chưa cắt')}
+/* ===== 5.15: bảng thông số tủ (Sửa thông số tủ / Thư viện tủ) co giãn được: kéo mép trái, nhấp đúp = về mặc định; nhớ độ rộng ===== */
+(()=>{const KEY='mmn.tufW',get=()=>{try{return+localStorage.getItem(KEY)||0}catch(e){return 0}};
+ const fix=()=>{const f=document.querySelector('#tulib .tuf');if(!f||f.previousElementSibling&&f.previousElementSibling.classList.contains('tufH'))return;const w=get();if(w)f.style.width=w+'px';f.style.flex='none';f.style.minWidth='260px';f.style.maxWidth='85vw';
+  const h=document.createElement('div');h.className='tufH';h.title='Kéo để đổi độ rộng bảng · nhấp đúp = mặc định';h.style.cssText='width:7px;cursor:ew-resize;flex:none;background:linear-gradient(90deg,transparent 2px,#ced4da 2px,#ced4da 4px,transparent 4px);touch-action:none';f.parentNode.insertBefore(h,f);
+  h.onpointerdown=e=>{e.preventDefault();h.setPointerCapture(e.pointerId);const x0=e.clientX,w0=f.getBoundingClientRect().width;h.style.background='#1971c2';
+   h.onpointermove=ev=>{const w=Math.max(260,Math.min(innerWidth*.85,w0+(x0-ev.clientX)));f.style.width=w+'px'};
+   h.onpointerup=ev=>{h.onpointermove=null;h.style.background='linear-gradient(90deg,transparent 2px,#ced4da 2px,#ced4da 4px,transparent 4px)';try{localStorage.setItem(KEY,Math.round(f.getBoundingClientRect().width))}catch(er){}}};
+  h.ondblclick=()=>{f.style.width='';try{localStorage.removeItem(KEY)}catch(er){}}};
+ new MutationObserver(fix).observe(document.body,{childList:true,subtree:true})})();
+{const st=document.createElement('style');st.textContent='#tulib .tuf .nf{grid-template-columns:minmax(110px,1fr) minmax(78px,42%) 30px}#tulib .tuf .nf select,#tulib .tuf .nf input{width:100%;max-width:none}';document.head.appendChild(st)}
 
 /* ===== Ván uốn cong v3 – vẽ theo khung / theo nét vẽ / theo khối, kèm xương dưỡng & tấm bịt ===== */
 const VU0={mode:'khung',R:150,t:17,H:720,two:false,tIn:6,gap:0,off:0,nE:1,pos:'trong',met:'xe',skinAuto:true,skin:2.5,kwNest:false,kw:3,ks:0,ext:0.3,cap:'none',capPos:'trong',rib:true,ribGap:400,ribTAuto:true,ribT:17,ribW:80,ribD:100,slot:true,slotX:0.2,ribMat:'go',ribAl:5,ribR:10,fold:false,dark:false};
@@ -8314,7 +8324,7 @@ addEventListener('beforeunload',()=>{stash();saveLocal()});
 window.MMN={roundCorners,corners2,ebInfo,ebArcFill,openEBS,ebTypes:()=>ebTypes(),temHTML,runLK,lkStats,get LKL(){return LKL},LKG,hingeRun,LKS,moiRay,moiRayDel,openLKS,openCNC,openSim,xdAuto,xdLatMake,xdMaiMake,lyName,lyParse,lyEdit,sixMPR,sixCIX,ptG,ptPreview,ppOrder,tpDXF,acProfile,ACP,OPK,lknRun,lknUI,lknPos,lknB,lknHookPts,lknSlot,flowUI,flowStat,bnMake,bnPlan,xdArcMake,smScan,smName,nestGroup:(p)=>nestGroup(p),nestRect2,nestIrr2,ocPreset,omPreset,ppSurrList,cncRisk,nestRiskUI,get NEST(){return NEST},runNest,gcSheet,get CNC(){return CNC},smAutoGroup,smMerge,smDoctor,pkRender,rbRun,pkItem,xdStairMake,get PKL(){return PKL},spRail,get LKN(){return LKN},prodSwitch,get PRODM(){return PRODM},mgRun,mgClear,findJoints,ppParseVectric,ppParseAny,ppSetMachine,ppApplyCur,cncAdvUI,toolUI,blkTools,toolForLy,PROFL,tplTools,gcPost,pOffR,ncLearn,dogSkip,hgStats,hgAuto,dwModel,DWL,cdCreate,cdApply,cdPlan,phSweep,phMake,PHL,phProf,wpChain,wpApplyCh,wpBuild,wpLayout,wpName,lvStart,lvApply,lvCommit,lvCancel,get LV(){return LV},tdApply,tdFrame,tdPlace,tdAll,tdLoad,mgFooting,mgRoofFrame,mgSelSame,mgIsoMat,cgBuild,cgFrame,TSset:v=>{TS=v},TSget:()=>TS,ttMat:()=>ttMat(),xdG:()=>xdG(),get MESHES(){return meshes},skmParse,skmImport,mlibLoad,mlibUse,xdRailGeo:(a,b,c)=>xdRailGeo(a,b,c),RAILS,svOpen,svBuild,svGeo,svNorm,svCheck,svStat,svAttach,SVget:()=>SV,SVset:v=>{SV=v},sawPlan,sawHTML,sawCSV,openSaw,laserSheet,sixFiles,sixExport,ppSheetFiles,ppName,gcSheet:S=>gcSheet(S),prodParts2:()=>prodParts(),nestDXF:()=>nestDXF(),skpImport:(a,b)=>skpImport(a,b),ttLayout,ttCount,ttReport,TTK,UIAPI,TOOLS,tagsOf,XDH,xdG,xdDoorsInRoom,snap:()=>snap(),endOp:m=>endOp(m),xdChainRebuild,xdLvCopy,xdLvShow,xdSweep,PHAO,OPK,xdSlabRegen,xdTreeGeo,xdRailMake,xdGateGeo,xdStairMake,TREES,xdRect,xdRects,xdTube,PIPES,xdHouseAt,xdRoomAny,xdColGeo,xdDevGeo,DV,NGOI,impDXF,impPDF,impVote,impNum,XD,xdWallMake,xdRooms,xdSlabCreate,xdQty,xdWallGeo,xdOpModel,xdRegen,VU,vuMake,vuFillet,vuOff,vuKhung,vuProfile,vuSolid,vuCommit,vuApply,vuNetSpec,vuChain,TSg:()=>TS,vcCreate,vcMeta,vcEdit,VC,temPDF,temCanvas,openRename,RNV,rnApply,rnQuote,openTemDes,temHTML,lapRapHTML,QRM,C128,TEMS:()=>TEMS,skpImport,skpOpen,daeTree,skpPanel,openLedSet,LEDLIB:()=>LEDLIB,led2Plan,openTuLib,tuCreate,tuFit,tuDims,tuPlaceMy,tuSaveSel,MYL:()=>MYL,tuRegen,tuPlan,KC,simParse,SIM,nestSmart,dogGeom,cncTools,LS,ledSimToggle,exportCNC,get world(){return world},hingeDel,hingePlan,ebPanel,openNest,runNest,gcSheet,prodParts,get NEST(){return NEST},nestDXF,zipStore,temHTML,CNC,BLO,ebTotals,applyHole,PN,MT2,MGROUPS,gopTam,catTheo,mongCai,ngamAmDuong,khuDao,boTatCa,nepOffset,taoMat,fixTam,lamMem,loBan,duoiTam,khoaTruc,stretchDo,makeCompUI,MT,gapAt,panelsIn,collectParts,faceToPanel,checkOverlap,PLUG,addPluginCode,SAMPLES,newDoc,switchDoc,closeDoc,get DOCS(){return DOCS},get DI(){return DI},openMenu,menuFor,pasteClip,copySel,flipSel,get M(){return M},get sel(){return sel},get TS(){return TS},get ctx(){return ctx},get cache(){return cache},runLienKet,runDanNep,ganTemUI,findJoints,lkScope,trimKnife,dimTongThe,magicDim,noiNetHo,timCanhHo,khauMenu,toggleSmart,spStart,hitLeaf,cutLeafLine,holeLeaf,rotAx,alignSel,mirCopy,smartThick:()=>smartThick(),cutLeaf,isoToggle,openRAI,raiPrompt,raiCapture,raiMats,mlPlan,LIBM,libDef,lopt,toggleMLib,serSel,placeMine,polysOfData,hwPlan,exportCNC,drillCsv,cutList,leavesOf,deepHit,setTool,rebuild,proj,walk,setView,fit,undo,intersectSel,openImport,makeGroup,C,placeCam};
 }
 
-setTimeout(()=>{try{const t=document.querySelector("#toast");t.textContent="MMN Vẽ 3D – bản 5.14";t.classList.add("show");setTimeout(()=>t.classList.remove("show"),3000)}catch(e){}},600);
+setTimeout(()=>{try{const t=document.querySelector("#toast");t.textContent="MMN Vẽ 3D – bản 5.15";t.classList.add("show");setTimeout(()=>t.classList.remove("show"),3000)}catch(e){}},600);
 </script>
 <script>if("serviceWorker"in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></body>
 </html>

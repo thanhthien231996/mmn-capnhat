@@ -1,1 +1,1 @@
-{"version": "5.17", "html": "MMN-Ve-3D-ban-5.17.html", "notes": "Thanh chặn cánh đứng: chỉ sinh khi khe 2 cánh 25–30 mm và cánh không dài; chọn nằm/đứng, độ lùi; thêm ô Khe giữa 2 cánh"}
+{"version": "5.18", "html": "MMN-Ve-3D-ban-5.18.html", "notes": "AI dựng tủ từ ảnh mẫu: chụp ảnh tủ + nhập Rộng × Cao × Sâu → tự ra tủ tham số đủ tấm (AI chạy khi mở trong Claude)"}
